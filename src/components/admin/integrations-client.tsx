@@ -156,10 +156,10 @@ export function IntegrationsClient({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-[#0f172a]">
+        <h1 className="text-2xl font-semibold text-ink">
           Integrasi Pembayaran, Pixel & Webhooks
         </h1>
-        <p className="mt-1 text-sm font-medium text-[#475569]">
+        <p className="mt-1 text-sm font-medium text-muted">
           Pantau koneksi Midtrans Payment Gateway, hubungkan Meta/TikTok/GA4 Pixel, serta kelola Outbound Webhooks otomatis.
         </p>
       </div>
@@ -168,12 +168,12 @@ export function IntegrationsClient({
       <Card className="p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#0f172a] bg-[#22d3ee] text-[#0f172a] shadow-[3px_3px_0px_#0f172a]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-transparent bg-brand-600 text-white shadow-card">
               <CreditCard className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-extrabold text-[#0f172a]">Midtrans Payment Gateway</h2>
+                <h2 className="text-sm font-semibold text-ink">Midtrans Payment Gateway</h2>
                 <Badge variant={midtransConfig.isConfigured ? "success" : "warning"}>
                   {!midtransConfig.isConfigured
                     ? "BELUM DIKONFIGURASI"
@@ -182,48 +182,48 @@ export function IntegrationsClient({
                       : "SANDBOX"}
                 </Badge>
               </div>
-              <p className="text-xs font-medium text-[#475569]">
+              <p className="text-xs font-medium text-muted">
                 QRIS, Virtual Account & E-Wallet via Midtrans Core API (UI pembayaran sendiri) + verifikasi SHA-512 Signature Key.
               </p>
             </div>
           </div>
           {midtransConfig.merchantId && (
-            <span className="rounded-lg border-2 border-[#0f172a] bg-[#f3e8ff] px-3 py-1.5 font-mono text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a]">
+            <span className="rounded-lg border border-line bg-iris-50 px-3 py-1.5 font-mono text-xs font-semibold text-ink shadow-card">
               MID: {midtransConfig.merchantId}
             </span>
           )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div className="rounded-xl border-2 border-[#0f172a] bg-[#f4f8fb] p-3 shadow-[2px_2px_0px_#0f172a]">
-            <span className="font-bold uppercase tracking-wider text-[#475569]">Client Key</span>
-            <p className="mt-1 font-mono font-extrabold text-[#0f172a] truncate">
+          <div className="rounded-xl border border-line bg-canvas p-3 shadow-card">
+            <span className="font-bold uppercase tracking-wider text-muted">Client Key</span>
+            <p className="mt-1 font-mono font-semibold text-ink truncate">
               {midtransConfig.clientKeyMasked ?? "Belum diatur"}
             </p>
           </div>
-          <div className="rounded-xl border-2 border-[#0f172a] bg-[#f4f8fb] p-3 shadow-[2px_2px_0px_#0f172a]">
-            <span className="font-bold uppercase tracking-wider text-[#475569]">Server Key</span>
-            <p className="mt-1 font-mono font-extrabold text-[#0f172a] truncate">
+          <div className="rounded-xl border border-line bg-canvas p-3 shadow-card">
+            <span className="font-bold uppercase tracking-wider text-muted">Server Key</span>
+            <p className="mt-1 font-mono font-semibold text-ink truncate">
               {midtransConfig.serverKeyMasked ?? "Belum diatur"}
             </p>
           </div>
-          <div className="rounded-xl border-2 border-[#0f172a] bg-[#f4f8fb] p-3 shadow-[2px_2px_0px_#0f172a]">
-            <span className="font-bold uppercase tracking-wider text-[#475569]">
+          <div className="rounded-xl border border-line bg-canvas p-3 shadow-card">
+            <span className="font-bold uppercase tracking-wider text-muted">
               Signature Secret Key
             </span>
-            <p className="mt-1 font-mono font-extrabold text-[#0f172a] truncate">
+            <p className="mt-1 font-mono font-semibold text-ink truncate">
               {midtransConfig.signatureKeyMasked ?? "Mengikuti Server Key"}
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border-2 border-[#0f172a] bg-[#cffafe] p-3.5 text-xs shadow-[3px_3px_0px_#0f172a]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-line bg-brand-100 p-3.5 text-xs shadow-card">
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5 font-extrabold text-[#0f172a]">
+            <div className="flex items-center gap-1.5 font-semibold text-ink">
               <ShieldCheck className="h-4 w-4 shrink-0" />
               <span>Payment Notification URL (Midtrans Dashboard &rarr; Settings &rarr; Configuration)</span>
             </div>
-            <p className="mt-1 font-mono font-semibold text-[#0f172a] truncate">
+            <p className="mt-1 font-mono font-semibold text-ink truncate">
               {midtransConfig.webhookUrl}
             </p>
           </div>
@@ -233,13 +233,13 @@ export function IntegrationsClient({
           </Button>
         </div>
 
-        <div className="space-y-3 border-t-2 border-[#0f172a] pt-4">
+        <div className="space-y-3 border-t border-line pt-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0f172a]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">
                 Metode Pembayaran Aktif (Deteksi Otomatis)
               </h3>
-              <p className="text-[11px] font-medium text-[#475569]">
+              <p className="text-[11px] font-medium text-muted">
                 {detectedAt
                   ? `Terakhir dicek ${new Date(detectedAt).toLocaleString("id-ID")}. Metode nonaktif otomatis disembunyikan dari checkout.`
                   : "Belum pernah dicek. Pengecekan berjalan otomatis saat checkout pertama dibuka."}
@@ -264,11 +264,11 @@ export function IntegrationsClient({
                 <div
                   key={code}
                   title={state?.reason}
-                  className="flex items-center justify-between gap-2.5 rounded-xl border-2 border-[#0f172a] bg-white px-3 py-2.5 shadow-[2px_2px_0px_#0f172a]"
+                  className="flex items-center justify-between gap-2.5 rounded-xl border border-line bg-white px-3 py-2.5 shadow-card"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <PaymentMethodChip code={code} size="sm" />
-                    <span className="truncate text-xs font-extrabold text-[#0f172a]">
+                    <span className="truncate text-xs font-semibold text-ink">
                       {PAYMENT_METHODS[code].label}
                     </span>
                   </div>
@@ -279,7 +279,7 @@ export function IntegrationsClient({
               );
             })}
           </div>
-          <p className="text-[11px] font-medium text-[#475569]">
+          <p className="text-[11px] font-medium text-muted">
             Midtrans tidak menyediakan API daftar channel, jadi pengecekan memakai transaksi uji Rp10.000
             berawalan PROBE- yang langsung dibatalkan (tidak ada dana terpotong).
           </p>
@@ -290,8 +290,8 @@ export function IntegrationsClient({
       <Card className="p-6 space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-extrabold text-[#0f172a]">Tracking Pixels & SEO Meta</h2>
-            <p className="text-xs font-medium text-[#475569]">
+            <h2 className="text-sm font-semibold text-ink">Tracking Pixels & SEO Meta</h2>
+            <p className="text-xs font-medium text-muted">
               Script pelacakan otomatis diinjeksi ke halaman bio dan produk.
             </p>
           </div>
@@ -342,10 +342,10 @@ export function IntegrationsClient({
       <Card className="p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-extrabold text-[#0f172a]">
+            <h2 className="text-sm font-semibold text-ink">
               Outbound Webhooks (CRM & WhatsApp Automation)
             </h2>
-            <p className="text-xs font-medium text-[#475569]">
+            <p className="text-xs font-medium text-muted">
               Payload ditandatangani dengan header <code>X-Ling-Signature</code> (HMAC-SHA256).
             </p>
           </div>
@@ -357,22 +357,22 @@ export function IntegrationsClient({
 
         <div className="space-y-3">
           {webhooks.length === 0 ? (
-            <div className="rounded-xl border-2 border-dashed border-[#0f172a] bg-[#f4f8fb] p-6 text-center text-xs font-semibold text-[#475569]">
+            <div className="rounded-xl border border-dashed border-line bg-canvas p-6 text-center text-xs font-semibold text-muted">
               Belum ada Outbound Webhook terdaftar.
             </div>
           ) : (
             webhooks.map((wh) => (
               <div
                 key={wh.id}
-                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border-2 border-[#0f172a] bg-[#f4f8fb] p-4 shadow-[3px_3px_0px_#0f172a]"
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-line bg-canvas p-4 shadow-card"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <Radio className="h-4 w-4 text-[#7e22ce]" />
-                    <p className="text-sm font-extrabold text-[#0f172a]">{wh.name}</p>
+                    <Radio className="h-4 w-4 text-iris-700" />
+                    <p className="text-sm font-semibold text-ink">{wh.name}</p>
                     <Badge variant="success">Aktif</Badge>
                   </div>
-                  <p className="mt-1 font-mono text-xs font-medium text-[#475569] truncate">
+                  <p className="mt-1 font-mono text-xs font-medium text-muted truncate">
                     {wh.target_url}
                   </p>
                 </div>
@@ -384,7 +384,7 @@ export function IntegrationsClient({
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(wh)}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#fda4af] text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#f43f5e] hover:text-white cursor-pointer"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-danger-100 text-ink shadow-card hover:bg-danger-700 hover:text-white cursor-pointer"
                     aria-label="Hapus webhook"
                   >
                     <Trash2 className="h-3.5 w-3.5" />

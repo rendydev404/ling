@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { formatDateTimeID, formatIDR } from "@/lib/utils";
 import { Badge, Card } from "@/components/ui/controls";
+import { PaymentIllustration, SuccessIllustration } from "@/components/ui/illustrations";
 import { PaymentMethodChip } from "@/components/checkout/payment-method-picker";
 import type { PaymentMethodCode } from "@/lib/payment-methods";
 
@@ -33,7 +34,7 @@ function kindOf(status: string): ResultKind {
 }
 
 const PRIMARY_BTN =
-  "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#0f172a] px-4 text-sm font-extrabold shadow-[3px_3px_0px_#0f172a] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#0f172a]";
+  "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-line px-4 text-sm font-semibold shadow-card transition-all hover:-translate-y-px hover:shadow-raised";
 
 export interface OrderResultCardProps {
   orderNumber: string;
@@ -59,10 +60,10 @@ export function OrderResultCard(props: OrderResultCardProps) {
   const isExpired = props.status === "expired";
 
   const tone = {
-    paid: { bg: "bg-[#22d3ee]", icon: <CheckCircle2 className="h-8 w-8" />, badge: "success" },
-    failed: { bg: "bg-[#fda4af]", icon: <XCircle className="h-8 w-8" />, badge: "danger" },
-    refunded: { bg: "bg-[#e9d5ff]", icon: <Undo2 className="h-8 w-8" />, badge: "warning" },
-    pending: { bg: "bg-[#fde047]", icon: <Clock className="h-8 w-8" />, badge: "warning" },
+    paid: { bg: "bg-brand-600", icon: <CheckCircle2 className="h-8 w-8" />, badge: "success" },
+    failed: { bg: "bg-danger-50 text-danger-700", icon: <XCircle className="h-8 w-8" />, badge: "danger" },
+    refunded: { bg: "bg-iris-50 text-iris-700", icon: <Undo2 className="h-8 w-8" />, badge: "warning" },
+    pending: { bg: "bg-warm-100", icon: <Clock className="h-8 w-8" />, badge: "warning" },
   }[kind] as { bg: string; icon: React.ReactNode; badge: "success" | "danger" | "warning" };
 
   const title = {
@@ -82,28 +83,30 @@ export function OrderResultCard(props: OrderResultCardProps) {
   }[kind];
 
   return (
-    <div className="min-h-screen px-4 py-10 sm:py-14 flex justify-center">
+    <div className="min-h-screen bg-canvas px-4 py-8 sm:py-14 flex justify-center">
       <div className="w-full max-w-lg space-y-4">
-        <Card className="p-6 sm:p-8 text-center">
-          <div
-            className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-[#0f172a] text-[#0f172a] shadow-[4px_4px_0px_#0f172a] ${tone.bg}`}
-          >
-            {tone.icon}
-          </div>
+        <Card className="p-6 sm:p-8 text-center shadow-raised animate-fade-up">
+          {kind === "paid" ? (
+            <SuccessIllustration title="Pembayaran berhasil" className="mx-auto h-40 w-auto" />
+          ) : kind === "pending" ? (
+            <PaymentIllustration title="Menunggu pembayaran" className="mx-auto h-36 w-auto" />
+          ) : (
+            <div className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl ${tone.bg}`}>{tone.icon}</div>
+          )}
 
-          <h1 className="mt-5 text-2xl font-extrabold text-[#0f172a]">{title}</h1>
-          <p className="mx-auto mt-2 max-w-sm text-sm font-medium leading-relaxed text-[#475569]">
+          <h1 className="mt-5 text-2xl font-semibold text-ink">{title}</h1>
+          <p className="mx-auto mt-2 max-w-sm text-sm font-medium leading-relaxed text-muted">
             {subtitle}
           </p>
 
           {kind === "paid" && (
-            <div className="mt-5 flex items-start gap-3 rounded-xl border-2 border-[#0f172a] bg-[#ecfeff] p-3.5 text-left shadow-[3px_3px_0px_#0f172a]">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-white">
-                <Mail className="h-4 w-4 text-[#0e7490]" />
+            <div className="mt-5 flex items-start gap-3 rounded-xl border border-line bg-brand-50 p-3.5 text-left shadow-card">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-white">
+                <Mail className="h-4 w-4 text-brand-700" />
               </span>
-              <p className="text-xs font-medium leading-relaxed text-[#0f172a]">
+              <p className="text-xs font-medium leading-relaxed text-ink">
                 Akses & bukti pembayaran dikirim ke{" "}
-                <span className="font-extrabold [overflow-wrap:anywhere]">
+                <span className="font-semibold [overflow-wrap:anywhere]">
                   {props.buyerEmail || "email kamu"}
                 </span>
                 . Kamu juga bisa membuka produk kapan saja lewat Member Area.
@@ -111,52 +114,52 @@ export function OrderResultCard(props: OrderResultCardProps) {
             </div>
           )}
 
-          <div className="mt-6 rounded-xl border-2 border-[#0f172a] bg-[#f4f8fb] p-4 text-left space-y-2.5 text-xs shadow-[3px_3px_0px_#0f172a]">
+          <div className="mt-6 rounded-xl border border-line bg-canvas p-4 text-left space-y-2.5 text-xs shadow-card">
             <div className="flex justify-between gap-3">
-              <span className="text-[#475569] font-semibold inline-flex items-center gap-1.5">
-                <Receipt className="h-3.5 w-3.5 text-[#0f172a]" /> Nomor Pesanan
+              <span className="text-muted font-semibold inline-flex items-center gap-1.5">
+                <Receipt className="h-3.5 w-3.5 text-ink" /> Nomor Pesanan
               </span>
-              <span className="font-mono font-extrabold text-[#0f172a]">{props.orderNumber}</span>
+              <span className="font-mono font-semibold text-ink">{props.orderNumber}</span>
             </div>
             {props.productTitle && (
               <div className="flex justify-between gap-3">
-                <span className="text-[#475569] font-semibold">Produk</span>
-                <span className="font-bold text-[#0f172a] text-right max-w-[230px] truncate">
+                <span className="text-muted font-semibold">Produk</span>
+                <span className="font-bold text-ink text-right max-w-[230px] truncate">
                   {props.productTitle}
                 </span>
               </div>
             )}
             {props.buyerName && (
               <div className="flex justify-between gap-3">
-                <span className="text-[#475569] font-semibold">Pembeli</span>
-                <span className="font-bold text-[#0f172a] text-right">{props.buyerName}</span>
+                <span className="text-muted font-semibold">Pembeli</span>
+                <span className="font-bold text-ink text-right">{props.buyerName}</span>
               </div>
             )}
             {props.methodLabel && (
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[#475569] font-semibold">Metode Bayar</span>
-                <span className="inline-flex items-center gap-2 font-extrabold text-[#7e22ce] text-right">
+                <span className="text-muted font-semibold">Metode Bayar</span>
+                <span className="inline-flex items-center gap-2 font-semibold text-iris-700 text-right">
                   {props.methodCode && <PaymentMethodChip code={props.methodCode} size="sm" />}
                   <span>{props.methodLabel}</span>
                 </span>
               </div>
             )}
             <div className="flex justify-between gap-3">
-              <span className="text-[#475569] font-semibold">Total</span>
-              <span className="font-extrabold text-[#0e7490]">{formatIDR(props.totalAmount)}</span>
+              <span className="text-muted font-semibold">Total</span>
+              <span className="font-semibold text-brand-700">{formatIDR(props.totalAmount)}</span>
             </div>
             <div className="flex justify-between items-center gap-3">
-              <span className="text-[#475569] font-semibold">Status</span>
+              <span className="text-muted font-semibold">Status</span>
               <Badge variant={tone.badge}>
                 {STATUS_LABEL[props.status] ?? props.status.toUpperCase()}
               </Badge>
             </div>
             {(kind === "paid" ? props.paidAt ?? props.createdAt : props.createdAt) && (
               <div className="flex justify-between gap-3">
-                <span className="text-[#475569] font-semibold">
+                <span className="text-muted font-semibold">
                   {kind === "paid" && props.paidAt ? "Dibayar" : "Dibuat"}
                 </span>
-                <span className="font-medium text-[#0f172a]">
+                <span className="font-medium text-ink">
                   {formatDateTimeID((kind === "paid" ? props.paidAt ?? props.createdAt : props.createdAt)!)}
                 </span>
               </div>
@@ -167,7 +170,7 @@ export function OrderResultCard(props: OrderResultCardProps) {
             {kind === "failed" && (
               <Link
                 href={props.productSlug ? `/checkout/${props.productSlug}` : "/"}
-                className={`${PRIMARY_BTN} bg-[#22d3ee] text-[#0f172a] hover:bg-[#06b6d4]`}
+                className={`${PRIMARY_BTN} bg-brand-600 text-white hover:bg-brand-700`}
               >
                 <RotateCcw className="h-4 w-4" />
                 Pesan Ulang
@@ -178,7 +181,7 @@ export function OrderResultCard(props: OrderResultCardProps) {
                 href={props.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${PRIMARY_BTN} bg-[#22d3ee] text-[#0f172a] hover:bg-[#06b6d4]`}
+                className={`${PRIMARY_BTN} bg-brand-600 text-white hover:bg-brand-700`}
               >
                 Lanjutkan Bayar
                 <ExternalLink className="h-4 w-4" />
@@ -187,7 +190,7 @@ export function OrderResultCard(props: OrderResultCardProps) {
             {kind === "paid" && props.accessUrl && (
               <Link
                 href={props.accessUrl}
-                className={`${PRIMARY_BTN} bg-[#22d3ee] text-[#0f172a] hover:bg-[#06b6d4]`}
+                className={`${PRIMARY_BTN} bg-brand-600 text-white hover:bg-brand-700`}
               >
                 Buka Akses Produk
                 <ArrowRight className="h-4 w-4" />
@@ -198,8 +201,8 @@ export function OrderResultCard(props: OrderResultCardProps) {
                 href="/member"
                 className={`${PRIMARY_BTN} ${
                   kind === "paid" && props.accessUrl
-                    ? "bg-white text-[#0f172a] hover:bg-[#f3e8ff]"
-                    : "bg-[#a855f7] text-white hover:bg-[#9333ea]"
+                    ? "bg-white text-ink hover:bg-iris-50"
+                    : "bg-iris-600 text-white hover:bg-iris-700"
                 }`}
               >
                 Buka Member Area
@@ -210,7 +213,7 @@ export function OrderResultCard(props: OrderResultCardProps) {
 
           <Link
             href="/"
-            className="mt-5 inline-block text-xs font-extrabold text-[#0f172a] underline decoration-2 underline-offset-4 hover:text-[#7e22ce]"
+            className="mt-5 inline-block text-xs font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-iris-700"
           >
             Kembali ke Storefront
           </Link>

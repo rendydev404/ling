@@ -37,7 +37,7 @@ export const PAYMENT_METHODS: Record<PaymentMethodCode, PaymentMethodMeta> = {
     shortLabel: "QRIS",
     description: "Scan pakai m-banking atau e-wallet apa pun",
     logoSrc: "/payment-logos/qris.svg",
-    chipClass: "bg-[#0f172a] text-white",
+    chipClass: "bg-ink text-white",
   },
   gopay: {
     code: "gopay",

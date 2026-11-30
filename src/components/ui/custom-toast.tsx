@@ -42,32 +42,32 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={item.id}
             className={cn(
-              "pointer-events-auto flex items-start gap-3 rounded-xl border-2 border-[#0f172a] p-3.5 shadow-[4px_4px_0px_#0f172a]",
-              item.type === "success" && "bg-[#cffafe]",
-              item.type === "error" && "bg-[#ffe4e6]",
-              item.type === "info" && "bg-[#f3e8ff]"
+              "pointer-events-auto flex items-start gap-3 rounded-xl border border-line p-3.5 shadow-raised",
+              item.type === "success" && "bg-brand-100",
+              item.type === "error" && "bg-danger-50",
+              item.type === "info" && "bg-iris-50"
             )}
           >
             {item.type === "success" && (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0f172a]" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
             )}
             {item.type === "error" && (
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#e11d48]" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger-600" />
             )}
             {item.type === "info" && (
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#7e22ce]" />
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-iris-700" />
             )}
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-extrabold text-[#0f172a]">{item.title}</p>
+              <p className="text-sm font-semibold text-ink">{item.title}</p>
               {item.description && (
-                <p className="mt-0.5 text-xs font-medium text-[#334155]">{item.description}</p>
+                <p className="mt-0.5 text-xs font-medium text-ink-2">{item.description}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dismiss(item.id)}
               aria-label="Tutup notifikasi"
-              className="text-[#0f172a] hover:opacity-70 cursor-pointer"
+              className="text-ink hover:opacity-70 cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>

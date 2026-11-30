@@ -101,8 +101,8 @@ function CustomCheckIndicator({ checked }: { checked: boolean }) {
     <span
       aria-hidden="true"
       className={cn(
-        "flex h-4 w-4 shrink-0 items-center justify-center rounded border-2 border-[#0f172a] transition-colors",
-        checked ? "bg-[#a855f7] text-white" : "bg-white"
+        "flex h-4 w-4 shrink-0 items-center justify-center rounded border border-line transition-colors",
+        checked ? "bg-iris-600 text-white" : "bg-white"
       )}
     >
       {checked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -129,7 +129,7 @@ function EbookCover({
   return (
     <div
       className={cn(
-        "relative aspect-[3/4] overflow-hidden rounded-xl border-2 border-[#0f172a] bg-[#f3e8ff]",
+        "relative aspect-[3/4] overflow-hidden rounded-xl border border-line bg-iris-50",
         className
       )}
     >
@@ -145,8 +145,8 @@ function EbookCover({
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-3 text-center">
-          <BookOpen className="h-7 w-7 text-[#7e22ce]" />
-          <span className="line-clamp-3 text-[11px] font-extrabold text-[#0f172a]">{ebook?.title ?? "Cover Ebook"}</span>
+          <BookOpen className="h-7 w-7 text-iris-700" />
+          <span className="line-clamp-3 text-[11px] font-semibold text-ink">{ebook?.title ?? "Cover Ebook"}</span>
         </div>
       )}
     </div>
@@ -167,19 +167,19 @@ function ProductPicker({
 
   return (
     <div className="space-y-1.5">
-      <p className="text-xs font-extrabold uppercase tracking-wider text-[#0f172a]">
+      <p className="text-xs font-semibold uppercase tracking-wider text-ink">
         Dijual di produk
       </p>
       {products.length === 0 ? (
-        <p className="rounded-xl border-2 border-dashed border-[#0f172a] bg-[#f8fafc] px-3 py-3 text-xs font-medium text-[#475569]">
+        <p className="rounded-xl border border-dashed border-line bg-surface-2 px-3 py-3 text-xs font-medium text-muted">
           Belum ada produk Digital/Membership.{" "}
-          <Link href="/admin/products" className="font-extrabold text-[#7e22ce] underline">
+          <Link href="/admin/products" className="font-semibold text-iris-700 underline">
             Buat produk dulu
           </Link>{" "}
           agar ebook bisa dibeli. Tanpa produk, ebook hanya bisa dibaca lewat akses gratis.
         </p>
       ) : (
-        <div className="max-h-44 space-y-1.5 overflow-y-auto rounded-xl border-2 border-[#0f172a] bg-white p-2">
+        <div className="max-h-44 space-y-1.5 overflow-y-auto rounded-xl border border-line bg-white p-2">
           {products.map((p) => {
             const checked = value.includes(p.id);
             return (
@@ -190,22 +190,22 @@ function ProductPicker({
                 aria-checked={checked}
                 onClick={() => toggle(p.id)}
                 className={cn(
-                  "flex w-full cursor-pointer items-center gap-2.5 rounded-lg border-2 px-2.5 py-2 text-left text-xs font-bold transition-colors",
-                  checked ? "border-[#0f172a] bg-[#cffafe]" : "border-transparent hover:bg-[#f3e8ff]"
+                  "flex w-full cursor-pointer items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left text-xs font-bold transition-colors",
+                  checked ? "border-line bg-brand-100" : "border-transparent hover:bg-iris-50"
                 )}
               >
                 <CustomCheckIndicator checked={checked} />
-                <span className="flex-1 truncate text-[#0f172a]">{p.title}</span>
-                <span className="text-[10px] font-extrabold uppercase text-[#7e22ce]">
+                <span className="flex-1 truncate text-ink">{p.title}</span>
+                <span className="text-[10px] font-semibold uppercase text-iris-700">
                   {p.type === "membership" ? "Membership" : "Digital"}
                 </span>
-                {p.status === "draft" && <span className="text-[10px] font-bold text-[#475569]">draft</span>}
+                {p.status === "draft" && <span className="text-[10px] font-bold text-muted">draft</span>}
               </button>
             );
           })}
         </div>
       )}
-      <p className="text-[11px] text-[#475569]">
+      <p className="text-[11px] text-muted">
         Pembeli produk ini otomatis bisa membaca ebook di reader website. Produk membership membuka ebook selama langganan aktif.
       </p>
     </div>
@@ -291,7 +291,7 @@ function CoverPicker({
   const inputRef = React.useRef<HTMLInputElement>(null);
   return (
     <div className="space-y-2">
-      <EbookCover ebook={ebook} previewUrl={previewUrl} className="w-full max-w-[180px] shadow-[3px_3px_0px_#0f172a]" />
+      <EbookCover ebook={ebook} previewUrl={previewUrl} className="w-full max-w-[180px] shadow-card" />
       <input
         ref={inputRef}
         type="file"
@@ -314,21 +314,21 @@ function CoverPicker({
           </Button>
         )}
       </div>
-      <p className="max-w-[180px] text-[11px] leading-relaxed text-[#475569]">{hint}</p>
+      <p className="max-w-[180px] text-[11px] leading-relaxed text-muted">{hint}</p>
     </div>
   );
 }
 
 function DriveLinkGuide() {
   return (
-    <div className="rounded-xl border-2 border-[#0f172a] bg-[#ecfeff] p-3.5 text-xs text-[#0f172a]">
+    <div className="rounded-xl border border-line bg-brand-50 p-3.5 text-xs text-ink">
       <div className="flex items-start gap-2.5">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#22d3ee]">
-          <ShieldCheck className="h-4 w-4 text-[#0f172a]" />
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-transparent bg-brand-600">
+          <ShieldCheck className="h-4 w-4 text-ink" />
         </span>
         <div className="space-y-1">
-          <p className="font-extrabold">Cara menyambungkan PDF dari Google Drive (Tanpa API Key)</p>
-          <ol className="list-decimal space-y-0.5 pl-4 font-medium text-[#334155]">
+          <p className="font-semibold">Cara menyambungkan PDF dari Google Drive (Tanpa API Key)</p>
+          <ol className="list-decimal space-y-0.5 pl-4 font-medium text-ink-2">
             <li>Upload file PDF Anda ke Google Drive biasa.</li>
             <li>
               Klik kanan file PDF &rarr; <strong>Bagikan (Share)</strong> &rarr; ubah Akses Umum ke{" "}
@@ -541,20 +541,20 @@ function AddEbookModal({
           </div>
 
           {inspectError && (
-            <div className="rounded-xl border-2 border-[#be123c] bg-[#ffe4e6] px-3.5 py-2.5 text-xs font-bold text-[#9f1239]">
+            <div className="rounded-xl border border-danger-300 bg-danger-50 px-3.5 py-2.5 text-xs font-bold text-danger-800">
               {inspectError}
             </div>
           )}
 
           {inspected && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#0f172a] bg-[#cffafe] px-3.5 py-2.5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-brand-100 px-3.5 py-2.5 text-xs">
               <div className="flex min-w-0 items-center gap-2">
-                <FileCheck2 className="h-4 w-4 shrink-0 text-[#0e7490]" />
-                <span className="truncate font-extrabold text-[#0f172a]">
+                <FileCheck2 className="h-4 w-4 shrink-0 text-brand-700" />
+                <span className="truncate font-semibold text-ink">
                   {inspected.fileName ?? `Drive ID: ${inspected.fileId}`}
                 </span>
                 {inspected.fileSizeBytes ? (
-                  <span className="shrink-0 font-bold text-[#334155]">· {formatBytes(inspected.fileSizeBytes)}</span>
+                  <span className="shrink-0 font-bold text-ink-2">· {formatBytes(inspected.fileSizeBytes)}</span>
                 ) : null}
               </div>
               <Badge variant="success">PDF Valid · Siap Dibaca</Badge>
@@ -725,7 +725,7 @@ function EditEbookModal({
                 href={driveViewUrl(ebook.drive_file_id)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border-2 border-[#0f172a] bg-white px-3 text-xs font-extrabold text-[#0f172a] shadow-[3px_3px_0px_#0f172a] hover:bg-[#ecfeff] sm:h-11"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3 text-xs font-semibold text-ink shadow-card hover:bg-brand-50 sm:h-11"
                 title="Buka file sumber di Google Drive"
               >
                 <ExternalLink className="h-4 w-4" />
@@ -735,14 +735,14 @@ function EditEbookModal({
           </div>
 
           {inspectError && (
-            <div className="rounded-xl border-2 border-[#be123c] bg-[#ffe4e6] px-3.5 py-2.5 text-xs font-bold text-[#9f1239]">
+            <div className="rounded-xl border border-danger-300 bg-danger-50 px-3.5 py-2.5 text-xs font-bold text-danger-800">
               {inspectError}
             </div>
           )}
 
           {inspected && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#0f172a] bg-[#cffafe] px-3.5 py-2.5 text-xs">
-              <span className="truncate font-extrabold text-[#0f172a]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-brand-100 px-3.5 py-2.5 text-xs">
+              <span className="truncate font-semibold text-ink">
                 {inspected.fileName ?? inspected.fileId} · {formatBytes(inspected.fileSizeBytes)}
               </span>
               <Badge variant="success">PDF Valid</Badge>
@@ -894,7 +894,7 @@ function GrantModal({
           }
         />
 
-        <div className="rounded-xl border-2 border-[#0f172a] bg-[#f8fafc] p-3.5">
+        <div className="rounded-xl border border-line bg-surface-2 p-3.5">
           <CustomSwitch
             checked={all}
             onChange={setAll}
@@ -906,7 +906,7 @@ function GrantModal({
         {!all && (
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#0f172a]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink">
                 Pilih ebook ({selected.length} dipilih)
               </p>
               {visible.length > 0 && (
@@ -919,16 +919,16 @@ function GrantModal({
                         : [...new Set([...selected, ...visible.map((v) => v.id)])]
                     )
                   }
-                  className="cursor-pointer text-xs font-extrabold text-[#7e22ce] hover:underline"
+                  className="cursor-pointer text-xs font-semibold text-iris-700 hover:underline"
                 >
                   {allVisibleSelected ? "Batal pilih semua" : "Pilih semua"}
                 </button>
               )}
             </div>
             {ebooks.length > 6 && <CustomSearchInput value={query} onChange={setQuery} placeholder="Cari judul ebook…" />}
-            <div className="max-h-60 space-y-1.5 overflow-y-auto rounded-xl border-2 border-[#0f172a] bg-white p-2">
+            <div className="max-h-60 space-y-1.5 overflow-y-auto rounded-xl border border-line bg-white p-2">
               {visible.length === 0 ? (
-                <p className="px-2 py-4 text-center text-xs font-medium text-[#475569]">Tidak ada ebook.</p>
+                <p className="px-2 py-4 text-center text-xs font-medium text-muted">Tidak ada ebook.</p>
               ) : (
                 visible.map((e) => {
                   const checked = selected.includes(e.id);
@@ -942,13 +942,13 @@ function GrantModal({
                         setSelected(checked ? selected.filter((s) => s !== e.id) : [...selected, e.id])
                       }
                       className={cn(
-                        "flex w-full cursor-pointer items-center gap-3 rounded-lg border-2 px-2.5 py-1.5 text-left transition-colors",
-                        checked ? "border-[#0f172a] bg-[#f3e8ff]" : "border-transparent hover:bg-[#f8fafc]"
+                        "flex w-full cursor-pointer items-center gap-3 rounded-lg border px-2.5 py-1.5 text-left transition-colors",
+                        checked ? "border-line bg-iris-50" : "border-transparent hover:bg-surface-2"
                       )}
                     >
                       <CustomCheckIndicator checked={checked} />
                       <EbookCover ebook={e} className="w-8 shrink-0 rounded-md border" />
-                      <span className="flex-1 truncate text-xs font-bold text-[#0f172a]">{e.title}</span>
+                      <span className="flex-1 truncate text-xs font-bold text-ink">{e.title}</span>
                       {e.status === "draft" && <Badge>Draft</Badge>}
                     </button>
                   );
@@ -958,7 +958,7 @@ function GrantModal({
           </div>
         )}
 
-        <div className="space-y-3 rounded-xl border-2 border-[#0f172a] bg-[#f8fafc] p-3.5">
+        <div className="space-y-3 rounded-xl border border-line bg-surface-2 p-3.5">
           <CustomSwitch
             checked={withExpiry}
             onChange={setWithExpiry}
@@ -1091,8 +1091,8 @@ export function EbooksManager({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0f172a]">Ebook & Reader</h1>
-          <p className="mt-1 text-sm font-medium text-[#475569]">
+          <h1 className="text-2xl font-semibold text-ink">Ebook & Reader</h1>
+          <p className="mt-1 text-sm font-medium text-muted">
             Tempel link PDF dari Google Drive, jual lewat produk, dan tampilkan aman lewat Custom Reader di Member Area.
           </p>
         </div>
@@ -1117,14 +1117,14 @@ export function EbooksManager({
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {[
-          { label: "Total ebook", value: ebooks.length, icon: BookOpen, tone: "bg-[#cffafe]" },
-          { label: "Tampil di member", value: publishedCount, icon: Eye, tone: "bg-[#f3e8ff]" },
-          { label: "Member akses gratis", value: grantGroups.length, icon: Gift, tone: "bg-[#fef9c3]" },
+          { label: "Total ebook", value: ebooks.length, icon: BookOpen, tone: "bg-brand-100" },
+          { label: "Tampil di member", value: publishedCount, icon: Eye, tone: "bg-iris-50" },
+          { label: "Member akses gratis", value: grantGroups.length, icon: Gift, tone: "bg-warm-50" },
           {
             label: "Mode Reader",
             value: "Drive Proxy",
             icon: ShieldCheck,
-            tone: "bg-[#cffafe]",
+            tone: "bg-brand-100",
             sub: "Link Drive tersembunyi",
           },
         ].map((s) => {
@@ -1132,13 +1132,13 @@ export function EbooksManager({
           return (
             <Card key={s.label} className="p-4">
               <div className="flex items-center gap-2.5">
-                <span className={cn("flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[#0f172a]", s.tone)}>
-                  <Icon className="h-4 w-4 text-[#0f172a]" />
+                <span className={cn("flex h-9 w-9 items-center justify-center rounded-lg border border-line", s.tone)}>
+                  <Icon className="h-4 w-4 text-ink" />
                 </span>
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#475569]">{s.label}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">{s.label}</p>
               </div>
-              <p className="mt-2.5 truncate text-xl font-black text-[#0f172a]">{s.value}</p>
-              {"sub" in s && s.sub && <p className="text-[11px] font-bold text-[#475569]">{s.sub}</p>}
+              <p className="mt-2.5 truncate text-xl font-bold text-ink">{s.value}</p>
+              {"sub" in s && s.sub && <p className="text-[11px] font-bold text-muted">{s.sub}</p>}
             </Card>
           );
         })}
@@ -1187,32 +1187,32 @@ export function EbooksManager({
                 <EbookCover ebook={e} className="w-24 shrink-0 self-start" />
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="line-clamp-2 text-sm font-extrabold text-[#0f172a]">{e.title}</h3>
+                    <h3 className="line-clamp-2 text-sm font-semibold text-ink">{e.title}</h3>
                     <Badge variant={e.status === "published" ? "success" : "neutral"}>
                       {e.status === "published" ? "Tampil" : "Draft"}
                     </Badge>
                   </div>
-                  {e.author && <p className="mt-0.5 truncate text-xs font-medium text-[#475569]">{e.author}</p>}
-                  <p className="mt-1 text-[11px] font-bold text-[#475569]">
+                  {e.author && <p className="mt-0.5 truncate text-xs font-medium text-muted">{e.author}</p>}
+                  <p className="mt-1 text-[11px] font-bold text-muted">
                     {e.page_count ? `${e.page_count} hlm` : "Hlm otomatis"} · {formatBytes(e.file_size_bytes)}
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1">
                     {e.product_ebooks.length === 0 ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#b45309]">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-warm-700">
                         <Lock className="h-3 w-3" /> Belum dijual di produk
                       </span>
                     ) : (
                       e.product_ebooks.slice(0, 3).map((p) => (
                         <span
                           key={p.product_id}
-                          className="max-w-full truncate rounded-md border border-[#0f172a] bg-[#ecfeff] px-1.5 py-0.5 text-[10px] font-extrabold text-[#0f172a]"
+                          className="max-w-full truncate rounded-md border border-line bg-brand-50 px-1.5 py-0.5 text-[10px] font-semibold text-ink"
                         >
                           {productTitle.get(p.product_id) ?? "Produk"}
                         </span>
                       ))
                     )}
                     {e.product_ebooks.length > 3 && (
-                      <span className="text-[10px] font-extrabold text-[#475569]">+{e.product_ebooks.length - 3}</span>
+                      <span className="text-[10px] font-semibold text-muted">+{e.product_ebooks.length - 3}</span>
                     )}
                   </div>
                   <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
@@ -1222,12 +1222,12 @@ export function EbooksManager({
                     <Link
                       href={`/member/baca/${e.id}`}
                       target="_blank"
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border-2 border-[#0f172a] bg-white px-3 text-xs font-extrabold text-[#0f172a] shadow-[3px_3px_0px_#0f172a] hover:bg-[#ecfeff]"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-xs font-semibold text-ink shadow-card hover:bg-brand-50"
                     >
                       <Eye className="h-3.5 w-3.5" /> Pratinjau
                     </Link>
                     <Button size="icon" variant="ghost" aria-label="Hapus ebook" onClick={() => setDeleting(e)}>
-                      <Trash2 className="h-4 w-4 text-[#be123c]" />
+                      <Trash2 className="h-4 w-4 text-danger-700" />
                     </Button>
                   </div>
                 </div>
@@ -1257,7 +1257,7 @@ export function EbooksManager({
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="truncate text-sm font-extrabold text-[#0f172a]">{g.email}</p>
+                      <p className="truncate text-sm font-semibold text-ink">{g.email}</p>
                       {g.linked ? (
                         <Badge variant="success">
                           <UserCheck className="h-3 w-3" /> Punya akun
@@ -1267,8 +1267,8 @@ export function EbooksManager({
                       )}
                     </div>
                     {g.allGrant ? (
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#0f172a]">
-                        <span className="inline-flex items-center gap-1 rounded-md border-2 border-[#0f172a] bg-[#a855f7] px-2 py-0.5 text-white">
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-ink">
+                        <span className="inline-flex items-center gap-1 rounded-md border border-transparent bg-iris-600 px-2 py-0.5 text-white">
                           <InfinityIcon className="h-3.5 w-3.5" /> Semua ebook
                         </span>
                         <GrantMeta grant={g.allGrant} />
@@ -1280,13 +1280,13 @@ export function EbooksManager({
                           <span
                             key={item.id}
                             className={cn(
-                              "inline-flex max-w-full items-center gap-1.5 rounded-lg border-2 border-[#0f172a] px-2 py-1 text-[11px] font-bold",
-                              isExpired(item) ? "bg-[#f1f5f9] text-[#64748b] line-through" : "bg-[#f3e8ff] text-[#0f172a]"
+                              "inline-flex max-w-full items-center gap-1.5 rounded-lg border border-line px-2 py-1 text-[11px] font-bold",
+                              isExpired(item) ? "bg-surface-2 text-muted line-through" : "bg-iris-50 text-ink"
                             )}
                           >
                             <span className="truncate">{ebookTitle.get(item.ebook_id ?? "") ?? "Ebook"}</span>
                             {item.expires_at && (
-                              <span className="font-medium text-[#475569]">s/d {formatDateID(item.expires_at)}</span>
+                              <span className="font-medium text-muted">s/d {formatDateID(item.expires_at)}</span>
                             )}
                             <button
                               type="button"
@@ -1294,7 +1294,7 @@ export function EbooksManager({
                               onClick={() =>
                                 setRevoking({ id: item.id, label: `${ebookTitle.get(item.ebook_id ?? "") ?? "ebook"} untuk ${g.email}` })
                               }
-                              className="cursor-pointer rounded hover:bg-[#fda4af]"
+                              className="cursor-pointer rounded hover:bg-danger-100"
                             >
                               <X className="h-3 w-3" />
                             </button>
@@ -1303,7 +1303,7 @@ export function EbooksManager({
                       </div>
                     )}
                     {(g.allGrant?.note || g.items[0]?.note) && (
-                      <p className="text-[11px] font-medium text-[#475569]">Catatan: {g.allGrant?.note || g.items[0]?.note}</p>
+                      <p className="text-[11px] font-medium text-muted">Catatan: {g.allGrant?.note || g.items[0]?.note}</p>
                     )}
                   </div>
                   <div className="flex shrink-0 gap-2">
@@ -1389,8 +1389,8 @@ export function EbooksManager({
 function GrantMeta({ grant }: { grant: EbookGrant }) {
   if (isExpired(grant)) return <Badge variant="danger">Kedaluwarsa</Badge>;
   return (
-    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#475569]">
-      <CheckCircle2 className="h-3.5 w-3.5 text-[#0e7490]" />
+    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-muted">
+      <CheckCircle2 className="h-3.5 w-3.5 text-brand-700" />
       {grant.expires_at ? `Sampai ${formatDateID(grant.expires_at)}` : "Selamanya"}
     </span>
   );

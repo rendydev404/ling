@@ -509,15 +509,15 @@ export function EbookReader({
 
   // ---------------------------------------------------------------- UI
   const iconBtn = cn(
-    "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 transition-colors cursor-pointer disabled:opacity-40",
-    dark ? "border-[#334155] text-[#e2e8f0] hover:bg-[#1e293b]" : "border-[#0f172a] bg-white text-[#0f172a] hover:bg-[#ecfeff]"
+    "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer disabled:opacity-40",
+    dark ? "border-ink-2 text-[#e2e8f0] hover:bg-ink-soft" : "border-line bg-white text-ink hover:bg-brand-50"
   );
-  const activeBtn = dark ? "bg-[#334155]" : "bg-[#22d3ee] hover:bg-[#22d3ee]";
+  const activeBtn = dark ? "bg-ink-2" : "bg-brand-600 hover:bg-brand-600";
 
   return (
     <div
       ref={rootRef}
-      className={cn("fixed inset-0 z-40 flex flex-col", dark ? "bg-[#0b1120] text-[#e2e8f0]" : theme === "sepia" ? "bg-[#efe6d2]" : "bg-[#e2e8f0]")}
+      className={cn("fixed inset-0 z-40 flex flex-col", dark ? "bg-ink-deep text-[#e2e8f0]" : theme === "sepia" ? "bg-[#efe6d2]" : "bg-line")}
       onContextMenu={(e) => e.preventDefault()}
     >
       <style>{"@media print{body{display:none!important}}"}</style>
@@ -525,8 +525,8 @@ export function EbookReader({
       {/* Top bar */}
       <header
         className={cn(
-          "z-20 flex h-14 shrink-0 items-center gap-2 border-b-2 px-2 transition-transform sm:px-3",
-          dark ? "border-[#1e293b] bg-[#0f172a]" : "border-[#0f172a] bg-white",
+          "z-20 flex h-14 shrink-0 items-center gap-2 border-b px-2 transition-transform sm:px-3",
+          dark ? "border-ink-soft bg-ink" : "border-line bg-white",
           chromeHidden && "-translate-y-full absolute inset-x-0 top-0"
         )}
       >
@@ -534,8 +534,8 @@ export function EbookReader({
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-extrabold">{title}</p>
-          <p className={cn("truncate text-[11px] font-semibold", dark ? "text-[#94a3b8]" : "text-[#475569]")}>
+          <p className="truncate text-sm font-semibold">{title}</p>
+          <p className={cn("truncate text-[11px] font-semibold", dark ? "text-subtle" : "text-muted")}>
             {author ? `${author} · ` : ""}
             {numPages ? `${pct}% dibaca` : "Memuat…"}
           </p>
@@ -548,7 +548,7 @@ export function EbookReader({
           <button
             type="button"
             onClick={() => setZoom(1)}
-            className={cn("h-9 min-w-[3.5rem] rounded-lg border-2 px-2 text-xs font-extrabold cursor-pointer", dark ? "border-[#334155]" : "border-[#0f172a] bg-white")}
+            className={cn("h-9 min-w-[3.5rem] rounded-lg border px-2 text-xs font-semibold cursor-pointer", dark ? "border-ink-2" : "border-line bg-white")}
             title="Pas lebar layar"
           >
             {Math.round(zoom * 100)}%
@@ -602,14 +602,14 @@ export function EbookReader({
         {/* Side panel */}
         {panel && (
           <>
-            <div className="fixed inset-0 z-20 bg-[#0f172a]/40 md:hidden" onClick={() => setPanel(null)} />
+            <div className="fixed inset-0 z-20 bg-ink/40 md:hidden" onClick={() => setPanel(null)} />
             <aside
               className={cn(
-                "absolute inset-y-0 left-0 z-30 flex w-[min(20rem,85vw)] flex-col border-r-2 md:static md:z-0",
-                dark ? "border-[#1e293b] bg-[#0f172a]" : "border-[#0f172a] bg-white"
+                "absolute inset-y-0 left-0 z-30 flex w-[min(20rem,85vw)] flex-col border-r md:static md:z-0",
+                dark ? "border-ink-soft bg-ink" : "border-line bg-white"
               )}
             >
-              <div className={cn("flex items-center justify-between border-b-2 px-4 py-3", dark ? "border-[#1e293b]" : "border-[#0f172a]")}>
+              <div className={cn("flex items-center justify-between border-b px-4 py-3", dark ? "border-ink-soft" : "border-line")}>
                 <div className="flex gap-1">
                   {(["toc", "bookmarks", "search"] as const).map((p) => (
                     <button
@@ -617,11 +617,11 @@ export function EbookReader({
                       type="button"
                       onClick={() => setPanel(p)}
                       className={cn(
-                        "rounded-md border-2 px-2 py-1 text-[11px] font-extrabold cursor-pointer",
+                        "rounded-md border px-2 py-1 text-[11px] font-semibold cursor-pointer",
                         panel === p
                           ? dark
-                            ? "border-[#475569] bg-[#334155]"
-                            : "border-[#0f172a] bg-[#22d3ee]"
+                            ? "border-ink-2 bg-ink-2"
+                            : "border-transparent bg-brand-600"
                           : "border-transparent"
                       )}
                     >
@@ -664,9 +664,9 @@ export function EbookReader({
                             type="button"
                             onClick={() => goTo(b)}
                             className={cn(
-                              "flex-1 rounded-lg border-2 px-3 py-2 text-left text-xs font-extrabold cursor-pointer",
-                              dark ? "border-[#334155] hover:bg-[#1e293b]" : "border-[#0f172a] hover:bg-[#ecfeff]",
-                              b === current && (dark ? "bg-[#1e293b]" : "bg-[#cffafe]")
+                              "flex-1 rounded-lg border px-3 py-2 text-left text-xs font-semibold cursor-pointer",
+                              dark ? "border-ink-2 hover:bg-ink-soft" : "border-line hover:bg-brand-50",
+                              b === current && (dark ? "bg-ink-soft" : "bg-brand-100")
                             )}
                           >
                             Halaman {b}
@@ -693,8 +693,8 @@ export function EbookReader({
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Cari kata…"
                         className={cn(
-                          "h-9 min-w-0 flex-1 rounded-lg border-2 px-3 text-sm font-medium focus:outline-none",
-                          dark ? "border-[#334155] bg-[#0b1120]" : "border-[#0f172a] bg-white"
+                          "h-9 min-w-0 flex-1 rounded-lg border px-3 text-sm font-medium focus:outline-none",
+                          dark ? "border-ink-2 bg-ink-deep" : "border-line bg-white"
                         )}
                       />
                       <button type="submit" className={cn(iconBtn, activeBtn)} aria-label="Cari">
@@ -716,11 +716,11 @@ export function EbookReader({
                               if (window.innerWidth < 768) setPanel(null);
                             }}
                             className={cn(
-                              "w-full rounded-lg border-2 px-3 py-2 text-left cursor-pointer",
-                              dark ? "border-[#334155] hover:bg-[#1e293b]" : "border-[#0f172a] hover:bg-[#ecfeff]"
+                              "w-full rounded-lg border px-3 py-2 text-left cursor-pointer",
+                              dark ? "border-ink-2 hover:bg-ink-soft" : "border-line hover:bg-brand-50"
                             )}
                           >
-                            <span className="text-[10px] font-black uppercase text-[#a855f7]">Hlm {h.page}</span>
+                            <span className="text-[10px] font-bold uppercase text-iris-600">Hlm {h.page}</span>
                             <span className="mt-0.5 line-clamp-2 block text-xs font-medium">{h.snippet}</span>
                           </button>
                         </li>
@@ -746,8 +746,8 @@ export function EbookReader({
         >
           {status === "loading" && (
             <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-              <Loader2 className="h-8 w-8 animate-spin text-[#a855f7]" />
-              <p className="text-sm font-extrabold">Membuka ebook{loadPct ? ` ${loadPct}%` : "…"}</p>
+              <Loader2 className="h-8 w-8 animate-spin text-iris-600" />
+              <p className="text-sm font-semibold">Membuka ebook{loadPct ? ` ${loadPct}%` : "…"}</p>
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold opacity-70">
                 <ShieldCheck className="h-3.5 w-3.5" /> Dimuat aman dari server, hanya untuk akun Anda
               </p>
@@ -755,17 +755,17 @@ export function EbookReader({
           )}
           {status === "error" && (
             <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-              <p className="text-base font-extrabold">Ebook tidak bisa dibuka</p>
+              <p className="text-base font-semibold">Ebook tidak bisa dibuka</p>
               <p className="max-w-sm text-sm font-medium opacity-80">{error}</p>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => window.location.reload()}
-                  className="rounded-lg border-2 border-[#0f172a] bg-[#22d3ee] px-4 py-2 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a] cursor-pointer"
+                  className="rounded-lg border border-transparent bg-brand-600 px-4 py-2 text-xs font-semibold text-white shadow-card cursor-pointer"
                 >
                   Coba lagi
                 </button>
-                <Link href={backHref} className="rounded-lg border-2 border-[#0f172a] bg-white px-4 py-2 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a]">
+                <Link href={backHref} className="rounded-lg border border-line bg-white px-4 py-2 text-xs font-semibold text-ink shadow-card">
                   Kembali
                 </Link>
               </div>
@@ -795,7 +795,7 @@ export function EbookReader({
                       style={{ filter: THEME_FILTER[theme] }}
                       draggable={false}
                     />
-                    <span className="pointer-events-none absolute bottom-1.5 right-2 rounded bg-[#0f172a]/60 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                    <span className="pointer-events-none absolute bottom-1.5 right-2 rounded bg-ink/60 px-1.5 py-0.5 text-[10px] font-bold text-white">
                       {n}
                     </span>
                   </div>
@@ -810,8 +810,8 @@ export function EbookReader({
       {status === "ready" && (
         <footer
           className={cn(
-            "z-20 flex h-14 shrink-0 items-center gap-2 border-t-2 px-2 pb-[env(safe-area-inset-bottom)] transition-transform sm:px-3",
-            dark ? "border-[#1e293b] bg-[#0f172a]" : "border-[#0f172a] bg-white",
+            "z-20 flex h-14 shrink-0 items-center gap-2 border-t px-2 pb-[env(safe-area-inset-bottom)] transition-transform sm:px-3",
+            dark ? "border-ink-soft bg-ink" : "border-line bg-white",
             chromeHidden && "translate-y-full absolute inset-x-0 bottom-0"
           )}
         >
@@ -823,7 +823,7 @@ export function EbookReader({
               e.preventDefault();
               goTo(Number(pageInput) || current);
             }}
-            className="flex items-center gap-1.5 text-xs font-extrabold"
+            className="flex items-center gap-1.5 text-xs font-semibold"
           >
             <input
               value={pageInput}
@@ -832,8 +832,8 @@ export function EbookReader({
               inputMode="numeric"
               aria-label="Nomor halaman"
               className={cn(
-                "h-9 w-14 rounded-lg border-2 text-center text-sm font-extrabold focus:outline-none",
-                dark ? "border-[#334155] bg-[#0b1120]" : "border-[#0f172a] bg-white"
+                "h-9 w-14 rounded-lg border text-center text-sm font-semibold focus:outline-none",
+                dark ? "border-ink-2 bg-ink-deep" : "border-line bg-white"
               )}
             />
             <span className="whitespace-nowrap opacity-80">/ {numPages}</span>
@@ -877,7 +877,7 @@ export function EbookReader({
 
 function OutlineList({ nodes, dark, onPick, depth = 0 }: { nodes: OutlineNode[]; dark: boolean; onPick: (p: number) => void; depth?: number }) {
   return (
-    <ul className={cn("space-y-0.5", depth > 0 && "ml-3 border-l-2 pl-2", depth > 0 && (dark ? "border-[#334155]" : "border-[#cbd5e1]"))}>
+    <ul className={cn("space-y-0.5", depth > 0 && "ml-3 border-l pl-2", depth > 0 && (dark ? "border-ink-2" : "border-line-strong"))}>
       {nodes.map((node, i) => (
         <li key={`${node.title}-${i}`}>
           <button
@@ -886,8 +886,8 @@ function OutlineList({ nodes, dark, onPick, depth = 0 }: { nodes: OutlineNode[];
             onClick={() => node.page && onPick(node.page)}
             className={cn(
               "flex w-full items-start justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs cursor-pointer disabled:cursor-default disabled:opacity-60",
-              depth === 0 ? "font-extrabold" : "font-semibold",
-              dark ? "hover:bg-[#1e293b]" : "hover:bg-[#ecfeff]"
+              depth === 0 ? "font-semibold" : "font-semibold",
+              dark ? "hover:bg-ink-soft" : "hover:bg-brand-50"
             )}
           >
             <span className="line-clamp-2">{node.title}</span>

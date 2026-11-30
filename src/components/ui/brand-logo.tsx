@@ -9,6 +9,7 @@ const SIZE_CLASSES = {
   xl: "h-20 w-20 sm:h-24 sm:w-24",
 } as const;
 
+/** Flat vector app-icon mark: corporate blue squircle + tag monogram. */
 export function BrandLogo({
   size = "sm",
   className,
@@ -16,70 +17,31 @@ export function BrandLogo({
   size?: keyof typeof SIZE_CLASSES;
   className?: string;
 }) {
+  const id = React.useId().replace(/:/g, "");
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="328 228 544 544"
+      viewBox="0 0 64 64"
       aria-hidden="true"
       className={cn("shrink-0 select-none", SIZE_CLASSES[size], className)}
     >
-      <rect x="360" y="260" width="496" height="496" rx="112" fill="#0f172a" />
-      <rect
-        x="340"
-        y="240"
-        width="496"
-        height="496"
-        rx="112"
-        fill="#ecfeff"
-        stroke="#0f172a"
-        strokeWidth="18"
+      <defs>
+        <linearGradient id={`lg-${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#3366ff" />
+          <stop offset="1" stopColor="#1a41c4" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="18" fill={`url(#lg-${id})`} />
+      <circle cx="52" cy="10" r="16" fill="#ffffff" opacity="0.1" />
+      <path
+        d="M24 15 h14 l8 9 v22 a4 4 0 0 1 -4 4 h-22 a4 4 0 0 1 -4 -4 v-22 z"
+        fill="#ffffff"
+        transform="rotate(-8 32 32)"
       />
-      <g transform="rotate(-8 588 488)">
-        <path
-          d="M 496 294 H 680 L 746 376 V 654 A 36 36 0 0 1 710 690 H 466 A 36 36 0 0 1 430 654 V 376 Z"
-          fill="#0f172a"
-          transform="translate(16, 16)"
-        />
-        <path
-          d="M 496 294 H 680 L 746 376 V 654 A 36 36 0 0 1 710 690 H 466 A 36 36 0 0 1 430 654 V 376 Z"
-          fill="#22d3ee"
-          stroke="#0f172a"
-          strokeWidth="18"
-          strokeLinejoin="round"
-        />
-        <circle
-          cx="588"
-          cy="354"
-          r="24"
-          fill="#ffffff"
-          stroke="#0f172a"
-          strokeWidth="14"
-        />
-        <rect
-          x="476"
-          y="408"
-          width="224"
-          height="236"
-          rx="28"
-          fill="#a855f7"
-          stroke="#0f172a"
-          strokeWidth="15"
-        />
-        <path
-          d="M 524 450 H 578 V 554 H 656 V 604 H 524 Z"
-          fill="#ffffff"
-          stroke="#0f172a"
-          strokeWidth="13"
-          strokeLinejoin="round"
-        />
-        <circle
-          cx="634"
-          cy="484"
-          r="22"
-          fill="#fde047"
-          stroke="#0f172a"
-          strokeWidth="12"
-        />
+      <g transform="rotate(-8 32 32)">
+        <circle cx="31" cy="21" r="2.6" fill="#2152eb" />
+        <path d="M24 28 h5 v11 h9 v5 h-14 z" fill="#2152eb" />
+        <circle cx="38" cy="30" r="3.2" fill="#14b8a6" />
       </g>
     </svg>
   );

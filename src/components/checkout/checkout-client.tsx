@@ -229,18 +229,18 @@ export function CheckoutClient({
   }
 
   return (
-    <div className="min-h-screen text-[#0f172a]">
+    <div className="min-h-screen text-ink">
 
-      <header className="sticky top-0 z-20 border-b-2 border-[#0f172a] bg-white">
+      <header className="sticky top-0 z-20 border-b border-line bg-white">
         <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4">
           <Link
             href={`/p/${product.slug}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#0f172a] bg-white px-2.5 py-1 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1 text-xs font-semibold text-ink shadow-card hover:bg-brand-50"
           >
             <ArrowLeft className="h-4 w-4" />
             Kembali
           </Link>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#0f172a] bg-[#67e8f9] px-2.5 py-1 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a]">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-brand-100 px-2.5 py-1 text-xs font-semibold text-ink shadow-card">
             <Lock className="h-3.5 w-3.5" />
             Checkout Aman Midtrans
           </span>
@@ -252,7 +252,7 @@ export function CheckoutClient({
           {/* Left Form */}
           <div className="lg:col-span-7 space-y-5">
             <Card className="p-6 space-y-4">
-              <h2 className="text-base font-extrabold text-[#0f172a]">1. Informasi Pembeli</h2>
+              <h2 className="text-base font-semibold text-ink">1. Informasi Pembeli</h2>
               <Input
                 label="Nama Lengkap"
                 required
@@ -281,7 +281,7 @@ export function CheckoutClient({
 
             {(product.type === "donation" || product.is_pay_what_you_want) && (
               <Card className="p-6 space-y-4">
-                <h2 className="text-base font-extrabold text-[#0f172a]">
+                <h2 className="text-base font-semibold text-ink">
                   2. Pilih Nominal Dukungan
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -293,11 +293,11 @@ export function CheckoutClient({
                           key={amt}
                           type="button"
                           onClick={() => setCustomAmount(String(amt))}
-                          className={`h-10 rounded-xl border-2 border-[#0f172a] text-xs font-extrabold transition-all cursor-pointer ${
-                            active
-                              ? "bg-[#22d3ee] text-[#0f172a] shadow-[3px_3px_0px_#0f172a]"
-                              : "bg-white text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#f3e8ff]"
-                          }`}
+                          className={`h-10 rounded-xl border border-line text-xs font-semibold transition-all cursor-pointer ${
+ active
+ ? "bg-brand-600 text-white shadow-card"
+ : "bg-white text-ink shadow-card hover:bg-iris-50"
+ }`}
                         >
                           {formatIDR(amt)}
                         </button>
@@ -330,7 +330,7 @@ export function CheckoutClient({
 
             {product.type === "appointment" && (
               <Card className="p-6 space-y-4">
-                <h2 className="text-base font-extrabold text-[#0f172a]">
+                <h2 className="text-base font-semibold text-ink">
                   2. Pilih Jadwal Sesi 1-on-1
                 </h2>
                 <CustomDatePicker
@@ -343,7 +343,7 @@ export function CheckoutClient({
                 />
                 {bookingDate && (
                   <div className="space-y-2 pt-2">
-                    <span className="block text-xs font-extrabold uppercase tracking-wider text-[#0f172a]">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-ink">
                       Pilih Jam Tersedia (WIB)
                     </span>
                     <CustomTimeSlotPicker
@@ -365,7 +365,7 @@ export function CheckoutClient({
 
             {product.type === "physical" && (
               <Card className="p-6 space-y-4">
-                <h2 className="text-base font-extrabold text-[#0f172a]">
+                <h2 className="text-base font-semibold text-ink">
                   2. Varian & Alamat Pengiriman
                 </h2>
                 {variants.length > 0 && (
@@ -437,36 +437,36 @@ export function CheckoutClient({
             {orderBumpProduct && (
               <div
                 onClick={() => setIncludeOrderBump((prev) => !prev)}
-                className={`rounded-2xl border-2 border-[#0f172a] p-5 shadow-[4px_4px_0px_#0f172a] transition-all cursor-pointer ${
-                  includeOrderBump
-                    ? "bg-[#f3e8ff]"
-                    : "border-dashed bg-white hover:bg-[#ecfeff]"
-                }`}
+                className={`rounded-2xl border border-line p-5 shadow-raised transition-all cursor-pointer ${
+ includeOrderBump
+ ? "bg-iris-50"
+ : "border-dashed bg-white hover:bg-brand-50"
+ }`}
               >
                 <div className="flex items-start gap-3.5">
                   <div
-                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a] ${
-                      includeOrderBump
-                        ? "bg-[#a855f7] text-white"
-                        : "bg-white"
-                    }`}
+                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-line shadow-card ${
+ includeOrderBump
+ ? "bg-iris-600 text-white"
+ : "bg-white"
+ }`}
                   >
                     {includeOrderBump && <Check className="h-4 w-4" />}
                   </div>
                   <div className="flex-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#7e22ce]">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-iris-700">
                       <Sparkles className="h-3.5 w-3.5" />
                       Penawaran Tambahan Sekali Klik (Order Bump)
                     </div>
-                    <p className="mt-1 text-sm font-extrabold text-[#0f172a]">
+                    <p className="mt-1 text-sm font-semibold text-ink">
                       {product.order_bump_headline || `Tambahkan ${orderBumpProduct.title}`}
                     </p>
-                    <p className="mt-0.5 text-xs font-medium text-[#334155]">
+                    <p className="mt-0.5 text-xs font-medium text-ink-2">
                       Cukup tambah{" "}
-                      <span className="font-extrabold text-[#0e7490]">
+                      <span className="font-semibold text-brand-700">
                         {formatIDR(product.order_bump_price ?? orderBumpProduct.price)}
                       </span>{" "}
-                      <span className="line-through text-[#64748b]">
+                      <span className="line-through text-muted">
                         {formatIDR(orderBumpProduct.price)}
                       </span>
                     </p>
@@ -477,7 +477,7 @@ export function CheckoutClient({
 
             {grandTotal > 0 && (
               <Card className="p-6 space-y-4">
-                <h2 className="text-base font-extrabold text-[#0f172a]">
+                <h2 className="text-base font-semibold text-ink">
                   {product.type === "donation" ||
                   product.is_pay_what_you_want ||
                   product.type === "appointment" ||
@@ -498,11 +498,11 @@ export function CheckoutClient({
           {/* Right Order Summary */}
           <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
             <Card className="p-6 space-y-5">
-              <h2 className="text-base font-extrabold text-[#0f172a]">Ringkasan Pesanan</h2>
+              <h2 className="text-base font-semibold text-ink">Ringkasan Pesanan</h2>
 
-              <div className="flex items-start gap-3 pb-4 border-b-2 border-[#0f172a]">
+              <div className="flex items-start gap-3 pb-4 border-b border-line">
                 <div
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a] ${meta.accentBg} ${meta.accentText}`}
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line shadow-card ${meta.accentBg} ${meta.accentText}`}
                 >
                   {product.thumbnail_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -516,21 +516,21 @@ export function CheckoutClient({
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-extrabold text-[#0f172a] leading-snug">
+                  <p className="text-sm font-semibold text-ink leading-snug">
                     {product.title}
                   </p>
-                  <p className="text-xs font-medium text-[#475569] mt-0.5">
+                  <p className="text-xs font-medium text-muted mt-0.5">
                     {selectedVariant ? selectedVariant.name : meta.label} · Qty {quantity}
                   </p>
                 </div>
-                <span className="text-sm font-extrabold text-[#0f172a]">
+                <span className="text-sm font-semibold text-ink">
                   {formatIDR(mainSubtotal)}
                 </span>
               </div>
 
               {/* Voucher Input */}
               <div className="space-y-2">
-                <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0f172a]">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-ink">
                   Punya Kode Voucher?
                 </label>
                 <div className="flex gap-2">
@@ -550,7 +550,7 @@ export function CheckoutClient({
                   </Button>
                 </div>
                 {appliedVoucher && (
-                  <p className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#0f172a] bg-[#cffafe] px-2.5 py-1 text-xs font-extrabold text-[#0f172a]">
+                  <p className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-brand-100 px-2.5 py-1 text-xs font-semibold text-ink">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Kode {appliedVoucher.code} aktif (-{formatIDR(appliedVoucher.discountAmount)})
                   </p>
@@ -558,32 +558,32 @@ export function CheckoutClient({
               </div>
 
               {/* Breakdown */}
-              <div className="space-y-2 border-t-2 border-[#0f172a] pt-4 text-xs font-semibold">
-                <div className="flex justify-between text-[#334155]">
+              <div className="space-y-2 border-t border-line pt-4 text-xs font-semibold">
+                <div className="flex justify-between text-ink-2">
                   <span>Subtotal Produk</span>
-                  <span className="font-extrabold text-[#0f172a]">{formatIDR(mainSubtotal)}</span>
+                  <span className="font-semibold text-ink">{formatIDR(mainSubtotal)}</span>
                 </div>
                 {bumpPrice > 0 && (
-                  <div className="flex justify-between text-[#334155]">
+                  <div className="flex justify-between text-ink-2">
                     <span>Order Bump</span>
-                    <span className="font-extrabold text-[#7e22ce]">{formatIDR(bumpPrice)}</span>
+                    <span className="font-semibold text-iris-700">{formatIDR(bumpPrice)}</span>
                   </div>
                 )}
                 {discountAmount > 0 && (
-                  <div className="flex justify-between text-[#0e7490]">
+                  <div className="flex justify-between text-brand-700">
                     <span>Diskon Voucher</span>
-                    <span className="font-extrabold">-{formatIDR(discountAmount)}</span>
+                    <span className="font-semibold">-{formatIDR(discountAmount)}</span>
                   </div>
                 )}
                 {shippingCost > 0 && (
-                  <div className="flex justify-between text-[#334155]">
+                  <div className="flex justify-between text-ink-2">
                     <span>Ongkir ({selectedCourier?.name})</span>
-                    <span className="font-extrabold text-[#0f172a]">{formatIDR(shippingCost)}</span>
+                    <span className="font-semibold text-ink">{formatIDR(shippingCost)}</span>
                   </div>
                 )}
-                <div className="flex justify-between border-t-2 border-[#0f172a] pt-3 text-base font-extrabold text-[#0f172a]">
+                <div className="flex justify-between border-t border-line pt-3 text-base font-semibold text-ink">
                   <span>Total Bayar</span>
-                  <span className="rounded-lg border-2 border-[#0f172a] bg-[#67e8f9] px-2.5 py-0.5 shadow-[2px_2px_0px_#0f172a]">
+                  <span className="rounded-lg border border-line bg-brand-100 px-2.5 py-0.5 shadow-card">
                     {formatIDR(grandTotal)}
                   </span>
                 </div>
@@ -593,8 +593,8 @@ export function CheckoutClient({
                 Bayar Sekarang — {formatIDR(grandTotal)}
               </Button>
 
-              <div className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-[#334155]">
-                <ShieldCheck className="h-4 w-4 text-[#0891b2]" />
+              <div className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-ink-2">
+                <ShieldCheck className="h-4 w-4 text-brand-600" />
                 <span>Pembayaran diproses aman oleh Midtrans</span>
               </div>
             </Card>

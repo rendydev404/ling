@@ -22,14 +22,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-extrabold uppercase tracking-wider text-[#0f172a]"
+            className="block text-[13px] font-semibold text-ink-2"
           >
             {label}
           </label>
         )}
         <div className="relative">
           {leftIcon && (
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#0f172a]">
+            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-subtle">
               {leftIcon}
             </span>
           )}
@@ -38,16 +38,16 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             type={safeType}
             className={cn(
-              "w-full h-10 rounded-xl border-2 border-[#0f172a] bg-white px-3.5 text-sm font-medium text-[#0f172a] placeholder:text-[#64748b] shadow-[2px_2px_0px_#0f172a] transition-all focus:outline-none focus:bg-[#ecfeff]/50 focus:shadow-[4px_4px_0px_#22d3ee] disabled:bg-[#f1f5f9] disabled:text-[#64748b]",
-              leftIcon && "pl-9",
-              error && "border-[#e11d48] bg-[#ffe4e6]/40 focus:shadow-[4px_4px_0px_#e11d48]",
+              "w-full h-12 rounded-xl border border-line bg-white px-4 text-base sm:text-sm font-medium text-ink placeholder:text-muted shadow-card transition-all focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/12 disabled:bg-surface-2 disabled:text-muted",
+              leftIcon && "pl-10",
+              error && "border-danger-200 bg-danger-50/40 focus:shadow-raised",
               className
             )}
             {...props}
           />
         </div>
-        {error && <p className="text-xs font-bold text-[#e11d48]">{error}</p>}
-        {!error && helperText && <p className="text-xs font-medium text-[#475569]">{helperText}</p>}
+        {error && <p className="text-xs font-bold text-danger-600">{error}</p>}
+        {!error && helperText && <p className="text-xs font-medium text-muted">{helperText}</p>}
       </div>
     );
   }
@@ -71,7 +71,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         {label && (
           <label
             htmlFor={textareaId}
-            className="block text-xs font-extrabold uppercase tracking-wider text-[#0f172a]"
+            className="block text-[13px] font-semibold text-ink-2"
           >
             {label}
           </label>
@@ -80,14 +80,14 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={textareaId}
           className={cn(
-            "w-full min-h-[96px] rounded-xl border-2 border-[#0f172a] bg-white px-3.5 py-2.5 text-sm font-medium text-[#0f172a] placeholder:text-[#64748b] shadow-[2px_2px_0px_#0f172a] transition-all focus:outline-none focus:bg-[#ecfeff]/50 focus:shadow-[4px_4px_0px_#22d3ee] disabled:bg-[#f1f5f9] resize-y",
-            error && "border-[#e11d48] bg-[#ffe4e6]/40 focus:shadow-[4px_4px_0px_#e11d48]",
+            "w-full min-h-[104px] rounded-xl border border-line bg-white px-4 py-3 text-base sm:text-sm font-medium text-ink placeholder:text-muted shadow-card transition-all focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/12 disabled:bg-surface-2 resize-y",
+            error && "border-danger-200 bg-danger-50/40 focus:shadow-raised",
             className
           )}
           {...props}
         />
-        {error && <p className="text-xs font-bold text-[#e11d48]">{error}</p>}
-        {!error && helperText && <p className="text-xs font-medium text-[#475569]">{helperText}</p>}
+        {error && <p className="text-xs font-bold text-danger-600">{error}</p>}
+        {!error && helperText && <p className="text-xs font-medium text-muted">{helperText}</p>}
       </div>
     );
   }
@@ -110,21 +110,21 @@ export function CustomSearchInput({
 }: CustomSearchInputProps) {
   return (
     <div className={cn("relative w-full", className)}>
-      <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0f172a]" />
+      <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink" />
       <input
         type="text"
         role="searchbox"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full h-10 rounded-xl border-2 border-[#0f172a] bg-white pl-10 pr-9 text-sm font-medium text-[#0f172a] placeholder:text-[#64748b] shadow-[3px_3px_0px_#0f172a] transition-all focus:outline-none focus:bg-[#ecfeff]/50 focus:shadow-[4px_4px_0px_#22d3ee]"
+        className="w-full h-11 rounded-xl border border-line bg-white pl-10 pr-9 text-base sm:text-sm font-medium text-ink placeholder:text-muted shadow-card transition-all focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/12"
       />
       {value && (
         <button
           type="button"
           onClick={() => onChange("")}
           aria-label="Hapus pencarian"
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-6 w-6 items-center justify-center rounded-md border border-[#0f172a] bg-[#f3e8ff] text-[#0f172a] hover:bg-[#a855f7] hover:text-white cursor-pointer"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-6 w-6 items-center justify-center rounded-md border border-line bg-iris-50 text-ink hover:bg-iris-600 hover:text-white cursor-pointer"
         >
           <X className="h-3.5 w-3.5" />
         </button>

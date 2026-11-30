@@ -63,15 +63,15 @@ export function AffiliateProgramControl({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
           <div
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#0f172a] shadow-[3px_3px_0px_#0f172a] ${
-              enabled ? "bg-[#22d3ee] text-[#0f172a]" : "bg-[#e2e8f0] text-[#475569]"
-            }`}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line shadow-card ${
+ enabled ? "bg-brand-600 text-white" : "bg-line text-muted"
+ }`}
           >
             <Users className="h-5 w-5" />
           </div>
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-sm sm:text-base font-black text-[#0f172a]">
+              <h2 className="text-sm sm:text-base font-bold text-ink">
                 Status Program Affiliate Publik
               </h2>
               <Badge variant={enabled ? "success" : "danger"}>
@@ -88,7 +88,7 @@ export function AffiliateProgramControl({
                 )}
               </Badge>
             </div>
-            <p className="text-xs font-medium text-[#475569] leading-relaxed max-w-xl">
+            <p className="text-xs font-medium text-muted leading-relaxed max-w-xl">
               {enabled
                 ? "Tombol Affiliate muncul di Storefront & Katalog Produk, dan pengunjung dapat mendaftar atau masuk ke Dashboard Affiliate."
                 : "Tombol Affiliate disembunyikan sepenuhnya dari Storefront & Katalog, serta halaman pendaftaran Affiliate dinonaktifkan."}
@@ -96,7 +96,7 @@ export function AffiliateProgramControl({
           </div>
         </div>
 
-        <div className="shrink-0 flex items-center justify-end sm:pl-4 border-t-2 sm:border-t-0 border-[#0f172a]/10 pt-3 sm:pt-0">
+        <div className="shrink-0 flex items-center justify-end sm:pl-4 border-t sm:border-t-0 border-line pt-3 sm:pt-0">
           <CustomSwitch
             checked={enabled}
             disabled={saving}

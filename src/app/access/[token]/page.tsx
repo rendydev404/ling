@@ -22,17 +22,17 @@ export default async function AccessPage({ params }: { params: Promise<{ token: 
     return (
       <div className="min-h-screen px-4 py-14 flex justify-center">
         <Card className="w-full max-w-md p-6 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-[#0f172a] bg-[#fda4af] shadow-[3px_3px_0px_#0f172a]">
-            <ShieldAlert className="h-7 w-7 text-[#0f172a]" />
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-danger-100 shadow-card">
+            <ShieldAlert className="h-7 w-7 text-ink" />
           </div>
-          <h1 className="mt-4 text-lg font-extrabold text-[#0f172a]">Link akses tidak valid</h1>
-          <p className="mt-1.5 text-xs font-medium text-[#475569]">
+          <h1 className="mt-4 text-lg font-semibold text-ink">Link akses tidak valid</h1>
+          <p className="mt-1.5 text-xs font-medium text-muted">
             Pastikan kamu membuka link lengkap dari email pembelian, atau pembayaran pesanan ini belum
             selesai.
           </p>
           <Link
             href="/member"
-            className="mt-5 inline-block text-xs font-extrabold text-[#0f172a] underline decoration-2 underline-offset-4"
+            className="mt-5 inline-block text-xs font-semibold text-ink underline decoration-2 underline-offset-4"
           >
             Buka Member Area
           </Link>

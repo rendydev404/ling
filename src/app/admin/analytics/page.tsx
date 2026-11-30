@@ -73,82 +73,82 @@ export default async function AdminAnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-[#0f172a]">Analitik & Konversi</h1>
-        <p className="mt-1 text-sm font-medium text-[#475569]">
+        <h1 className="text-2xl font-semibold text-ink">Analitik & Konversi</h1>
+        <p className="mt-1 text-sm font-medium text-muted">
           Pantau trafik bio, klik blok, rasio konversi, dan tren omzet toko secara real-time.
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-5">
-          <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#334155]">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-2">
             <span>Gross Revenue</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#22d3ee] text-[#0f172a] shadow-[2px_2px_0px_#0f172a]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-transparent bg-brand-600 text-white shadow-card">
               <Banknote className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-3 text-2xl font-extrabold text-[#0f172a]">
+          <p className="mt-3 text-2xl font-semibold text-ink">
             {formatIDR(grossRevenue)}
           </p>
         </Card>
         <Card className="p-5">
-          <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#334155]">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-2">
             <span>Page Views</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#d8b4fe] text-[#0f172a] shadow-[2px_2px_0px_#0f172a]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-iris-100 text-ink shadow-card">
               <Eye className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-3 text-2xl font-extrabold text-[#0f172a]">
+          <p className="mt-3 text-2xl font-semibold text-ink">
             {pageViews.toLocaleString("id-ID")}
           </p>
         </Card>
         <Card className="p-5">
-          <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#334155]">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-2">
             <span>Total Klik Link</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#67e8f9] text-[#0f172a] shadow-[2px_2px_0px_#0f172a]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-brand-100 text-ink shadow-card">
               <MousePointerClick className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-3 text-2xl font-extrabold text-[#0f172a]">
+          <p className="mt-3 text-2xl font-semibold text-ink">
             {linkClicks.toLocaleString("id-ID")}
           </p>
         </Card>
         <Card className="p-5">
-          <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#334155]">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-2">
             <span>Conversion Rate</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#a855f7] text-white shadow-[2px_2px_0px_#0f172a]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-transparent bg-iris-600 text-white shadow-card">
               <TrendingUp className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-3 text-2xl font-extrabold text-[#7e22ce]">{conversionRate}%</p>
+          <p className="mt-3 text-2xl font-semibold text-iris-700">{conversionRate}%</p>
         </Card>
       </div>
 
       {/* Neobrutalist Bar Revenue Chart */}
       <Card className="p-6">
-        <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0f172a] mb-1">
+        <h2 className="text-sm font-semibold uppercase tracking-wider text-ink mb-1">
           Tren Omzet 7 Hari Terakhir
         </h2>
-        <p className="text-xs font-medium text-[#475569] mb-6">
+        <p className="text-xs font-medium text-muted mb-6">
           Visualisasi performa harian berdasarkan pesanan berstatus lunas dari database.
         </p>
 
         <div className="grid grid-cols-7 gap-3 items-end h-52 pt-4">
           {last7Days.map((d, idx) => {
             const pct = d.revenue > 0 ? Math.max(10, Math.round((d.revenue / maxDayRev) * 100)) : 4;
-            const barColor = idx % 2 === 0 ? "bg-[#22d3ee]" : "bg-[#a855f7]";
+            const barColor = idx % 2 === 0 ? "bg-brand-600" : "bg-iris-600";
             return (
               <div key={d.key} className="flex flex-col items-center gap-2 h-full justify-end">
-                <span className="text-[10px] font-extrabold text-[#0f172a]">
+                <span className="text-[10px] font-semibold text-ink">
                   {d.revenue >= 1000 ? `${Math.round(d.revenue / 1000)}k` : formatIDR(d.revenue)}
                 </span>
-                <div className="w-full max-w-[44px] h-36 flex items-end rounded-lg border-2 border-[#0f172a] bg-[#f4f8fb] overflow-hidden p-0.5">
+                <div className="w-full max-w-[44px] h-36 flex items-end rounded-lg border border-line bg-canvas overflow-hidden p-0.5">
                   <div
-                    className={`w-full ${barColor} rounded-xs border border-[#0f172a] transition-all`}
+                    className={`w-full ${barColor} rounded-xs border border-line transition-all`}
                     style={{ height: `${pct}%` }}
                   />
                 </div>
-                <span className="text-xs font-extrabold text-[#0f172a]">{d.label}</span>
+                <span className="text-xs font-semibold text-ink">{d.label}</span>
               </div>
             );
           })}

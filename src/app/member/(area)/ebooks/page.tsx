@@ -12,8 +12,8 @@ export default async function MemberEbooksPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-[#0f172a]">Perpustakaan Ebook</h1>
-        <p className="mt-1 text-sm font-medium text-[#475569]">
+        <h1 className="text-2xl font-semibold text-ink">Perpustakaan Ebook</h1>
+        <p className="mt-1 text-sm font-medium text-muted">
           {owned} dari {ebooks.length} ebook sudah terbuka untuk Anda. Ebook terkunci bisa dibuka dengan membelinya.
         </p>
       </div>

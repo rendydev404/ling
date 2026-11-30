@@ -102,10 +102,10 @@ function CopyButton({ value, label }: { value: string; label: string }) {
           // clipboard blocked; user can still select the text
         }
       }}
-      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border-2 border-[#0f172a] bg-white px-3 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a] transition-all hover:bg-[#ecfeff] active:translate-x-px active:translate-y-px active:shadow-none cursor-pointer"
+      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-xs font-semibold text-ink shadow-card transition-all hover:bg-brand-50 active:scale-[0.98] active:shadow-none cursor-pointer"
       aria-label={label}
     >
-      {copied ? <Check className="h-3.5 w-3.5 text-[#0e7490]" /> : <Copy className="h-3.5 w-3.5" />}
+      {copied ? <Check className="h-3.5 w-3.5 text-brand-700" /> : <Copy className="h-3.5 w-3.5" />}
       {copied ? "Tersalin" : "Salin"}
     </button>
   );
@@ -113,12 +113,12 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 
 function CodeRow({ caption, value }: { caption: string; value: string }) {
   return (
-    <div className="rounded-xl border-2 border-[#0f172a] bg-white p-3.5 shadow-[3px_3px_0px_#0f172a]">
-      <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#475569]">
+    <div className="rounded-xl border border-line bg-white p-3.5 shadow-card">
+      <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted">
         {caption}
       </span>
       <div className="mt-1 flex items-center justify-between gap-3">
-        <span className="font-mono text-lg sm:text-xl font-black tracking-wider text-[#0f172a] break-all">
+        <span className="font-mono text-lg sm:text-xl font-bold tracking-wider text-ink break-all">
           {value}
         </span>
         <CopyButton value={value} label={`Salin ${caption}`} />
@@ -202,17 +202,17 @@ export function PaymentPanel({
 
   if (expired) {
     return (
-      <div className="rounded-2xl border-2 border-[#0f172a] bg-[#ffe4e6] p-5 text-left shadow-[4px_4px_0px_#0f172a]">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#0f172a]">
+      <div className="rounded-2xl border border-line bg-danger-50 p-5 text-left shadow-raised">
+        <div className="flex items-center gap-2 text-sm font-semibold text-ink">
           <TriangleAlert className="h-5 w-5" />
           Waktu pembayaran sudah habis
         </div>
-        <p className="mt-1.5 text-xs font-medium text-[#334155]">
+        <p className="mt-1.5 text-xs font-medium text-ink-2">
           Kode pembayaran ini tidak bisa dipakai lagi. Silakan buat pesanan baru dari halaman produk.
         </p>
         <Link
           href="/"
-          className="mt-4 inline-flex h-10 items-center justify-center rounded-xl border-2 border-[#0f172a] bg-white px-4 text-xs font-extrabold text-[#0f172a] shadow-[3px_3px_0px_#0f172a] hover:bg-[#ecfeff]"
+          className="mt-4 inline-flex h-10 items-center justify-center rounded-xl border border-line bg-white px-4 text-xs font-semibold text-ink shadow-card hover:bg-brand-50"
         >
           Kembali ke Storefront
         </Link>
@@ -229,30 +229,30 @@ export function PaymentPanel({
   return (
     <div className="space-y-4 text-left">
       {instructions.isSimulated && (
-        <p className="rounded-lg border-2 border-dashed border-[#0f172a] bg-[#fef9c3] px-3 py-2 text-[11px] font-bold text-[#713f12]">
+        <p className="rounded-lg border border-dashed border-line bg-warm-50 px-3 py-2 text-[11px] font-bold text-warm-800">
           Mode simulasi: server key Midtrans belum diatur, kode di bawah hanya contoh.
         </p>
       )}
 
       {/* Amount + countdown */}
       <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] items-stretch gap-3">
-        <div className="min-w-0 rounded-xl border-2 border-[#0f172a] bg-[#67e8f9] p-3.5 shadow-[3px_3px_0px_#0f172a]">
-          <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#0f172a]/70">
+        <div className="min-w-0 rounded-xl border border-line bg-brand-100 p-3.5 shadow-card">
+          <span className="block text-[11px] font-semibold uppercase tracking-wider text-ink/70">
             Total Bayar
           </span>
           <div className="mt-0.5 flex items-center justify-between gap-2">
-            <span className="text-xl sm:text-2xl font-black text-[#0f172a]">
+            <span className="text-xl sm:text-2xl font-bold text-ink">
               {formatIDR(totalAmount)}
             </span>
             <CopyButton value={String(Math.round(totalAmount))} label="Salin nominal" />
           </div>
         </div>
         {remainingMs !== null && (
-          <div className="rounded-xl border-2 border-[#0f172a] bg-[#fde047] p-3.5 shadow-[3px_3px_0px_#0f172a]">
-            <span className="flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0f172a]/70">
+          <div className="rounded-xl border border-line bg-warm-100 p-3.5 shadow-card">
+            <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-ink/70">
               <Timer className="h-3.5 w-3.5" /> Bayar Dalam
             </span>
-            <span className="mt-0.5 block font-mono text-xl sm:text-2xl font-black tabular-nums text-[#0f172a]">
+            <span className="mt-0.5 block font-mono text-xl sm:text-2xl font-bold tabular-nums text-ink">
               {formatRemaining(remainingMs)}
             </span>
           </div>
@@ -262,12 +262,12 @@ export function PaymentPanel({
       {/* Method header */}
       <div className="flex items-center gap-2.5">
         <PaymentMethodChip code={instructions.method} />
-        <span className="text-sm font-extrabold text-[#0f172a]">{meta.label}</span>
+        <span className="text-sm font-semibold text-ink">{meta.label}</span>
       </div>
 
       {/* Method specific block */}
       {(qrSvg || qrImageAllowed) && (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-[#0f172a] bg-white p-4 shadow-[4px_4px_0px_#0f172a]">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-line bg-white p-4 shadow-raised">
           {qrSvg ? (
             <div
               className="w-full max-w-[260px] aspect-square [&>svg]:h-full [&>svg]:w-full"
@@ -286,7 +286,7 @@ export function PaymentPanel({
             />
           )}
           {instructions.method === "qris" && (
-            <span className="text-[11px] font-bold text-[#475569]">
+            <span className="text-[11px] font-bold text-muted">
               Bisa dibayar dengan semua aplikasi yang mendukung QRIS
             </span>
           )}
@@ -294,7 +294,7 @@ export function PaymentPanel({
             <button
               type="button"
               onClick={handleDownloadQr}
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0f172a] underline decoration-2 underline-offset-4 hover:text-[#7e22ce] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-iris-700 cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" /> Simpan Kode QR
             </button>
@@ -322,14 +322,14 @@ export function PaymentPanel({
         instructions.deeplinkUrl ? (
           <a
             href={instructions.deeplinkUrl}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-[#0f172a] bg-[#22d3ee] px-4 text-sm font-extrabold text-[#0f172a] shadow-[3px_3px_0px_#0f172a] transition-all hover:bg-[#06b6d4] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#0f172a]"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-brand-600 px-4 text-sm font-semibold text-white shadow-card transition-all hover:bg-brand-700 hover:-translate-y-px hover:shadow-raised"
           >
             <Smartphone className="h-4 w-4" />
             Bayar di {meta.label}
             <ExternalLink className="h-4 w-4" />
           </a>
         ) : (
-          <div className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#0f172a] bg-[#f8fafc] px-4 text-xs font-extrabold text-[#475569]">
+          <div className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-surface-2 px-4 text-xs font-semibold text-muted">
             <Smartphone className="h-4 w-4" />
             Tombol Bayar di {meta.label} muncul saat Midtrans aktif
           </div>
@@ -337,12 +337,12 @@ export function PaymentPanel({
       )}
 
       {/* Steps */}
-      <div className="rounded-xl border-2 border-[#0f172a] bg-[#f4f8fb] p-4 shadow-[3px_3px_0px_#0f172a]">
-        <span className="block text-xs font-extrabold text-[#0f172a]">Cara Bayar</span>
+      <div className="rounded-xl border border-line bg-canvas p-4 shadow-card">
+        <span className="block text-xs font-semibold text-ink">Cara Bayar</span>
         <ol className="mt-2.5 space-y-2">
           {getSteps(instructions).map((step, i) => (
-            <li key={i} className="flex gap-2.5 text-xs font-medium leading-relaxed text-[#334155]">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-[#0f172a] bg-white text-[10px] font-black text-[#0f172a]">
+            <li key={i} className="flex gap-2.5 text-xs font-medium leading-relaxed text-ink-2">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-line bg-white text-[10px] font-bold text-ink">
                 {i + 1}
               </span>
               <span>{step}</span>
@@ -353,21 +353,21 @@ export function PaymentPanel({
 
       {/* Live status */}
       <div className="flex flex-col items-center gap-2 pt-1">
-        <span className="inline-flex items-center gap-2 text-[11px] font-bold text-[#475569]">
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0891b2]" />
+        <span className="inline-flex items-center gap-2 text-[11px] font-bold text-muted">
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-brand-600" />
           Halaman ini otomatis ter-update setelah pembayaran diterima
         </span>
         <button
           type="button"
           onClick={handleManualCheck}
           disabled={checking}
-          className="inline-flex h-10 items-center gap-2 rounded-xl border-2 border-[#0f172a] bg-white px-4 text-xs font-extrabold text-[#0f172a] shadow-[3px_3px_0px_#0f172a] transition-all hover:bg-[#ecfeff] disabled:opacity-60 cursor-pointer"
+          className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-xs font-semibold text-ink shadow-card transition-all hover:bg-brand-50 disabled:opacity-60 cursor-pointer"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${checking ? "animate-spin" : ""}`} />
           Saya Sudah Bayar, Cek Status
         </button>
         {lastCheckNote && (
-          <span className="text-[11px] font-bold text-[#b45309]">{lastCheckNote}</span>
+          <span className="text-[11px] font-bold text-warm-700">{lastCheckNote}</span>
         )}
       </div>
     </div>

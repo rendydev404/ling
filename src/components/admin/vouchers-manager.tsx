@@ -104,8 +104,8 @@ export function VouchersManager({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0f172a]">Voucher & Kupon Diskon</h1>
-          <p className="mt-1 text-sm text-[#64748b]">
+          <h1 className="text-2xl font-semibold text-ink">Voucher & Kupon Diskon</h1>
+          <p className="mt-1 text-sm text-muted">
             Buat kode promo diskon persentase atau nominal tetap untuk meningkatkan konversi checkout.
           </p>
         </div>
@@ -132,11 +132,11 @@ export function VouchersManager({
         ) : (
           <>
             {/* Mobile Voucher Cards */}
-            <div className="divide-y-2 divide-[#0f172a] md:hidden">
+            <div className="divide-y-2 divide-line md:hidden">
               {vouchers.map((v) => (
                 <div key={v.id} className="p-4 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-md border-2 border-[#0f172a] bg-[#67e8f9] px-2.5 py-0.5 font-mono text-xs font-black text-[#0f172a] shadow-[2px_2px_0px_#0f172a]">
+                    <span className="rounded-md border border-line bg-brand-100 px-2.5 py-0.5 font-mono text-xs font-bold text-ink shadow-card">
                       {v.code}
                     </span>
                     <div className="flex items-center gap-2">
@@ -146,7 +146,7 @@ export function VouchersManager({
                       <button
                         type="button"
                         onClick={() => setDeleteTarget(v)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#fda4af] text-[#0f172a] shadow-[2px_2px_0px_#0f172a] cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-danger-100 text-ink shadow-card cursor-pointer"
                         aria-label="Hapus voucher"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -154,17 +154,17 @@ export function VouchersManager({
                     </div>
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-black text-[#0f172a]">
+                    <span className="font-bold text-ink">
                       Potongan:{" "}
                       {v.discount_type === "percentage"
                         ? `${v.discount_value}%`
                         : formatIDR(v.discount_value)}
                     </span>
-                    <span className="font-bold text-[#475569]">
+                    <span className="font-bold text-muted">
                        Terpakai {v.used_count}/{v.max_uses ?? "∞"}
                     </span>
                   </div>
-                  <p className="text-[11px] font-medium text-[#64748b]">
+                  <p className="text-[11px] font-medium text-muted">
                     Min. belanja {formatIDR(v.min_order_amount)} · Berakhir:{" "}
                     {v.expires_at ? formatDateID(v.expires_at) : "Selamanya"}
                   </p>
@@ -175,7 +175,7 @@ export function VouchersManager({
             {/* Desktop Table */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b-2 border-[#0f172a] bg-[#ecfeff] text-xs font-extrabold uppercase tracking-wider text-[#0f172a]">
+                <thead className="border-b border-line bg-brand-50 text-xs font-semibold uppercase tracking-wider text-ink">
                   <tr>
                     <th className="px-5 py-3">Kode</th>
                     <th className="px-5 py-3">Potongan</th>
@@ -186,28 +186,28 @@ export function VouchersManager({
                     <th className="px-5 py-3 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-[#0f172a]/15">
+                <tbody className="divide-y-2 divide-line">
                   {vouchers.map((v) => (
-                    <tr key={v.id} className="hover:bg-[#f3e8ff]/40">
-                      <td className="px-5 py-3.5 font-mono text-xs font-extrabold text-[#0f172a]">
-                        <span className="rounded-md border-2 border-[#0f172a] bg-[#67e8f9] px-2 py-0.5 shadow-[2px_2px_0px_#0f172a]">
+                    <tr key={v.id} className="hover:bg-iris-50/40">
+                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-ink">
+                        <span className="rounded-md border border-line bg-brand-100 px-2 py-0.5 shadow-card">
                           {v.code}
                         </span>
                       </td>
-                      <td className="px-5 py-3.5 text-xs font-extrabold text-[#0f172a]">
+                      <td className="px-5 py-3.5 text-xs font-semibold text-ink">
                         {v.discount_type === "percentage"
                           ? `${v.discount_value}%${
                               v.max_discount_amount ? ` (maks ${formatIDR(v.max_discount_amount)})` : ""
                             }`
                           : formatIDR(v.discount_value)}
                       </td>
-                      <td className="px-5 py-3.5 text-xs font-medium text-[#334155]">
+                      <td className="px-5 py-3.5 text-xs font-medium text-ink-2">
                         {formatIDR(v.min_order_amount)}
                       </td>
-                      <td className="px-5 py-3.5 text-xs font-bold text-[#334155]">
+                      <td className="px-5 py-3.5 text-xs font-bold text-ink-2">
                         {v.used_count} / {v.max_uses ?? "∞"}
                       </td>
-                      <td className="px-5 py-3.5 text-xs font-medium text-[#475569]">
+                      <td className="px-5 py-3.5 text-xs font-medium text-muted">
                         {v.expires_at ? formatDateID(v.expires_at) : "Selamanya"}
                       </td>
                       <td className="px-5 py-3.5">
@@ -219,7 +219,7 @@ export function VouchersManager({
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(v)}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#fda4af] text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#f43f5e] hover:text-white cursor-pointer"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-danger-100 text-ink shadow-card hover:bg-danger-700 hover:text-white cursor-pointer"
                           aria-label="Hapus voucher"
                         >
                           <Trash2 className="h-3.5 w-3.5" />

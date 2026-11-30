@@ -15,8 +15,8 @@ export default async function MemberMembershipPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-[#0f172a]">Membership</h1>
-        <p className="mt-1 text-sm font-medium text-[#475569]">
+        <h1 className="text-2xl font-semibold text-ink">Membership</h1>
+        <p className="mt-1 text-sm font-medium text-muted">
           Status langganan dan akses komunitas eksklusif. Ebook dari membership terbuka selama langganan aktif.
         </p>
       </div>
@@ -41,17 +41,17 @@ export default async function MemberMembershipPage() {
                   ) : (
                     <Badge variant="danger">{m.status === "cancelled" ? "Dibatalkan" : "Berakhir"}</Badge>
                   )}
-                  <span className="text-xs font-semibold text-[#475569]">
+                  <span className="text-xs font-semibold text-muted">
                     {active ? "Berakhir" : "Berakhir pada"}: {formatDateID(m.expires_at)}
                   </span>
                 </div>
-                <h3 className="text-base font-extrabold text-[#0f172a]">{m.product_title}</h3>
+                <h3 className="text-base font-semibold text-ink">{m.product_title}</h3>
                 {active && m.community_link && (
                   <a
                     href={m.community_link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border-2 border-[#0f172a] bg-[#22d3ee] px-3.5 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#06b6d4]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-transparent bg-brand-600 px-3.5 text-xs font-semibold text-white shadow-card hover:bg-brand-700"
                   >
                     Masuk Grup Privat <ExternalLink className="h-3.5 w-3.5" />
                   </a>

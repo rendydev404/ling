@@ -3,12 +3,11 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, Lock, Mail } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card } from "@/components/ui/controls";
-import { BrandLogo } from "@/components/ui/brand-logo";
+import { AuthFrame } from "@/components/ui/auth-frame";
 import { useToast } from "@/components/ui/custom-toast";
 
 function LoginForm() {
@@ -57,27 +56,18 @@ function LoginForm() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md space-y-5">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#0f172a] bg-white px-3 py-1.5 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Kembali ke Storefront
-        </Link>
-
-        <Card className="p-6 sm:p-7">
-          <div className="flex items-center gap-3.5 mb-6">
-            <BrandLogo size="md" />
-            <div>
-              <h1 className="text-lg font-extrabold text-[#0f172a]">Masuk Pelanggan</h1>
-              <p className="text-xs font-medium text-[#475569]">
-                Akses produk digital, kelas online, tiket, & komisi affiliate Anda
-              </p>
-            </div>
-          </div>
-
+    <AuthFrame
+      title="Selamat datang kembali"
+      subtitle="Masuk untuk membuka ebook, kelas, tiket, dan komisi affiliate Anda."
+      footer={
+        <>
+          Belum punya akun?{" "}
+          <Link href="/register" className="font-semibold text-brand-600 hover:text-brand-700">
+              Daftar gratis
+            </Link>
+        </>
+      }
+    >
           <form onSubmit={handleSubmit} className="space-y-4">
             <Input
               label="Email"
@@ -101,25 +91,13 @@ function LoginForm() {
               Masuk Sekarang
             </Button>
           </form>
-
-          <p className="mt-5 text-center text-xs font-medium text-[#475569]">
-            Belum punya akun?{" "}
-            <Link
-              href="/register"
-              className="font-extrabold text-[#7e22ce] underline decoration-2 underline-offset-2 hover:text-[#0891b2]"
-            >
-              Daftar di sini
-            </Link>
-          </p>
-        </Card>
-      </div>
-    </div>
+    </AuthFrame>
   );
 }
 
 export default function LoginPage() {
   return (
-    <React.Suspense fallback={<div className="min-h-screen bg-[#f4f8fb]" />}>
+    <React.Suspense fallback={<div className="min-h-screen bg-canvas" />}>
       <LoginForm />
     </React.Suspense>
   );

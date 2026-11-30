@@ -26,22 +26,22 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
       primary:
-        "bg-[#22d3ee] text-[#0f172a] border-2 border-[#0f172a] shadow-[3px_3px_0px_#0f172a] hover:bg-[#06b6d4] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
+        "bg-brand-600 text-white shadow-brand hover:bg-brand-700 active:scale-[0.98]",
       secondary:
-        "bg-[#a855f7] text-white border-2 border-[#0f172a] shadow-[3px_3px_0px_#0f172a] hover:bg-[#9333ea] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
+        "bg-ink text-white shadow-raised hover:bg-ink-soft active:scale-[0.98]",
       outline:
-        "bg-white text-[#0f172a] border-2 border-[#0f172a] shadow-[3px_3px_0px_#0f172a] hover:bg-[#ecfeff] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
+        "bg-white text-ink border border-line shadow-card hover:border-line-strong hover:bg-surface-2 active:scale-[0.98]",
       ghost:
-        "bg-transparent text-[#0f172a] border-2 border-transparent hover:border-[#0f172a] hover:bg-[#f3e8ff]",
+        "bg-transparent text-ink-2 hover:bg-brand-50 hover:text-brand-700",
       danger:
-        "bg-[#fb7185] text-[#0f172a] border-2 border-[#0f172a] shadow-[3px_3px_0px_#0f172a] hover:bg-[#f43f5e] hover:text-white hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
+        "bg-danger-600 text-white shadow-raised hover:bg-danger-700 active:scale-[0.98]",
     };
 
     const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {
-      sm: "h-8 px-3 text-xs font-extrabold rounded-lg gap-1.5",
-      md: "h-10 px-4 text-sm font-extrabold rounded-xl gap-2",
-      lg: "h-12 px-5 text-sm font-extrabold rounded-xl gap-2",
-      icon: "h-9 w-9 p-0 rounded-lg justify-center",
+      sm: "h-9 px-3.5 text-xs font-semibold rounded-xl gap-1.5",
+      md: "h-11 px-4.5 text-sm font-semibold rounded-xl gap-2",
+      lg: "h-12 px-6 text-[15px] font-semibold rounded-2xl gap-2",
+      icon: "h-10 w-10 p-0 rounded-xl justify-center",
     };
 
     return (
@@ -50,7 +50,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type}
         disabled={disabled || isLoading}
         className={cn(
-          "inline-flex items-center justify-center whitespace-nowrap transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
+          "inline-flex items-center justify-center whitespace-nowrap transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
           variants[variant],
           sizes[size],
           className

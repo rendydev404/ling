@@ -77,14 +77,14 @@ export default async function ProductDetailPage({
       : 0;
 
   return (
-    <div className="min-h-screen text-[#0f172a]">
+    <div className="min-h-screen text-ink">
       <PixelScripts pixels={settings.pixels_config} />
 
-      <header className="sticky top-0 z-20 border-b-2 border-[#0f172a] bg-white">
+      <header className="sticky top-0 z-20 border-b border-line bg-white">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#0f172a] bg-white px-2.5 py-1 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1 text-xs font-semibold text-ink shadow-card hover:bg-brand-50"
           >
             <ArrowLeft className="h-4 w-4" />
             @{settings.handle}
@@ -92,7 +92,7 @@ export default async function ProductDetailPage({
           <Link
             href="/member"
             prefetch={false}
-            className="rounded-lg border-2 border-[#0f172a] bg-[#a855f7] px-3 py-1 text-xs font-extrabold text-white shadow-[2px_2px_0px_#0f172a] hover:bg-[#9333ea]"
+            className="rounded-lg border border-transparent bg-iris-600 px-3 py-1 text-xs font-semibold text-white shadow-card hover:bg-iris-700"
           >
             Member Area
           </Link>
@@ -104,7 +104,7 @@ export default async function ProductDetailPage({
           {/* Product Header Card */}
           <Card className="p-6 sm:p-8">
             {product.thumbnail_url && (
-              <div className="mb-6 overflow-hidden rounded-2xl border-2 border-[#0f172a] bg-[#f4f8fb] shadow-[4px_4px_0px_#0f172a]">
+              <div className="mb-6 overflow-hidden rounded-2xl border border-line bg-canvas shadow-raised">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={product.thumbnail_url}
@@ -118,7 +118,7 @@ export default async function ProductDetailPage({
 
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <span
-                className={`inline-flex items-center gap-1.5 rounded-lg border-2 border-[#0f172a] px-2.5 py-1 text-xs font-extrabold uppercase shadow-[2px_2px_0px_#0f172a] ${meta.accentBg} ${meta.accentText}`}
+                className={`inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1 text-xs font-semibold uppercase shadow-card ${meta.accentBg} ${meta.accentText}`}
               >
                 <ProductTypeIcon type={product.type} className="h-3.5 w-3.5" />
                 {meta.label}
@@ -131,20 +131,20 @@ export default async function ProductDetailPage({
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a]">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
               {product.title}
             </h1>
 
             {product.short_description && (
-              <p className="mt-2.5 text-sm sm:text-base font-medium text-[#334155] leading-relaxed">
+              <p className="mt-2.5 text-sm sm:text-base font-medium text-ink-2 leading-relaxed">
                 {product.short_description}
               </p>
             )}
 
             {/* Price & Primary Action Bar */}
-            <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border-2 border-[#0f172a] bg-[#ecfeff] p-5 shadow-[4px_4px_0px_#0f172a]">
+            <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-line bg-brand-50 p-5 shadow-raised">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[#334155]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-ink-2">
                   {product.type === "donation" || product.is_pay_what_you_want
                     ? "Nominal Bebas"
                     : product.type === "membership"
@@ -152,7 +152,7 @@ export default async function ProductDetailPage({
                     : "Harga"}
                 </p>
                 <div className="mt-0.5 flex items-baseline gap-2.5">
-                  <span className="text-2xl font-extrabold text-[#0f172a]">
+                  <span className="text-2xl font-semibold text-ink">
                     {product.type === "donation" || product.is_pay_what_you_want
                       ? `Mulai ${formatIDR(product.min_price || product.price)}`
                       : product.price === 0
@@ -160,7 +160,7 @@ export default async function ProductDetailPage({
                       : formatIDR(product.price)}
                   </span>
                   {product.compare_at_price && product.compare_at_price > product.price && (
-                    <span className="text-sm font-semibold text-[#64748b] line-through">
+                    <span className="text-sm font-semibold text-muted line-through">
                       {formatIDR(product.compare_at_price)}
                     </span>
                   )}
@@ -169,7 +169,7 @@ export default async function ProductDetailPage({
 
               <Link
                 href={`/checkout/${product.slug}`}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-[#0f172a] bg-[#22d3ee] px-6 text-sm font-extrabold text-[#0f172a] shadow-[4px_4px_0px_#0f172a] transition-all hover:bg-[#06b6d4] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-transparent bg-brand-600 px-6 text-sm font-semibold text-white shadow-raised transition-all hover:bg-brand-700 hover:-translate-y-px hover:shadow-float active:scale-[0.98] active:shadow-none"
               >
                 <span>{meta.ctaLabel}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -178,11 +178,11 @@ export default async function ProductDetailPage({
 
             {/* Description */}
             {product.description && (
-              <div className="mt-6 border-t-2 border-[#0f172a] pt-6">
-                <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0f172a] mb-2.5">
+              <div className="mt-6 border-t border-line pt-6">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-ink mb-2.5">
                   Deskripsi Lengkap
                 </h2>
-                <p className="whitespace-pre-line text-sm font-medium leading-relaxed text-[#334155]">
+                <p className="whitespace-pre-line text-sm font-medium leading-relaxed text-ink-2">
                   {product.description}
                 </p>
               </div>
@@ -192,11 +192,11 @@ export default async function ProductDetailPage({
           {/* 1. Digital Product Delivery Info */}
           {product.type === "digital" && (
             <Card className="p-6">
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0f172a] mb-3">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-ink mb-3">
                 Pengiriman Instan
               </h2>
-              <div className="flex items-start gap-3 rounded-xl border-2 border-[#0f172a] bg-[#cffafe] p-4 text-xs font-bold text-[#0f172a] shadow-[3px_3px_0px_#0f172a]">
-                <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#0f172a]" />
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-brand-100 p-4 text-xs font-bold text-ink shadow-card">
+                <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-ink" />
                 <p>
                   {product.metadata.delivery_note ||
                     "File digital & tautan akses langsung terbuka di Member Area segera setelah pembayaran Midtrans terkonfirmasi."}
@@ -209,7 +209,7 @@ export default async function ProductDetailPage({
           {product.type === "course" && courseSections.length > 0 && (
             <Card className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0f172a]">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-ink">
                   Kurikulum Kelas
                 </h2>
                 <Badge variant="info">
@@ -221,12 +221,12 @@ export default async function ProductDetailPage({
                 {courseSections.map((section) => (
                   <div
                     key={section.id}
-                    className="rounded-xl border-2 border-[#0f172a] overflow-hidden shadow-[3px_3px_0px_#0f172a]"
+                    className="rounded-xl border border-line overflow-hidden shadow-card"
                   >
-                    <div className="bg-[#f3e8ff] px-4 py-3 text-xs font-extrabold text-[#0f172a] border-b-2 border-[#0f172a]">
+                    <div className="bg-iris-50 px-4 py-3 text-xs font-semibold text-ink border-b border-line">
                       {section.title}
                     </div>
-                    <ul className="divide-y-2 divide-[#0f172a]/15 bg-white">
+                    <ul className="divide-y-2 divide-line bg-white">
                       {(section.lessons ?? []).map((lesson) => (
                         <li
                           key={lesson.id}
@@ -234,22 +234,22 @@ export default async function ProductDetailPage({
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             {lesson.content_type === "video" ? (
-                              <PlayCircle className="h-4 w-4 shrink-0 text-[#0891b2]" />
+                              <PlayCircle className="h-4 w-4 shrink-0 text-brand-600" />
                             ) : (
-                              <FileText className="h-4 w-4 shrink-0 text-[#7e22ce]" />
+                              <FileText className="h-4 w-4 shrink-0 text-iris-700" />
                             )}
-                            <span className="font-bold text-[#0f172a] truncate">
+                            <span className="font-bold text-ink truncate">
                               {lesson.title}
                             </span>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className="font-semibold text-[#475569]">
+                            <span className="font-semibold text-muted">
                               {lesson.duration_minutes} mnt
                             </span>
                             {lesson.is_free_preview ? (
                               <Badge variant="success">Preview</Badge>
                             ) : (
-                              <Lock className="h-3.5 w-3.5 text-[#0f172a]" />
+                              <Lock className="h-3.5 w-3.5 text-ink" />
                             )}
                           </div>
                         </li>
@@ -264,31 +264,31 @@ export default async function ProductDetailPage({
           {/* 3. 1-on-1 Appointment Details */}
           {product.type === "appointment" && (
             <Card className="p-6">
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0f172a] mb-4">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-ink mb-4">
                 Detail Sesi 1-on-1
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="rounded-xl border-2 border-[#0f172a] bg-[#ecfeff] p-3.5 shadow-[2px_2px_0px_#0f172a]">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#334155]">
+                <div className="rounded-xl border border-line bg-brand-50 p-3.5 shadow-card">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-2">
                     <Clock className="h-3.5 w-3.5" /> Durasi
                   </div>
-                  <p className="mt-1 text-sm font-extrabold text-[#0f172a]">
+                  <p className="mt-1 text-sm font-semibold text-ink">
                     {product.metadata.duration_minutes ?? 60} Menit
                   </p>
                 </div>
-                <div className="rounded-xl border-2 border-[#0f172a] bg-[#f3e8ff] p-3.5 shadow-[2px_2px_0px_#0f172a]">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#334155]">
+                <div className="rounded-xl border border-line bg-iris-50 p-3.5 shadow-card">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-2">
                     <Video className="h-3.5 w-3.5" /> Platform
                   </div>
-                  <p className="mt-1 text-sm font-extrabold text-[#0f172a]">
+                  <p className="mt-1 text-sm font-semibold text-ink">
                     {product.metadata.meeting_platform || "Google Meet / Zoom"}
                   </p>
                 </div>
-                <div className="rounded-xl border-2 border-[#0f172a] bg-[#ecfeff] p-3.5 shadow-[2px_2px_0px_#0f172a]">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#334155]">
+                <div className="rounded-xl border border-line bg-brand-50 p-3.5 shadow-card">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-2">
                     <Calendar className="h-3.5 w-3.5" /> Hari Tersedia
                   </div>
-                  <p className="mt-1 text-sm font-extrabold text-[#0f172a]">
+                  <p className="mt-1 text-sm font-semibold text-ink">
                     {availability.length > 0
                       ? availability.map((a) => WEEKDAY_NAMES[a.day_of_week]).join(", ")
                       : "Senin - Jumat"}
@@ -301,33 +301,33 @@ export default async function ProductDetailPage({
           {/* 4. Event / Webinar Details */}
           {product.type === "event" && (
             <Card className="p-6">
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0f172a] mb-4">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-ink mb-4">
                 Informasi Acara
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="rounded-xl border-2 border-[#0f172a] bg-[#ecfeff] p-3.5 shadow-[2px_2px_0px_#0f172a]">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#334155]">
+                <div className="rounded-xl border border-line bg-brand-50 p-3.5 shadow-card">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-2">
                     <Calendar className="h-3.5 w-3.5" /> Jadwal
                   </div>
-                  <p className="mt-1 text-sm font-extrabold text-[#0f172a]">
+                  <p className="mt-1 text-sm font-semibold text-ink">
                     {product.metadata.event_date
                       ? formatDateTimeID(product.metadata.event_date)
                       : "Segera diumumkan"}
                   </p>
                 </div>
-                <div className="rounded-xl border-2 border-[#0f172a] bg-[#f3e8ff] p-3.5 shadow-[2px_2px_0px_#0f172a]">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#334155]">
+                <div className="rounded-xl border border-line bg-iris-50 p-3.5 shadow-card">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-2">
                     <MapPin className="h-3.5 w-3.5" /> Lokasi
                   </div>
-                  <p className="mt-1 text-sm font-extrabold text-[#0f172a]">
+                  <p className="mt-1 text-sm font-semibold text-ink">
                     {product.metadata.event_location || "Online Webinar"}
                   </p>
                 </div>
-                <div className="rounded-xl border-2 border-[#0f172a] bg-[#ecfeff] p-3.5 shadow-[2px_2px_0px_#0f172a]">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#334155]">
+                <div className="rounded-xl border border-line bg-brand-50 p-3.5 shadow-card">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-2">
                     <Users className="h-3.5 w-3.5" /> Sisa Kuota
                   </div>
-                  <p className="mt-1 text-sm font-extrabold text-[#0f172a]">
+                  <p className="mt-1 text-sm font-semibold text-ink">
                     {product.stock_quantity !== null ? `${product.stock_quantity} Kursi` : "Terbuka"}
                   </p>
                 </div>
@@ -338,22 +338,22 @@ export default async function ProductDetailPage({
           {/* 5. Physical Product Variants */}
           {product.type === "physical" && variants.length > 0 && (
             <Card className="p-6">
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0f172a] mb-3">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-ink mb-3">
                 Pilihan Varian
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {variants.map((v) => (
                   <div
                     key={v.id}
-                    className="flex items-center justify-between rounded-xl border-2 border-[#0f172a] bg-[#f4f8fb] p-3.5 shadow-[2px_2px_0px_#0f172a]"
+                    className="flex items-center justify-between rounded-xl border border-line bg-canvas p-3.5 shadow-card"
                   >
                     <div>
-                      <p className="text-sm font-extrabold text-[#0f172a]">{v.name}</p>
-                      <p className="text-xs font-medium text-[#475569]">
+                      <p className="text-sm font-semibold text-ink">{v.name}</p>
+                      <p className="text-xs font-medium text-muted">
                         Stok: {v.stock_quantity} · {v.weight_grams}g
                       </p>
                     </div>
-                    <span className="text-sm font-extrabold text-[#0e7490]">
+                    <span className="text-sm font-semibold text-brand-700">
                       {formatIDR(v.price_override ?? product.price)}
                     </span>
                   </div>
@@ -365,13 +365,13 @@ export default async function ProductDetailPage({
           {/* 6. Membership Benefits */}
           {product.type === "membership" && (product.metadata.benefits?.length ?? 0) > 0 && (
             <Card className="p-6">
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0f172a] mb-3">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-ink mb-3">
                 Benefit Eksklusif Member
               </h2>
               <ul className="space-y-2.5">
                 {product.metadata.benefits?.map((b, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-sm font-medium text-[#0f172a]">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#0891b2]" />
+                  <li key={idx} className="flex items-start gap-2.5 text-sm font-medium text-ink">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-brand-600" />
                     <span>{b}</span>
                   </li>
                 ))}
@@ -382,25 +382,25 @@ export default async function ProductDetailPage({
           {/* 7. Donation Wall of Supporters */}
           {product.type === "donation" && recentDonations.length > 0 && (
             <Card className="p-6">
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0f172a] mb-4">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-ink mb-4">
                 Dukungan Terbaru
               </h2>
               <div className="space-y-3">
                 {recentDonations.map((d) => (
                   <div
                     key={d.id}
-                    className="rounded-xl border-2 border-[#0f172a] bg-[#f4f8fb] p-3.5 shadow-[2px_2px_0px_#0f172a]"
+                    className="rounded-xl border border-line bg-canvas p-3.5 shadow-card"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold text-[#0f172a]">
+                      <span className="text-xs font-semibold text-ink">
                         {d.is_anonymous ? "Pendukung Anonim" : d.supporter_name}
                       </span>
-                      <span className="rounded-md border border-[#0f172a] bg-[#67e8f9] px-2 py-0.5 text-xs font-extrabold text-[#0f172a]">
+                      <span className="rounded-md border border-line bg-brand-100 px-2 py-0.5 text-xs font-semibold text-ink">
                         {formatIDR(d.amount)}
                       </span>
                     </div>
                     {d.message && (
-                      <p className="mt-1.5 text-xs font-medium text-[#334155] leading-relaxed">
+                      <p className="mt-1.5 text-xs font-medium text-ink-2 leading-relaxed">
                         {d.message}
                       </p>
                     )}
@@ -412,16 +412,16 @@ export default async function ProductDetailPage({
 
           {/* Order Bump Preview Teaser */}
           {orderBumpProduct && (
-            <Card className="p-5 bg-[#f3e8ff]">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#7e22ce]">
+            <Card className="p-5 bg-iris-50">
+              <p className="text-xs font-semibold uppercase tracking-wider text-iris-700">
                 Penawaran Spesial Tersedia di Checkout
               </p>
-              <p className="mt-1 text-sm font-extrabold text-[#0f172a]">
+              <p className="mt-1 text-sm font-semibold text-ink">
                 {product.order_bump_headline || `Tambahkan ${orderBumpProduct.title}`}
               </p>
-              <p className="mt-0.5 text-xs font-semibold text-[#334155]">
+              <p className="mt-0.5 text-xs font-semibold text-ink-2">
                 Harga bundling khusus{" "}
-                <span className="font-extrabold text-[#0f172a]">
+                <span className="font-semibold text-ink">
                   {formatIDR(product.order_bump_price ?? orderBumpProduct.price)}
                 </span>{" "}
                 (normal {formatIDR(orderBumpProduct.price)}).
@@ -430,8 +430,8 @@ export default async function ProductDetailPage({
           )}
 
           {/* Trust Bar */}
-          <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#334155] pt-2">
-            <ShieldCheck className="h-4 w-4 text-[#0891b2]" />
+          <div className="flex items-center justify-center gap-2 text-xs font-bold text-ink-2 pt-2">
+            <ShieldCheck className="h-4 w-4 text-brand-600" />
             <span>Transaksi aman otomatis via Midtrans (QRIS, Virtual Account, GoPay, OVO, DANA)</span>
           </div>
         </div>

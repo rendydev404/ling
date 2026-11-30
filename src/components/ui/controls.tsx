@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { EmptyBoxIllustration } from "./illustrations";
 
 export function CustomSwitch({
   checked,
@@ -26,21 +27,21 @@ export function CustomSwitch({
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={cn(
-          "relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-md border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a] transition-colors cursor-pointer disabled:opacity-50",
-          checked ? "bg-[#22d3ee]" : "bg-[#e2e8f0]"
+          "relative mt-0.5 inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-200 cursor-pointer disabled:opacity-50",
+          checked ? "bg-brand-600" : "bg-line-strong"
         )}
       >
         <span
           className={cn(
-            "inline-block h-4 w-4 rounded-xs border-2 border-[#0f172a] bg-white transition-transform",
-            checked ? "translate-x-5" : "translate-x-0.5"
+            "inline-block h-5 w-5 rounded-full bg-white shadow-raised transition-transform duration-200",
+            checked ? "translate-x-6" : "translate-x-1"
           )}
         />
       </button>
       {(label || description) && (
         <span className="space-y-0.5">
-          {label && <span className="block text-sm font-extrabold text-[#0f172a]">{label}</span>}
-          {description && <span className="block text-xs text-[#475569]">{description}</span>}
+          {label && <span className="block text-sm font-semibold text-ink">{label}</span>}
+          {description && <span className="block text-xs text-muted">{description}</span>}
         </span>
       )}
     </label>
@@ -69,7 +70,7 @@ export function CustomTabs({
     <div
       role="tablist"
       className={cn(
-        "inline-flex flex-wrap items-center gap-1.5 rounded-xl border-2 border-[#0f172a] bg-white p-1.5 shadow-[3px_3px_0px_#0f172a]",
+        "inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl bg-line/70 p-1 scrollbar-none",
         className
       )}
     >
@@ -83,10 +84,8 @@ export function CustomTabs({
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
             className={cn(
-              "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer",
-              isActive
-                ? "border-2 border-[#0f172a] bg-[#22d3ee] text-[#0f172a] shadow-[2px_2px_0px_#0f172a]"
-                : "border-2 border-transparent text-[#334155] hover:bg-[#f3e8ff] hover:text-[#0f172a]"
+              "inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 text-xs font-semibold transition-all cursor-pointer",
+              isActive ? "bg-white text-ink shadow-card" : "text-muted hover:text-ink"
             )}
           >
             {tab.icon}
@@ -94,8 +93,8 @@ export function CustomTabs({
             {tab.badge !== undefined && (
               <span
                 className={cn(
-                  "rounded-md border border-[#0f172a] px-1.5 py-0.5 text-[10px] font-extrabold",
-                  isActive ? "bg-[#a855f7] text-white" : "bg-[#f1f5f9] text-[#0f172a]"
+                  "rounded-full px-1.5 py-0.5 text-[10px] font-bold",
+                  isActive ? "bg-brand-600 text-white" : "bg-white/70 text-ink-2"
                 )}
               >
                 {tab.badge}
@@ -118,17 +117,17 @@ export function Badge({
   className?: string;
 }) {
   const styles = {
-    neutral: "bg-[#f1f5f9] text-[#0f172a]",
-    success: "bg-[#67e8f9] text-[#0f172a]",
-    warning: "bg-[#fde047] text-[#0f172a]",
-    danger: "bg-[#fda4af] text-[#0f172a]",
-    info: "bg-[#d8b4fe] text-[#0f172a]",
+    neutral: "bg-canvas text-ink-2 ring-line",
+    success: "bg-accent-50 text-accent-700 ring-accent-100",
+    warning: "bg-warm-50 text-warm-700 ring-warm-100",
+    danger: "bg-danger-50 text-danger-700 ring-danger-100",
+    info: "bg-brand-50 text-brand-700 ring-brand-100",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border-2 border-[#0f172a] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide shadow-[2px_2px_0px_#0f172a] whitespace-nowrap",
+        "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset",
         styles[variant],
         className
       )}
@@ -148,7 +147,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border-2 border-[#0f172a] bg-white shadow-[4px_4px_0px_#0f172a]",
+        "rounded-2xl border border-line bg-white shadow-card",
         className
       )}
     >
@@ -169,17 +168,17 @@ export function Pagination({
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex items-center justify-between border-t-2 border-[#0f172a] pt-4">
-      <p className="text-xs font-medium text-[#475569]">
-        Halaman <span className="font-extrabold text-[#0f172a]">{page}</span> dari{" "}
-        <span className="font-extrabold text-[#0f172a]">{totalPages}</span>
+    <div className="flex items-center justify-between border-t border-line pt-4">
+      <p className="text-xs font-medium text-muted">
+        Halaman <span className="font-semibold text-ink">{page}</span> dari{" "}
+        <span className="font-semibold text-ink">{totalPages}</span>
       </p>
       <div className="flex items-center gap-2">
         <button
           type="button"
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
-          className="inline-flex h-8 items-center gap-1 rounded-lg border-2 border-[#0f172a] bg-white px-2.5 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+          className="inline-flex h-10 items-center gap-1 rounded-xl border border-line bg-white px-3 text-xs font-semibold text-ink shadow-card hover:border-line-strong disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
         >
           <ChevronLeft className="h-3.5 w-3.5" />
           Sebelumnya
@@ -188,7 +187,7 @@ export function Pagination({
           type="button"
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
-          className="inline-flex h-8 items-center gap-1 rounded-lg border-2 border-[#0f172a] bg-white px-2.5 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+          className="inline-flex h-10 items-center gap-1 rounded-xl border border-line bg-white px-3 text-xs font-semibold text-ink shadow-card hover:border-line-strong disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
         >
           Berikutnya
           <ChevronRight className="h-3.5 w-3.5" />
@@ -203,19 +202,27 @@ export function EmptyState({
   title,
   description,
   action,
+  illustration,
 }: {
   icon: React.ReactNode;
   title: string;
   description: string;
   action?: React.ReactNode;
+  /** Vector art; defaults to the parcel-box illustration with the icon badge. */
+  illustration?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#0f172a] bg-white px-6 py-12 text-center shadow-[4px_4px_0px_#0f172a]">
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#0f172a] bg-[#f3e8ff] text-[#0f172a] shadow-[3px_3px_0px_#0f172a] mb-4">
-        {icon}
-      </div>
-      <h3 className="text-sm font-extrabold text-[#0f172a]">{title}</h3>
-      <p className="mt-1 max-w-sm text-xs leading-relaxed text-[#475569]">{description}</p>
+    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-line-strong bg-white px-6 py-10 text-center animate-fade-up">
+      {illustration ?? (
+        <div className="relative mb-2">
+          <EmptyBoxIllustration className="h-32 w-auto" />
+          <span className="absolute -bottom-1 right-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-600 shadow-raised">
+            {icon}
+          </span>
+        </div>
+      )}
+      <h3 className="mt-2 text-base font-bold text-ink">{title}</h3>
+      <p className="mt-1 max-w-sm text-sm leading-relaxed text-muted">{description}</p>
       {action && <div className="mt-4">{action}</div>}
     </div>
   );

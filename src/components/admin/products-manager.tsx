@@ -378,8 +378,8 @@ export function ProductsManager({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0f172a]">Produk & Layanan</h1>
-          <p className="mt-1 text-sm text-[#64748b]">
+          <h1 className="text-2xl font-semibold text-ink">Produk & Layanan</h1>
+          <p className="mt-1 text-sm text-muted">
             Kelola produk digital, kelas online, konsultasi 1-on-1, webinar, fisik, membership, dan donasi.
           </p>
         </div>
@@ -442,7 +442,7 @@ export function ProductsManager({
         ) : (
           <>
             {/* Mobile Product Cards */}
-            <div className="divide-y-2 divide-[#0f172a] md:hidden">
+            <div className="divide-y-2 divide-line md:hidden">
               {paginated.map((p) => {
                 const meta = PRODUCT_TYPE_META[p.type];
                 return (
@@ -450,7 +450,7 @@ export function ProductsManager({
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="flex items-start gap-3 min-w-0 flex-1">
                         <div
-                          className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a] ${meta.accentBg} ${meta.accentText}`}
+                          className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line shadow-card ${meta.accentBg} ${meta.accentText}`}
                         >
                           {p.thumbnail_url ? (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -467,7 +467,7 @@ export function ProductsManager({
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
                             <span
-                              className={`inline-flex items-center gap-1 rounded-md border-2 border-[#0f172a] px-2 py-0.5 text-[10px] font-black shadow-[1px_1px_0px_#0f172a] ${meta.accentBg} ${meta.accentText}`}
+                              className={`inline-flex items-center gap-1 rounded-md border border-line px-2 py-0.5 text-[10px] font-bold shadow-card ${meta.accentBg} ${meta.accentText}`}
                             >
                               <ProductTypeIcon type={p.type} className="h-3 w-3" />
                               {meta.shortLabel}
@@ -484,23 +484,23 @@ export function ProductsManager({
                               {p.status}
                             </Badge>
                           </div>
-                          <p className="text-sm font-black text-[#0f172a] leading-snug">
+                          <p className="text-sm font-bold text-ink leading-snug">
                             {p.title}
                           </p>
-                          <p className="text-[11px] font-semibold text-[#64748b] truncate">
+                          <p className="text-[11px] font-semibold text-muted truncate">
                             /p/{p.slug}
                           </p>
                         </div>
                       </div>
-                      <p className="text-sm font-black text-[#0f172a] shrink-0">
+                      <p className="text-sm font-bold text-ink shrink-0">
                         {formatIDR(p.price)}
                       </p>
                     </div>
 
                     <div className="flex items-center justify-between pt-1">
-                      <span className="text-[11px] font-bold text-[#475569]">
+                      <span className="text-[11px] font-bold text-muted">
                         Komisi Affiliate:{" "}
-                        <strong className="text-[#0f172a]">
+                        <strong className="text-ink">
                           {p.affiliate_enabled ? `${p.affiliate_commission_pct}%` : "Off"}
                         </strong>
                       </span>
@@ -509,7 +509,7 @@ export function ProductsManager({
                         <Link
                           href={`/p/${p.slug}`}
                           target="_blank"
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-white text-[#0f172a] shadow-[2px_2px_0px_#0f172a]"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-card"
                           aria-label="Lihat halaman produk"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -517,7 +517,7 @@ export function ProductsManager({
                         <button
                           type="button"
                           onClick={() => openEdit(p)}
-                          className="inline-flex h-8 items-center gap-1 rounded-lg border-2 border-[#0f172a] bg-[#f3e8ff] px-2.5 text-xs font-black text-[#0f172a] shadow-[2px_2px_0px_#0f172a] cursor-pointer"
+                          className="inline-flex h-8 items-center gap-1 rounded-lg border border-line bg-iris-50 px-2.5 text-xs font-bold text-ink shadow-card cursor-pointer"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                           Edit
@@ -525,7 +525,7 @@ export function ProductsManager({
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(p)}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#ffe4e6] text-[#be123c] shadow-[2px_2px_0px_#0f172a] cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-danger-50 text-danger-700 shadow-card cursor-pointer"
                           aria-label="Hapus produk"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -540,7 +540,7 @@ export function ProductsManager({
             {/* Desktop Table */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b-2 border-[#0f172a] bg-[#ecfeff] text-xs font-black uppercase tracking-wider text-[#0f172a]">
+                <thead className="border-b border-line bg-brand-50 text-xs font-bold uppercase tracking-wider text-ink">
                   <tr>
                     <th className="px-5 py-3">Produk</th>
                     <th className="px-5 py-3">Tipe</th>
@@ -550,15 +550,15 @@ export function ProductsManager({
                     <th className="px-5 py-3 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-[#0f172a]">
+                <tbody className="divide-y-2 divide-line">
                   {paginated.map((p) => {
                     const meta = PRODUCT_TYPE_META[p.type];
                     return (
-                      <tr key={p.id} className="hover:bg-[#f4f8fb]">
+                      <tr key={p.id} className="hover:bg-canvas">
                         <td className="px-5 py-3.5 max-w-xs">
                           <div className="flex items-center gap-3 min-w-0">
                             <div
-                              className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a] ${meta.accentBg} ${meta.accentText}`}
+                              className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line shadow-card ${meta.accentBg} ${meta.accentText}`}
                             >
                               {p.thumbnail_url ? (
                                 // eslint-disable-next-line @next/next/no-img-element
@@ -573,23 +573,23 @@ export function ProductsManager({
                               )}
                             </div>
                             <div className="min-w-0">
-                              <p className="text-sm font-black text-[#0f172a] truncate">{p.title}</p>
-                              <p className="text-xs font-semibold text-[#475569] truncate">/p/{p.slug}</p>
+                              <p className="text-sm font-bold text-ink truncate">{p.title}</p>
+                              <p className="text-xs font-semibold text-muted truncate">/p/{p.slug}</p>
                             </div>
                           </div>
                         </td>
                         <td className="px-5 py-3.5">
                           <span
-                            className={`inline-flex items-center gap-1.5 rounded-lg border-2 border-[#0f172a] px-2.5 py-1 text-[11px] font-black shadow-[2px_2px_0px_#0f172a] ${meta.accentBg} ${meta.accentText}`}
+                            className={`inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1 text-[11px] font-bold shadow-card ${meta.accentBg} ${meta.accentText}`}
                           >
                             <ProductTypeIcon type={p.type} className="h-3.5 w-3.5" />
                             {meta.shortLabel}
                           </span>
                         </td>
-                        <td className="px-5 py-3.5 text-xs font-black text-[#0f172a]">
+                        <td className="px-5 py-3.5 text-xs font-bold text-ink">
                           {formatIDR(p.price)}
                         </td>
-                        <td className="px-5 py-3.5 text-xs font-bold text-[#334155]">
+                        <td className="px-5 py-3.5 text-xs font-bold text-ink-2">
                           {p.affiliate_enabled ? `${p.affiliate_commission_pct}%` : "Off"}
                         </td>
                         <td className="px-5 py-3.5">
@@ -610,7 +610,7 @@ export function ProductsManager({
                             <Link
                               href={`/p/${p.slug}`}
                               target="_blank"
-                              className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-white text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff] transition-colors"
+                              className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-card hover:bg-brand-50 transition-colors"
                               aria-label="Lihat halaman produk"
                             >
                               <ExternalLink className="h-3.5 w-3.5" />
@@ -618,7 +618,7 @@ export function ProductsManager({
                             <button
                               type="button"
                               onClick={() => openEdit(p)}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#f3e8ff] text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#d8b4fe] transition-colors cursor-pointer"
+                              className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-iris-50 text-ink shadow-card hover:bg-iris-100 transition-colors cursor-pointer"
                               aria-label="Edit produk"
                             >
                               <Pencil className="h-3.5 w-3.5" />
@@ -626,7 +626,7 @@ export function ProductsManager({
                             <button
                               type="button"
                               onClick={() => setDeleteTarget(p)}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#ffe4e6] text-[#be123c] shadow-[2px_2px_0px_#0f172a] hover:bg-[#fda4af] transition-colors cursor-pointer"
+                              className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-danger-50 text-danger-700 shadow-card hover:bg-danger-100 transition-colors cursor-pointer"
                               aria-label="Hapus produk"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -671,12 +671,12 @@ export function ProductsManager({
       >
         <div className="space-y-5">
           {/* Cover / Thumbnail Produk */}
-          <div className="rounded-xl border-2 border-[#0f172a] bg-[#f8fafc] p-4 shadow-[3px_3px_0px_#0f172a]">
-            <p className="text-xs font-black uppercase tracking-wider text-[#0f172a] mb-3">
+          <div className="rounded-xl border border-line bg-surface-2 p-4 shadow-card">
+            <p className="text-xs font-bold uppercase tracking-wider text-ink mb-3">
               Cover / Thumbnail Produk
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-[210px_1fr] gap-4 items-start">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border-2 border-[#0f172a] bg-white shadow-[3px_3px_0px_#0f172a]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-line bg-white shadow-card">
                 {coverPreview || form.thumbnail_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -685,11 +685,11 @@ export function ProductsManager({
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-[#ecfeff] p-3 text-center">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0f172a] bg-white text-[#0f172a] shadow-[2px_2px_0px_#0f172a]">
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-brand-50 p-3 text-center">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white text-ink shadow-card">
                       <ImagePlus className="h-5 w-5" />
                     </span>
-                    <span className="text-[11px] font-extrabold text-[#0f172a]">
+                    <span className="text-[11px] font-semibold text-ink">
                       Belum ada cover
                     </span>
                   </div>
@@ -718,19 +718,19 @@ export function ProductsManager({
                     const f = e.dataTransfer.files?.[0];
                     if (f) pickCoverFile(f);
                   }}
-                  className={`flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[#0f172a] px-4 py-4 text-center transition-colors ${
-                    coverDragOver ? "bg-[#cffafe]" : "bg-white hover:bg-[#ecfeff]"
-                  }`}
+                  className={`flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-line px-4 py-4 text-center transition-colors ${
+ coverDragOver ? "bg-brand-100" : "bg-white hover:bg-brand-50"
+ }`}
                 >
-                  <UploadCloud className="h-5 w-5 text-[#0f172a]" />
-                  <span className="text-xs font-extrabold text-[#0f172a]">
+                  <UploadCloud className="h-5 w-5 text-ink" />
+                  <span className="text-xs font-semibold text-ink">
                     {coverFile
                       ? `File dipilih: ${coverFile.name}`
                       : coverPreview || form.thumbnail_url
                       ? "Klik atau tarik gambar baru untuk mengganti cover"
                       : "Klik atau tarik gambar cover ke sini"}
                   </span>
-                  <span className="text-[11px] font-medium text-[#475569]">
+                  <span className="text-[11px] font-medium text-muted">
                     JPG, PNG, WebP, atau AVIF · Maksimal 5 MB · Rasio ideal 16:10 atau 4:3
                   </span>
                 </div>
@@ -868,8 +868,8 @@ export function ProductsManager({
 
           {/* Type-specific settings */}
           {form.type === "digital" && (
-            <div className="rounded-xl border-2 border-[#0f172a] bg-[#ecfeff] p-4 space-y-3 shadow-[3px_3px_0px_#0f172a]">
-              <p className="text-xs font-black uppercase tracking-wider text-[#0f172a]">
+            <div className="rounded-xl border border-line bg-brand-50 p-4 space-y-3 shadow-card">
+              <p className="text-xs font-bold uppercase tracking-wider text-ink">
                 Pengaturan Produk Digital
               </p>
               <Input
@@ -888,8 +888,8 @@ export function ProductsManager({
           )}
 
           {form.type === "appointment" && (
-            <div className="rounded-xl border-2 border-[#0f172a] bg-[#fef08a]/50 p-4 space-y-3 shadow-[3px_3px_0px_#0f172a]">
-              <p className="text-xs font-black uppercase tracking-wider text-[#0f172a]">
+            <div className="rounded-xl border border-line bg-warm-50/50 p-4 space-y-3 shadow-card">
+              <p className="text-xs font-bold uppercase tracking-wider text-ink">
                 Pengaturan Jadwal 1-on-1
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -921,8 +921,8 @@ export function ProductsManager({
           )}
 
           {form.type === "event" && (
-            <div className="rounded-xl border-2 border-[#0f172a] bg-[#f3e8ff] p-4 space-y-3 shadow-[3px_3px_0px_#0f172a]">
-              <p className="text-xs font-black uppercase tracking-wider text-[#0f172a]">
+            <div className="rounded-xl border border-line bg-iris-50 p-4 space-y-3 shadow-card">
+              <p className="text-xs font-bold uppercase tracking-wider text-ink">
                 Pengaturan Event & Webinar
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -947,8 +947,8 @@ export function ProductsManager({
           )}
 
           {form.type === "physical" && (
-            <div className="rounded-xl border-2 border-[#0f172a] bg-[#f4f8fb] p-4 space-y-3 shadow-[3px_3px_0px_#0f172a]">
-              <p className="text-xs font-black uppercase tracking-wider text-[#0f172a]">
+            <div className="rounded-xl border border-line bg-canvas p-4 space-y-3 shadow-card">
+              <p className="text-xs font-bold uppercase tracking-wider text-ink">
                 Pengaturan Produk Fisik
               </p>
               <Input
@@ -961,8 +961,8 @@ export function ProductsManager({
           )}
 
           {form.type === "membership" && (
-            <div className="rounded-xl border-2 border-[#0f172a] bg-[#f3e8ff] p-4 space-y-3 shadow-[3px_3px_0px_#0f172a]">
-              <p className="text-xs font-black uppercase tracking-wider text-[#0f172a]">
+            <div className="rounded-xl border border-line bg-iris-50 p-4 space-y-3 shadow-card">
+              <p className="text-xs font-bold uppercase tracking-wider text-ink">
                 Pengaturan Membership
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -998,8 +998,8 @@ export function ProductsManager({
           )}
 
           {/* Order Bump & Affiliate */}
-          <div className="rounded-xl border-2 border-[#0f172a] bg-white p-4 space-y-4 shadow-[3px_3px_0px_#0f172a]">
-            <p className="text-xs font-black uppercase tracking-wider text-[#0f172a]">
+          <div className="rounded-xl border border-line bg-white p-4 space-y-4 shadow-card">
+            <p className="text-xs font-bold uppercase tracking-wider text-ink">
               Optimasi Konversi: Order Bump & Affiliate
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1033,7 +1033,7 @@ export function ProductsManager({
               placeholder="Tambahkan bonus pendamping..."
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center pt-2 border-t-2 border-[#0f172a]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center pt-2 border-t border-line">
               <CustomSwitch
                 checked={form.affiliate_enabled}
                 onChange={(checked) => setForm({ ...form, affiliate_enabled: checked })}

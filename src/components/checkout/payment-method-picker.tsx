@@ -22,13 +22,13 @@ export function PaymentMethodChip({
   const meta = PAYMENT_METHODS[code];
   const boxSize =
     size === "sm"
-      ? "h-7 w-[64px] px-1.5 py-1 shadow-[1px_1px_0px_#0f172a]"
-      : "h-9 w-[78px] px-2 py-1.5 shadow-[2px_2px_0px_#0f172a]";
+      ? "h-7 w-[64px] px-1.5 py-1 shadow-card"
+      : "h-9 w-[78px] px-2 py-1.5 shadow-card";
   const imgSize = size === "sm" ? "max-h-4" : "max-h-5";
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-white ${boxSize} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-lg border border-line bg-white ${boxSize} ${className}`}
       title={meta.label}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -54,7 +54,7 @@ export function PaymentMethodPicker({
 }) {
   if (methods.length === 0) {
     return (
-      <p className="rounded-xl border-2 border-dashed border-[#0f172a] p-4 text-xs font-bold text-[#475569]">
+      <p className="rounded-xl border border-dashed border-line p-4 text-xs font-bold text-muted">
         Belum ada metode pembayaran yang aktif. Hubungi kreator.
       </p>
     );
@@ -67,7 +67,7 @@ export function PaymentMethodPicker({
         if (groupMethods.length === 0) return null;
         return (
           <div key={group} className="space-y-2">
-            <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#475569]">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted">
               {PAYMENT_GROUP_LABELS[group]}
             </span>
             <div className="grid grid-cols-1 gap-2">
@@ -81,25 +81,25 @@ export function PaymentMethodPicker({
                     role="radio"
                     aria-checked={active}
                     onClick={() => onChange(code)}
-                    className={`flex w-full items-center gap-3 rounded-xl border-2 border-[#0f172a] px-3 py-2.5 text-left transition-all cursor-pointer ${
-                      active
-                        ? "bg-[#ecfeff] shadow-[3px_3px_0px_#0f172a] -translate-x-px -translate-y-px"
-                        : "bg-white shadow-[2px_2px_0px_#0f172a] hover:bg-[#f8fafc]"
-                    }`}
+                    className={`flex w-full items-center gap-3 rounded-xl border border-line px-3 py-2.5 text-left transition-all cursor-pointer ${
+ active
+ ? "bg-brand-50 shadow-card -translate-x-px -translate-y-px"
+ : "bg-white shadow-card hover:bg-surface-2"
+ }`}
                   >
                     <PaymentMethodChip code={code} />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-extrabold leading-tight text-[#0f172a]">
+                      <span className="block text-sm font-semibold leading-tight text-ink">
                         {meta.label}
                       </span>
-                      <span className="block truncate text-[11px] font-medium text-[#475569]">
+                      <span className="block truncate text-[11px] font-medium text-muted">
                         {meta.description}
                       </span>
                     </span>
                     <span
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-[#0f172a] ${
-                        active ? "bg-[#22d3ee]" : "bg-white"
-                      }`}
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line ${
+ active ? "bg-brand-600" : "bg-white"
+ }`}
                     >
                       {active && <Check className="h-3 w-3" strokeWidth={3} />}
                     </span>

@@ -95,12 +95,12 @@ export function AffiliateDashboardClient({
   const affiliateProducts = products.filter((p) => p.affiliate_enabled);
 
   return (
-    <div className="min-h-screen text-[#0f172a]">
-      <header className="sticky top-0 z-20 border-b-2 border-[#0f172a] bg-white">
+    <div className="min-h-screen text-ink">
+      <header className="sticky top-0 z-20 border-b border-line bg-white">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#0f172a] bg-white px-2.5 py-1 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1 text-xs font-semibold text-ink shadow-card hover:bg-brand-50"
           >
             <ArrowLeft className="h-4 w-4" />
             Storefront
@@ -109,7 +109,7 @@ export function AffiliateDashboardClient({
             <Badge variant="success">Kode: {affiliate.referral_code}</Badge>
             <Link
               href="/member"
-              className="rounded-lg border-2 border-[#0f172a] bg-[#a855f7] px-3 py-1 text-xs font-extrabold text-white shadow-[2px_2px_0px_#0f172a] hover:bg-[#9333ea]"
+              className="rounded-lg border border-transparent bg-iris-600 px-3 py-1 text-xs font-semibold text-white shadow-card hover:bg-iris-700"
             >
               Member Area
             </Link>
@@ -120,8 +120,8 @@ export function AffiliateDashboardClient({
       <main className="mx-auto max-w-5xl px-4 py-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-extrabold text-[#0f172a]">Dashboard Affiliate Partner</h1>
-            <p className="mt-1 text-sm font-medium text-[#475569]">
+            <h1 className="text-2xl font-semibold text-ink">Dashboard Affiliate Partner</h1>
+            <p className="mt-1 text-sm font-medium text-muted">
               Bagikan tautan referral Anda dan dapatkan komisi otomatis setiap penjualan lunas.
             </p>
           </div>
@@ -140,46 +140,46 @@ export function AffiliateDashboardClient({
         {/* KPI Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="p-5">
-            <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#334155]">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-2">
               <span>Saldo Tersedia</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#22d3ee] text-[#0f172a] shadow-[2px_2px_0px_#0f172a]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-transparent bg-brand-600 text-white shadow-card">
                 <Wallet className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-3 text-2xl font-extrabold text-[#0e7490]">
+            <p className="mt-3 text-2xl font-semibold text-brand-700">
               {formatIDR(availableBalance)}
             </p>
           </Card>
           <Card className="p-5">
-            <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#334155]">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-2">
               <span>Total Komisi Diraih</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#d8b4fe] text-[#0f172a] shadow-[2px_2px_0px_#0f172a]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-iris-100 text-ink shadow-card">
                 <Banknote className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-3 text-2xl font-extrabold text-[#0f172a]">
+            <p className="mt-3 text-2xl font-semibold text-ink">
               {formatIDR(Number(affiliate.total_earned))}
             </p>
           </Card>
           <Card className="p-5">
-            <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#334155]">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-2">
               <span>Total Konversi</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#fde047] text-[#0f172a] shadow-[2px_2px_0px_#0f172a]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-warm-100 text-ink shadow-card">
                 <ShoppingCart className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-3 text-2xl font-extrabold text-[#0f172a]">
+            <p className="mt-3 text-2xl font-semibold text-ink">
               {affiliate.total_conversions} Order
             </p>
           </Card>
           <Card className="p-5">
-            <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#334155]">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-2">
               <span>Total Klik Link</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#a855f7] text-white shadow-[2px_2px_0px_#0f172a]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-transparent bg-iris-600 text-white shadow-card">
                 <MousePointerClick className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-3 text-2xl font-extrabold text-[#0f172a]">
+            <p className="mt-3 text-2xl font-semibold text-ink">
               {affiliate.total_clicks} Klik
             </p>
           </Card>
@@ -187,17 +187,17 @@ export function AffiliateDashboardClient({
 
         {/* Promotable Products */}
         <Card className="overflow-hidden">
-          <div className="border-b-2 border-[#0f172a] bg-[#f3e8ff] px-6 py-4">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0f172a]">
+          <div className="border-b border-line bg-iris-50 px-6 py-4">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink">
               Katalog Produk Ber-Komisi Affiliate
             </h2>
-            <p className="text-xs font-medium text-[#334155]">
+            <p className="text-xs font-medium text-ink-2">
               Klik tombol salin untuk mendapatkan link produk dengan cookie atribusi 30 hari.
             </p>
           </div>
-          <div className="divide-y-2 divide-[#0f172a]/15">
+          <div className="divide-y-2 divide-line">
             {affiliateProducts.length === 0 ? (
-              <div className="px-6 py-12 text-center text-xs font-semibold text-[#475569]">
+              <div className="px-6 py-12 text-center text-xs font-semibold text-muted">
                 Belum ada produk ber-komisi affiliate yang aktif saat ini.
               </div>
             ) : (
@@ -208,13 +208,13 @@ export function AffiliateDashboardClient({
                 return (
                   <div
                     key={p.id}
-                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-6 py-4 hover:bg-[#ecfeff]/50"
+                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-6 py-4 hover:bg-brand-50/50"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-extrabold text-[#0f172a]">{p.title}</p>
-                      <p className="mt-0.5 text-xs font-medium text-[#475569]">
+                      <p className="text-sm font-semibold text-ink">{p.title}</p>
+                      <p className="mt-0.5 text-xs font-medium text-muted">
                         Harga {formatIDR(p.price)} · Komisi{" "}
-                        <span className="font-extrabold text-[#7e22ce]">
+                        <span className="font-semibold text-iris-700">
                           {p.affiliate_commission_pct}% ({formatIDR(estCommission)}/penjualan)
                         </span>
                       </p>

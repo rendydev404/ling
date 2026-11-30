@@ -81,8 +81,8 @@ export default function InternalAdminGatePage() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-10">
       <div className="w-full max-w-md space-y-5">
-        <div className="inline-flex items-center gap-2 rounded-xl border-2 border-[#0f172a] bg-[#f3e8ff] px-3.5 py-1.5 text-xs font-black uppercase tracking-wider text-[#0f172a] shadow-[3px_3px_0px_#0f172a]">
-          <ShieldCheck className="h-4 w-4 text-[#7e22ce]" />
+        <div className="inline-flex items-center gap-2 rounded-xl border border-line bg-iris-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-ink shadow-card">
+          <ShieldCheck className="h-4 w-4 text-iris-700" />
           Private Owner Gate
         </div>
 
@@ -90,8 +90,8 @@ export default function InternalAdminGatePage() {
           <div className="flex items-center gap-3.5 mb-6">
             <BrandLogo size="md" />
             <div>
-              <h1 className="text-lg font-black text-[#0f172a]">Akses Konsol Pemilik</h1>
-              <p className="text-xs font-semibold text-[#475569]">
+              <h1 className="text-lg font-bold text-ink">Akses Konsol Pemilik</h1>
+              <p className="text-xs font-semibold text-muted">
                 Halaman otentikasi internal terproteksi
               </p>
             </div>

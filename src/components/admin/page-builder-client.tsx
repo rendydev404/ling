@@ -31,89 +31,8 @@ import { CustomConfirmDialog, CustomModal } from "@/components/ui/custom-modal";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { useToast } from "@/components/ui/custom-toast";
 import { formatIDR } from "@/lib/utils";
+import { THEME_PRESETS, resolveStoreTheme } from "@/lib/theme-presets";
 
-const THEME_PRESETS: Array<{ id: ThemeConfig["preset"]; label: string; config: ThemeConfig }> = [
-  {
-    id: "neo-cyan",
-    label: "Neo Cyan & Purple (Default)",
-    config: {
-      preset: "neo-cyan",
-      backgroundColor: "#f4f8fb",
-      surfaceColor: "#ffffff",
-      borderColor: "#0f172a",
-      textColor: "#0f172a",
-      mutedTextColor: "#334155",
-      accentColor: "#22d3ee",
-      accentTextColor: "#0f172a",
-      secondaryAccentColor: "#a855f7",
-      buttonRadius: "md",
-    },
-  },
-  {
-    id: "neo-purple",
-    label: "Neo Purple & Cyan",
-    config: {
-      preset: "neo-purple",
-      backgroundColor: "#faf5ff",
-      surfaceColor: "#ffffff",
-      borderColor: "#0f172a",
-      textColor: "#0f172a",
-      mutedTextColor: "#334155",
-      accentColor: "#a855f7",
-      accentTextColor: "#ffffff",
-      secondaryAccentColor: "#22d3ee",
-      buttonRadius: "md",
-    },
-  },
-  {
-    id: "clean-light",
-    label: "Crisp Ice Cyan",
-    config: {
-      preset: "clean-light",
-      backgroundColor: "#ecfeff",
-      surfaceColor: "#ffffff",
-      borderColor: "#0f172a",
-      textColor: "#0f172a",
-      mutedTextColor: "#334155",
-      accentColor: "#06b6d4",
-      accentTextColor: "#0f172a",
-      secondaryAccentColor: "#9333ea",
-      buttonRadius: "xl",
-    },
-  },
-  {
-    id: "warm-paper",
-    label: "Solar Pop Brutal",
-    config: {
-      preset: "warm-paper",
-      backgroundColor: "#fefce8",
-      surfaceColor: "#ffffff",
-      borderColor: "#0f172a",
-      textColor: "#0f172a",
-      mutedTextColor: "#334155",
-      accentColor: "#22d3ee",
-      accentTextColor: "#0f172a",
-      secondaryAccentColor: "#a855f7",
-      buttonRadius: "none",
-    },
-  },
-  {
-    id: "slate-dark",
-    label: "Cyber Slate Dark",
-    config: {
-      preset: "slate-dark",
-      backgroundColor: "#0f172a",
-      surfaceColor: "#1e293b",
-      borderColor: "#22d3ee",
-      textColor: "#f8fafc",
-      mutedTextColor: "#cbd5e1",
-      accentColor: "#22d3ee",
-      accentTextColor: "#0f172a",
-      secondaryAccentColor: "#a855f7",
-      buttonRadius: "md",
-    },
-  },
-];
 
 export function PageBuilderClient({
   initialSettings,
@@ -128,7 +47,10 @@ export function PageBuilderClient({
 }) {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = React.useState("blocks");
-  const [settings, setSettings] = React.useState<StoreSettings>(initialSettings);
+  const [settings, setSettings] = React.useState<StoreSettings>(() => ({
+    ...initialSettings,
+    theme_config: resolveStoreTheme(initialSettings.theme_config),
+  }));
   const [blocks, setBlocks] = React.useState<BioBlock[]>(initialBlocks);
   const [savingSettings, setSavingSettings] = React.useState(false);
 
@@ -287,8 +209,8 @@ export function PageBuilderClient({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0f172a]">Page Builder & Tema</h1>
-          <p className="mt-1 text-sm text-[#64748b]">
+          <h1 className="text-2xl font-semibold text-ink">Page Builder & Tema</h1>
+          <p className="mt-1 text-sm text-muted">
             Susun blok Link-in-Bio, profil toko, dan tema solid color dengan pratinjau langsung.
           </p>
         </div>
@@ -315,8 +237,8 @@ export function PageBuilderClient({
             <Card className="p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-sm font-bold text-[#0f172a]">Daftar Blok Aktif</h2>
-                  <p className="text-xs text-[#64748b]">
+                  <h2 className="text-sm font-bold text-ink">Daftar Blok Aktif</h2>
+                  <p className="text-xs text-muted">
                     Urutkan link, kartu produk, video embed, banner, atau teks.
                   </p>
                 </div>
@@ -332,21 +254,21 @@ export function PageBuilderClient({
                   return (
                     <div
                       key={block.id}
-                      className="flex items-center justify-between gap-3 rounded-xl border-2 border-[#0f172a] bg-white px-4 py-3 shadow-[3px_3px_0px_#0f172a]"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3 shadow-card"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="rounded-md bg-[#f3e8ff] border-2 border-[#0f172a] px-2 py-0.5 text-[10px] font-black uppercase text-[#0f172a]">
+                          <span className="rounded-md bg-iris-50 border border-line px-2 py-0.5 text-[10px] font-bold uppercase text-ink">
                             {block.type}
                           </span>
-                          <p className="text-sm font-black text-[#0f172a] truncate">
+                          <p className="text-sm font-bold text-ink truncate">
                             {block.type === "product"
                               ? linkedProduct?.title || "Produk tidak ditemukan"
                               : block.title || (block.type === "divider" ? "Garis Pemisah" : "Tanpa Judul")}
                           </p>
                         </div>
                         {block.url && (
-                          <p className="mt-0.5 text-xs font-semibold text-[#475569] truncate">{block.url}</p>
+                          <p className="mt-0.5 text-xs font-semibold text-muted truncate">{block.url}</p>
                         )}
                       </div>
 
@@ -355,7 +277,7 @@ export function PageBuilderClient({
                           type="button"
                           onClick={() => moveBlock(idx, -1)}
                           disabled={idx === 0}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-white text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff] disabled:opacity-35 cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-card hover:bg-brand-50 disabled:opacity-35 cursor-pointer"
                           aria-label="Geser naik"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
@@ -364,7 +286,7 @@ export function PageBuilderClient({
                           type="button"
                           onClick={() => moveBlock(idx, 1)}
                           disabled={idx === blocks.length - 1}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-white text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff] disabled:opacity-35 cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-card hover:bg-brand-50 disabled:opacity-35 cursor-pointer"
                           aria-label="Geser turun"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
@@ -372,9 +294,9 @@ export function PageBuilderClient({
                         <button
                           type="button"
                           onClick={() => toggleBlockVisibility(block.id)}
-                          className={`flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a] cursor-pointer ${
-                            block.is_active ? "bg-[#67e8f9] text-[#0f172a]" : "bg-[#e2e8f0] text-[#64748b]"
-                          }`}
+                          className={`flex h-8 w-8 items-center justify-center rounded-lg border border-line shadow-card cursor-pointer ${
+ block.is_active ? "bg-brand-100 text-ink" : "bg-line text-muted"
+ }`}
                           aria-label="Toggle visibilitas"
                         >
                           {block.is_active ? (
@@ -393,7 +315,7 @@ export function PageBuilderClient({
                         <button
                           type="button"
                           onClick={() => setDeleteTargetId(block.id)}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-[#ffe4e6] text-[#be123c] shadow-[2px_2px_0px_#0f172a] hover:bg-[#fda4af] cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-danger-50 text-danger-700 shadow-card hover:bg-danger-100 cursor-pointer"
                           aria-label="Hapus blok"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -408,7 +330,7 @@ export function PageBuilderClient({
 
           {activeTab === "profile" && (
             <Card className="p-5 space-y-4">
-              <h2 className="text-sm font-black uppercase tracking-wider text-[#0f172a]">Identitas Brand / Kreator</h2>
+              <h2 className="text-sm font-bold uppercase tracking-wider text-ink">Identitas Brand / Kreator</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Input
                   label="Nama Brand / Kreator"
@@ -444,9 +366,9 @@ export function PageBuilderClient({
                 description="Menampilkan ikon centang di sebelah nama brand Anda."
               />
 
-              <div className="border-t-2 border-[#0f172a] pt-4 space-y-3">
+              <div className="border-t border-line pt-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#0f172a]">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-ink">
                     Tautan Media Sosial
                   </h3>
                   <Button variant="outline" size="sm" onClick={addSocialLink}>
@@ -499,7 +421,7 @@ export function PageBuilderClient({
                             social_links: settings.social_links.filter((_, i) => i !== idx),
                           })
                         }
-                        className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0f172a] bg-[#ffe4e6] text-[#be123c] shadow-[2px_2px_0px_#0f172a] hover:bg-[#fda4af] cursor-pointer"
+                        className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-danger-50 text-danger-700 shadow-card hover:bg-danger-100 cursor-pointer"
                         aria-label="Hapus tautan sosial"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -514,8 +436,8 @@ export function PageBuilderClient({
           {activeTab === "theme" && (
             <Card className="p-5 space-y-5">
               <div>
-                <h2 className="text-sm font-black uppercase tracking-wider text-[#0f172a]">Preset Tema Neobrutalism</h2>
-                <p className="text-xs font-semibold text-[#475569]">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-ink">Preset Tema Neobrutalism</h2>
+                <p className="text-xs font-semibold text-muted">
                   Pilih palet warna Neobrutalism dengan garis tegas dan kontras tinggi (Cyan & Purple).
                 </p>
               </div>
@@ -530,23 +452,23 @@ export function PageBuilderClient({
                       onClick={() =>
                         setSettings({ ...settings, theme_config: preset.config })
                       }
-                      className={`flex items-center justify-between rounded-xl border-2 border-[#0f172a] p-3.5 text-left transition-all cursor-pointer ${
-                        selected
-                          ? "bg-[#ecfeff] shadow-[4px_4px_0px_#0f172a]"
-                          : "bg-white hover:bg-[#f4f8fb] shadow-[2px_2px_0px_#0f172a]"
-                      }`}
+                      className={`flex items-center justify-between rounded-xl border border-line p-3.5 text-left transition-all cursor-pointer ${
+ selected
+ ? "bg-brand-50 shadow-raised"
+ : "bg-white hover:bg-canvas shadow-card"
+ }`}
                     >
                       <div>
-                        <p className="text-sm font-black text-[#0f172a]">{preset.label}</p>
-                        <p className="text-[11px] font-bold text-[#475569]">{preset.config.accentColor}</p>
+                        <p className="text-sm font-bold text-ink">{preset.label}</p>
+                        <p className="text-[11px] font-bold text-muted">{preset.config.accentColor}</p>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span
-                          className="h-5 w-5 rounded-md border-2 border-[#0f172a]"
+                          className="h-5 w-5 rounded-md border border-line"
                           style={{ backgroundColor: preset.config.backgroundColor }}
                         />
                         <span
-                          className="h-5 w-5 rounded-md border-2 border-[#0f172a]"
+                          className="h-5 w-5 rounded-md border border-line"
                           style={{ backgroundColor: preset.config.accentColor }}
                         />
                       </div>
@@ -555,7 +477,7 @@ export function PageBuilderClient({
                 })}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t-2 border-[#0f172a]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-line">
                 <CustomSelect
                   label="Sudut Tombol & Kartu"
                   value={theme.buttonRadius}
@@ -594,19 +516,19 @@ export function PageBuilderClient({
         <div className="xl:col-span-5 xl:sticky xl:top-6">
           <Card className="p-4">
             <div className="flex items-center justify-between mb-3 px-1">
-              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#0f172a]">
-                <span className="flex h-6 w-6 items-center justify-center rounded-md border-2 border-[#0f172a] bg-[#22d3ee] shadow-[2px_2px_0px_#0f172a]">
-                  <Smartphone className="h-3.5 w-3.5 text-[#0f172a]" />
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md border border-transparent bg-brand-600 shadow-card">
+                  <Smartphone className="h-3.5 w-3.5 text-ink" />
                 </span>
                 <span>Live Mobile Preview</span>
               </div>
-              <span className="rounded-md border-2 border-[#0f172a] bg-[#f3e8ff] px-2 py-0.5 text-[10px] font-black text-[#0f172a]">
+              <span className="rounded-md border border-line bg-iris-50 px-2 py-0.5 text-[10px] font-bold text-ink">
                 375px
               </span>
             </div>
 
             <div
-              className="mx-auto max-w-[340px] rounded-[28px] border-4 border-[#0f172a] overflow-hidden shadow-[6px_6px_0px_#0f172a]"
+              className="mx-auto max-w-[340px] rounded-[28px] border-2 border-line overflow-hidden shadow-float"
               style={{ backgroundColor: theme.backgroundColor, color: theme.textColor }}
             >
               <div className="h-[540px] overflow-y-auto px-4 py-6 space-y-3">
@@ -616,15 +538,15 @@ export function PageBuilderClient({
                     <img
                       src={settings.avatar_url}
                       alt={settings.brand_name}
-                      className="h-16 w-16 rounded-2xl border-2 border-[#0f172a] object-cover shadow-[3px_3px_0px_#0f172a]"
+                      className="h-16 w-16 rounded-2xl border border-line object-cover shadow-card"
                     />
                   ) : (
                     <BrandLogo size="lg" />
                   )}
                   <div className="mt-2.5 flex items-center gap-1.5">
-                    <span className="text-sm font-black">{settings.brand_name}</span>
+                    <span className="text-sm font-bold">{settings.brand_name}</span>
                     {settings.verified_badge && (
-                      <BadgeCheck className="h-4 w-4" style={{ color: theme.secondaryAccentColor || "#a855f7" }} />
+                      <BadgeCheck className="h-4 w-4" style={{ color: theme.secondaryAccentColor || "#14b8a6" }} />
                     )}
                   </div>
                   <p className="mt-1 text-[11px] font-medium leading-relaxed" style={{ color: theme.mutedTextColor }}>
@@ -640,7 +562,7 @@ export function PageBuilderClient({
                         return (
                           <p
                             key={block.id}
-                            className="pt-2 text-[10px] font-black uppercase tracking-wider"
+                            className="pt-2 text-[10px] font-bold uppercase tracking-wider"
                             style={{ color: theme.mutedTextColor }}
                           >
                             {block.title}
@@ -651,7 +573,7 @@ export function PageBuilderClient({
                         return (
                           <hr
                             key={block.id}
-                            className="border-t-2"
+                            className="border-t"
                             style={{ borderColor: theme.borderColor }}
                           />
                         );
@@ -662,15 +584,15 @@ export function PageBuilderClient({
                         return (
                           <div
                             key={block.id}
-                            className="rounded-xl border-2 p-3 shadow-[3px_3px_0px_#0f172a]"
+                            className="rounded-xl border p-3 shadow-card"
                             style={{
                               backgroundColor: theme.surfaceColor,
                               borderColor: theme.borderColor,
                             }}
                           >
-                            <p className="text-xs font-black leading-snug">{prod.title}</p>
+                            <p className="text-xs font-bold leading-snug">{prod.title}</p>
                             <span
-                              className="mt-1.5 inline-block rounded-md border border-[#0f172a] px-2 py-0.5 text-[10px] font-black"
+                              className="mt-1.5 inline-block rounded-md border border-line px-2 py-0.5 text-[10px] font-bold"
                               style={{
                                 backgroundColor: theme.accentColor,
                                 color: theme.accentTextColor,
@@ -684,7 +606,7 @@ export function PageBuilderClient({
                       return (
                         <div
                           key={block.id}
-                          className="rounded-xl border-2 px-3 py-2.5 text-xs font-black shadow-[3px_3px_0px_#0f172a]"
+                          className="rounded-xl border px-3 py-2.5 text-xs font-bold shadow-card"
                           style={{
                             backgroundColor: theme.surfaceColor,
                             borderColor: theme.borderColor,

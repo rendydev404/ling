@@ -83,30 +83,30 @@ export function CustomDatePicker({
   };
 
   const calendarCard = (
-    <div className="rounded-xl border-2 border-[#0f172a] bg-white p-3.5 shadow-[4px_4px_0px_#0f172a]">
+    <div className="rounded-xl border border-line bg-white p-3.5 shadow-raised">
       <div className="mb-3 flex items-center justify-between">
         <button
           type="button"
           onClick={prevMonth}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-white text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff] cursor-pointer"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-card hover:bg-brand-50 cursor-pointer"
           aria-label="Bulan sebelumnya"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
-        <span className="text-sm font-extrabold text-[#0f172a]">
+        <span className="text-sm font-semibold text-ink">
           {MONTH_NAMES[viewMonth]} {viewYear}
         </span>
         <button
           type="button"
           onClick={nextMonth}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#0f172a] bg-white text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff] cursor-pointer"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-card hover:bg-brand-50 cursor-pointer"
           aria-label="Bulan berikutnya"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-extrabold uppercase text-[#475569] mb-1.5">
+      <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold uppercase text-muted mb-1.5">
         {DAY_HEADERS.map((d) => (
           <div key={d} className="py-1">
             {d}
@@ -139,12 +139,12 @@ export function CustomDatePicker({
                 if (!inline) setOpen(false);
               }}
               className={cn(
-                "h-9 w-full rounded-lg border-2 text-xs font-bold transition-all",
+                "h-9 w-full rounded-lg border text-xs font-bold transition-all",
                 isSelected
-                  ? "border-[#0f172a] bg-[#22d3ee] text-[#0f172a] font-extrabold shadow-[2px_2px_0px_#0f172a]"
+                  ? "border-transparent bg-brand-600 text-white font-semibold shadow-card"
                   : isDisabled
                   ? "border-transparent text-[#cbd5e1] cursor-not-allowed"
-                  : "border-transparent text-[#0f172a] hover:border-[#0f172a] hover:bg-[#f3e8ff] cursor-pointer"
+                  : "border-transparent text-ink hover:border-line hover:bg-iris-50 cursor-pointer"
               )}
             >
               {day}
@@ -159,7 +159,7 @@ export function CustomDatePicker({
     return (
       <div className="space-y-1.5">
         {label && (
-          <span className="block text-xs font-extrabold uppercase tracking-wider text-[#0f172a]">
+          <span className="block text-xs font-semibold uppercase tracking-wider text-ink">
             {label}
           </span>
         )}
@@ -171,19 +171,19 @@ export function CustomDatePicker({
   return (
     <div ref={ref} className="relative w-full space-y-1.5">
       {label && (
-        <span className="block text-xs font-extrabold uppercase tracking-wider text-[#0f172a]">
+        <span className="block text-xs font-semibold uppercase tracking-wider text-ink">
           {label}
         </span>
       )}
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex h-10 w-full items-center justify-between rounded-xl border-2 border-[#0f172a] bg-white px-3.5 text-sm font-semibold text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff] cursor-pointer"
+        className="flex h-10 w-full items-center justify-between rounded-xl border border-line bg-white px-3.5 text-sm font-semibold text-ink shadow-card hover:bg-brand-50 cursor-pointer"
       >
-        <span className={value ? "text-[#0f172a]" : "text-[#64748b]"}>
+        <span className={value ? "text-ink" : "text-muted"}>
           {value || "Pilih tanggal..."}
         </span>
-        <CalendarIcon className="h-4 w-4 text-[#0f172a]" />
+        <CalendarIcon className="h-4 w-4 text-ink" />
       </button>
       {open && <div className="absolute left-0 z-50 mt-2 w-72">{calendarCard}</div>}
     </div>
@@ -213,7 +213,7 @@ export function CustomTimeSlotPicker({
         {Array.from({ length: 6 }).map((_, idx) => (
           <div
             key={idx}
-            className="h-10 rounded-xl border-2 border-[#0f172a] bg-[#ecfeff] animate-pulse"
+            className="h-10 rounded-xl border border-line bg-brand-50 animate-pulse"
           />
         ))}
       </div>
@@ -222,7 +222,7 @@ export function CustomTimeSlotPicker({
 
   if (slots.length === 0) {
     return (
-      <div className="rounded-xl border-2 border-[#0f172a] bg-[#f4f8fb] p-4 text-center text-xs font-semibold text-[#475569]">
+      <div className="rounded-xl border border-line bg-canvas p-4 text-center text-xs font-semibold text-muted">
         Tidak ada slot tersedia untuk tanggal yang dipilih. Silakan pilih tanggal lain.
       </div>
     );
@@ -239,12 +239,12 @@ export function CustomTimeSlotPicker({
             disabled={!slot.available}
             onClick={() => onChange(slot.start, slot.end)}
             className={cn(
-              "flex items-center justify-center gap-1.5 h-10 rounded-xl border-2 text-xs font-extrabold transition-all",
+              "flex items-center justify-center gap-1.5 h-10 rounded-xl border text-xs font-semibold transition-all",
               isSelected
-                ? "border-[#0f172a] bg-[#22d3ee] text-[#0f172a] shadow-[3px_3px_0px_#0f172a]"
+                ? "border-transparent bg-brand-600 text-white shadow-card"
                 : !slot.available
-                ? "border-[#cbd5e1] bg-[#f1f5f9] text-[#94a3b8] line-through cursor-not-allowed"
-                : "border-[#0f172a] bg-white text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#f3e8ff] cursor-pointer"
+                ? "border-line-strong bg-surface-2 text-subtle line-through cursor-not-allowed"
+                : "border-line bg-white text-ink shadow-card hover:bg-iris-50 cursor-pointer"
             )}
           >
             <Clock className="h-3.5 w-3.5" />

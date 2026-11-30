@@ -12,8 +12,8 @@ export default async function MemberAccountPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-[#0f172a]">Akun Saya</h1>
-        <p className="mt-1 text-sm font-medium text-[#475569]">Kelola data diri dan keamanan akun.</p>
+        <h1 className="text-2xl font-semibold text-ink">Akun Saya</h1>
+        <p className="mt-1 text-sm font-medium text-muted">Kelola data diri dan keamanan akun.</p>
       </div>
       <AccountClient
         email={user.email}

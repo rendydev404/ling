@@ -17,7 +17,7 @@ import { Card } from "@/components/ui/controls";
 import { PRODUCT_TYPE_META, ProductTypeIcon } from "@/components/storefront/product-type-meta";
 
 const BTN =
-  "inline-flex h-10 items-center justify-center gap-2 rounded-xl border-2 border-[#0f172a] px-4 text-xs font-extrabold shadow-[3px_3px_0px_#0f172a] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#0f172a]";
+  "inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-line px-4 text-xs font-semibold shadow-card transition-all hover:-translate-y-px hover:shadow-raised";
 
 const SHIPPING_LABEL: Record<string, string> = {
   processing: "Sedang dikemas",
@@ -28,20 +28,20 @@ const SHIPPING_LABEL: Record<string, string> = {
 function EbookAccess({ item }: { item: AccessItem }) {
   if (item.ebooks.length === 0) return null;
   return (
-    <div className="space-y-2.5 rounded-xl border-2 border-[#0f172a] bg-[#ecfeff] p-3">
-      <p className="flex items-center gap-2 text-xs font-extrabold text-[#0f172a]">
+    <div className="space-y-2.5 rounded-xl border border-line bg-brand-50 p-3">
+      <p className="flex items-center gap-2 text-xs font-semibold text-ink">
         <BookOpen className="h-4 w-4" /> {item.ebooks.length} ebook siap dibaca di Member Area
       </p>
-      <ul className="space-y-0.5 text-xs font-bold text-[#334155]">
+      <ul className="space-y-0.5 text-xs font-bold text-ink-2">
         {item.ebooks.slice(0, 5).map((e) => (
           <li key={e.id} className="truncate">• {e.title}</li>
         ))}
         {item.ebooks.length > 5 && <li>+{item.ebooks.length - 5} lainnya</li>}
       </ul>
-      <p className="text-[11px] font-medium text-[#475569]">
+      <p className="text-[11px] font-medium text-muted">
         Masuk atau daftar dengan email pembelian ini. Ebook dibaca langsung di browser dan progresnya tersimpan.
       </p>
-      <Link href="/member/ebooks" className={`${BTN} bg-[#a855f7] text-white hover:bg-[#9333ea]`}>
+      <Link href="/member/ebooks" className={`${BTN} bg-iris-600 text-white hover:bg-iris-700`}>
         Baca Ebook <ArrowRight className="h-4 w-4" />
       </Link>
     </div>
@@ -57,17 +57,17 @@ function ItemBody({ item, token }: { item: AccessItem; token: string }) {
         <div className="space-y-2">
           <EbookAccess item={item} />
           {item.assets.length === 0 && item.ebooks.length === 0 && (
-            <p className="text-xs font-medium text-[#475569]">
+            <p className="text-xs font-medium text-muted">
               {item.deliveryNote || "File sedang disiapkan kreator. Kami kabari lewat email setelah siap."}
             </p>
           )}
           {item.assets.map((a) =>
             a.kind === "license_key" ? (
-              <div key={a.id} className="rounded-xl border-2 border-[#0f172a] bg-[#f4f8fb] p-3">
-                <span className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#475569]">
+              <div key={a.id} className="rounded-xl border border-line bg-canvas p-3">
+                <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
                   <KeyRound className="h-3.5 w-3.5" /> {a.title}
                 </span>
-                <span className="mt-1 block font-mono text-sm font-black break-all text-[#0f172a]">
+                <span className="mt-1 block font-mono text-sm font-bold break-all text-ink">
                   {a.licenseKey ?? "-"}
                 </span>
               </div>
@@ -77,7 +77,7 @@ function ItemBody({ item, token }: { item: AccessItem; token: string }) {
                 href={dl(a.id)}
                 rel="noopener noreferrer"
                 target={a.kind === "external_url" ? "_blank" : undefined}
-                className={`${BTN} w-full justify-between bg-white text-[#0f172a] hover:bg-[#ecfeff]`}
+                className={`${BTN} w-full justify-between bg-white text-ink hover:bg-brand-50`}
               >
                 <span className="truncate">{a.title}</span>
                 {a.kind === "external_url" ? (
@@ -89,19 +89,19 @@ function ItemBody({ item, token }: { item: AccessItem; token: string }) {
             )
           )}
           {item.deliveryNote && item.assets.length > 0 && (
-            <p className="text-[11px] font-medium text-[#475569]">{item.deliveryNote}</p>
+            <p className="text-[11px] font-medium text-muted">{item.deliveryNote}</p>
           )}
         </div>
       );
     case "course":
       return (
         <div className="space-y-2">
-          <p className="text-xs font-medium text-[#475569]">
+          <p className="text-xs font-medium text-muted">
             Masuk atau daftar dengan email pembelian ini untuk mulai belajar dan menyimpan progres.
           </p>
           <Link
             href={item.courseSlug ? `/portal/course/${item.courseSlug}` : "/member"}
-            className={`${BTN} bg-[#a855f7] text-white hover:bg-[#9333ea]`}
+            className={`${BTN} bg-iris-600 text-white hover:bg-iris-700`}
           >
             Mulai Belajar <ArrowRight className="h-4 w-4" />
           </Link>
@@ -110,7 +110,7 @@ function ItemBody({ item, token }: { item: AccessItem; token: string }) {
     case "appointment":
       return item.booking ? (
         <div className="space-y-2.5">
-          <p className="flex items-center gap-2 text-sm font-extrabold text-[#0f172a]">
+          <p className="flex items-center gap-2 text-sm font-semibold text-ink">
             <CalendarClock className="h-4 w-4" />
             {new Date(`${item.booking.date}T00:00:00`).toLocaleDateString("id-ID", {
               weekday: "long",
@@ -125,18 +125,18 @@ function ItemBody({ item, token }: { item: AccessItem; token: string }) {
               href={item.booking.meetingLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${BTN} bg-[#22d3ee] text-[#0f172a] hover:bg-[#06b6d4]`}
+              className={`${BTN} bg-brand-600 text-white hover:bg-brand-700`}
             >
               <Video className="h-4 w-4" /> Link Meeting
             </a>
           ) : (
-            <p className="text-xs font-medium text-[#475569]">
+            <p className="text-xs font-medium text-muted">
               Link meeting akan dikirim kreator sebelum sesi dimulai.
             </p>
           )}
         </div>
       ) : (
-        <p className="text-xs font-medium text-[#475569]">Jadwal sedang dikonfirmasi.</p>
+        <p className="text-xs font-medium text-muted">Jadwal sedang dikonfirmasi.</p>
       );
     case "event":
       return (
@@ -144,23 +144,23 @@ function ItemBody({ item, token }: { item: AccessItem; token: string }) {
           {item.tickets.map((t) => (
             <div
               key={t.code}
-              className="flex items-center justify-between gap-3 rounded-xl border-2 border-dashed border-[#0f172a] bg-[#faf5ff] p-3"
+              className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-line bg-iris-50 p-3"
             >
-              <span className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#7e22ce]">
+              <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-iris-700">
                 <Ticket className="h-4 w-4" /> E-Tiket
               </span>
-              <span className="font-mono text-base font-black tracking-wider text-[#0f172a]">
+              <span className="font-mono text-base font-bold tracking-wider text-ink">
                 {t.code}
               </span>
             </div>
           ))}
           {item.event?.date && (
-            <p className="flex items-center gap-2 text-xs font-bold text-[#0f172a]">
+            <p className="flex items-center gap-2 text-xs font-bold text-ink">
               <CalendarClock className="h-4 w-4" /> {formatDateTimeID(item.event.date)}
             </p>
           )}
           {item.event?.location && (
-            <p className="flex items-center gap-2 text-xs font-bold text-[#0f172a]">
+            <p className="flex items-center gap-2 text-xs font-bold text-ink">
               <MapPin className="h-4 w-4" /> {item.event.location}
             </p>
           )}
@@ -169,7 +169,7 @@ function ItemBody({ item, token }: { item: AccessItem; token: string }) {
               href={item.event.meetingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${BTN} bg-[#22d3ee] text-[#0f172a] hover:bg-[#06b6d4]`}
+              className={`${BTN} bg-brand-600 text-white hover:bg-brand-700`}
             >
               <Video className="h-4 w-4" /> Gabung Event
             </a>
@@ -181,7 +181,7 @@ function ItemBody({ item, token }: { item: AccessItem; token: string }) {
         <div className="space-y-2.5">
           <EbookAccess item={item} />
           {item.membership?.expiresAt && (
-            <p className="text-xs font-bold text-[#0f172a]">
+            <p className="text-xs font-bold text-ink">
               Aktif sampai {formatDateTimeID(item.membership.expiresAt)}
             </p>
           )}
@@ -190,12 +190,12 @@ function ItemBody({ item, token }: { item: AccessItem; token: string }) {
               href={item.membership.communityLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${BTN} bg-[#22d3ee] text-[#0f172a] hover:bg-[#06b6d4]`}
+              className={`${BTN} bg-brand-600 text-white hover:bg-brand-700`}
             >
               Masuk Komunitas <ExternalLink className="h-4 w-4" />
             </a>
           ) : (
-            <p className="text-xs font-medium text-[#475569]">
+            <p className="text-xs font-medium text-muted">
               Konten member bisa dibuka lewat Member Area.
             </p>
           )}
@@ -203,22 +203,22 @@ function ItemBody({ item, token }: { item: AccessItem; token: string }) {
       );
     case "physical":
       return (
-        <div className="space-y-1 text-xs font-medium text-[#334155]">
-          <p className="flex items-center gap-2 text-sm font-extrabold text-[#0f172a]">
+        <div className="space-y-1 text-xs font-medium text-ink-2">
+          <p className="flex items-center gap-2 text-sm font-semibold text-ink">
             <PackageCheck className="h-4 w-4" />
             {SHIPPING_LABEL[item.shipping?.status ?? "processing"] ?? "Sedang diproses"}
           </p>
           {item.shipping?.courier && <p>Kurir: {item.shipping.courier}</p>}
           {item.shipping?.tracking && (
             <p>
-              No. resi: <span className="font-mono font-extrabold">{item.shipping.tracking}</span>
+              No. resi: <span className="font-mono font-semibold">{item.shipping.tracking}</span>
             </p>
           )}
         </div>
       );
     case "donation":
       return (
-        <p className="text-xs font-medium text-[#475569]">
+        <p className="text-xs font-medium text-muted">
           Dukunganmu sudah diterima kreator. Terima kasih banyak!
         </p>
       );
@@ -230,14 +230,14 @@ export function AccessView({ data, token }: { data: OrderAccessData; token: stri
     <div className="min-h-screen px-4 py-8 sm:py-12 flex justify-center">
       <div className="w-full max-w-lg space-y-4">
         <Card className="p-5 sm:p-7">
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0e7490]">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-700">
             Akses Produk
           </span>
-          <h1 className="mt-1 text-xl sm:text-2xl font-extrabold text-[#0f172a]">
+          <h1 className="mt-1 text-xl sm:text-2xl font-semibold text-ink">
             Halo {data.buyerName.split(" ")[0]}, produkmu siap!
           </h1>
-          <p className="mt-1 text-xs font-medium text-[#475569]">
-            Pesanan <span className="font-mono font-extrabold text-[#0f172a]">{data.orderNumber}</span>
+          <p className="mt-1 text-xs font-medium text-muted">
+            Pesanan <span className="font-mono font-semibold text-ink">{data.orderNumber}</span>
             {data.paidAt && <> · dibayar {formatDateTimeID(data.paidAt)}</>}
           </p>
         </Card>
@@ -248,13 +248,13 @@ export function AccessView({ data, token }: { data: OrderAccessData; token: stri
             <Card key={item.productId} className="p-5 space-y-4">
               <div className="flex items-start gap-3">
                 <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#0f172a] shadow-[2px_2px_0px_#0f172a] ${meta.accentBg} ${meta.accentText}`}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line shadow-card ${meta.accentBg} ${meta.accentText}`}
                 >
                   <ProductTypeIcon type={item.type} className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-extrabold leading-snug text-[#0f172a]">{item.title}</p>
-                  <p className="text-[11px] font-bold text-[#475569]">{meta.label}</p>
+                  <p className="text-sm font-semibold leading-snug text-ink">{item.title}</p>
+                  <p className="text-[11px] font-bold text-muted">{meta.label}</p>
                 </div>
               </div>
               <ItemBody item={item} token={token} />
@@ -262,11 +262,11 @@ export function AccessView({ data, token }: { data: OrderAccessData; token: stri
           );
         })}
 
-        <Card className="p-4 text-xs font-medium text-[#334155]">
+        <Card className="p-4 text-xs font-medium text-ink-2">
           Mau semua pembelian tersimpan di satu tempat? Daftar dengan email{" "}
-          <span className="font-extrabold text-[#0f172a] break-all">{data.buyerEmail}</span>, pesanan ini
+          <span className="font-semibold text-ink break-all">{data.buyerEmail}</span>, pesanan ini
           otomatis masuk ke{" "}
-          <Link href="/member" className="font-extrabold text-[#7e22ce] underline underline-offset-2">
+          <Link href="/member" className="font-semibold text-iris-700 underline underline-offset-2">
             Member Area
           </Link>
           .

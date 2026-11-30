@@ -73,21 +73,21 @@ export function CoursePlayerClient({
     : null;
 
   return (
-    <div className="min-h-screen text-[#0f172a]">
-      <header className="sticky top-0 z-20 border-b-2 border-[#0f172a] bg-white">
+    <div className="min-h-screen text-ink">
+      <header className="sticky top-0 z-20 border-b border-line bg-white">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
           <Link
             href="/member/kelas"
-            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#0f172a] bg-white px-2.5 py-1 text-xs font-extrabold text-[#0f172a] shadow-[2px_2px_0px_#0f172a] hover:bg-[#ecfeff]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1 text-xs font-semibold text-ink shadow-card hover:bg-brand-50"
           >
             <ArrowLeft className="h-4 w-4" />
             Member Area
           </Link>
           <div className="flex items-center gap-3">
-            <span className="text-xs font-extrabold text-[#0f172a]">Progres: {progressPct}%</span>
-            <div className="hidden sm:block w-28 h-3 rounded-md border-2 border-[#0f172a] bg-[#f1f5f9] overflow-hidden">
+            <span className="text-xs font-semibold text-ink">Progres: {progressPct}%</span>
+            <div className="hidden sm:block w-28 h-3 rounded-md border border-line bg-surface-2 overflow-hidden">
               <div
-                className="h-full bg-[#22d3ee] transition-all"
+                className="h-full bg-brand-600 transition-all"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -100,7 +100,7 @@ export function CoursePlayerClient({
         <div className="lg:col-span-8 space-y-4">
           <Card className="overflow-hidden">
             {embedUrl ? (
-              <div className="aspect-video w-full border-b-2 border-[#0f172a] bg-[#0f172a]">
+              <div className="aspect-video w-full border-b border-transparent bg-ink">
                 <iframe
                   src={embedUrl}
                   title={activeLesson?.title ?? "Video Materi"}
@@ -110,9 +110,9 @@ export function CoursePlayerClient({
                 />
               </div>
             ) : (
-              <div className="flex aspect-video w-full flex-col items-center justify-center border-b-2 border-[#0f172a] bg-[#0f172a] text-white px-6 text-center">
-                <FileText className="h-10 w-10 text-[#22d3ee] mb-3" />
-                <p className="text-base font-extrabold">{activeLesson?.title ?? courseTitle}</p>
+              <div className="flex aspect-video w-full flex-col items-center justify-center border-b border-transparent bg-ink text-white px-6 text-center">
+                <FileText className="h-10 w-10 text-brand-400 mb-3" />
+                <p className="text-base font-semibold">{activeLesson?.title ?? courseTitle}</p>
                 <p className="mt-1 text-xs font-medium text-[#cbd5e1]">
                   Materi Teks & Panduan Praktik
                 </p>
@@ -123,10 +123,10 @@ export function CoursePlayerClient({
               <div className="p-6 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <div>
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#7e22ce]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-iris-700">
                       {courseTitle}
                     </p>
-                    <h1 className="text-lg font-extrabold text-[#0f172a]">
+                    <h1 className="text-lg font-semibold text-ink">
                       {activeLesson.title}
                     </h1>
                   </div>
@@ -142,7 +142,7 @@ export function CoursePlayerClient({
                 </div>
 
                 {activeLesson.body_markdown && (
-                  <div className="border-t-2 border-[#0f172a] pt-4 text-sm font-medium leading-relaxed text-[#334155] whitespace-pre-line">
+                  <div className="border-t border-line pt-4 text-sm font-medium leading-relaxed text-ink-2 whitespace-pre-line">
                     {activeLesson.body_markdown}
                   </div>
                 )}
@@ -154,13 +154,13 @@ export function CoursePlayerClient({
         {/* Curriculum Sidebar */}
         <div className="lg:col-span-4 space-y-3">
           <Card className="p-4">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0f172a] mb-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink mb-3">
               Daftar Kurikulum
             </h2>
             <div className="space-y-4">
               {sections.map((sec) => (
                 <div key={sec.id} className="space-y-1.5">
-                  <p className="text-xs font-extrabold text-[#7e22ce] uppercase tracking-wider">
+                  <p className="text-xs font-semibold text-iris-700 uppercase tracking-wider">
                     {sec.title}
                   </p>
                   <div className="space-y-1.5">
@@ -172,18 +172,18 @@ export function CoursePlayerClient({
                           key={lesson.id}
                           type="button"
                           onClick={() => setActiveLesson(lesson)}
-                          className={`flex w-full items-center gap-2.5 rounded-xl border-2 px-3 py-2.5 text-left text-xs transition-all cursor-pointer ${
-                            isActive
-                              ? "border-[#0f172a] bg-[#22d3ee] text-[#0f172a] font-extrabold shadow-[2px_2px_0px_#0f172a]"
-                              : "border-[#0f172a] bg-white text-[#0f172a] font-semibold hover:bg-[#f3e8ff]"
-                          }`}
+                          className={`flex w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs transition-all cursor-pointer ${
+ isActive
+ ? "border-transparent bg-brand-600 text-white font-semibold shadow-card"
+ : "border-line bg-white text-ink font-semibold hover:bg-iris-50"
+ }`}
                         >
                           {isDone ? (
-                            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0f172a]" />
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-ink" />
                           ) : lesson.content_type === "video" ? (
-                            <PlayCircle className="h-4 w-4 shrink-0 text-[#7e22ce]" />
+                            <PlayCircle className="h-4 w-4 shrink-0 text-iris-700" />
                           ) : (
-                            <Circle className="h-4 w-4 shrink-0 text-[#64748b]" />
+                            <Circle className="h-4 w-4 shrink-0 text-muted" />
                           )}
                           <span className="flex-1 truncate">{lesson.title}</span>
                           <span className="text-[11px] font-bold">

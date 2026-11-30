@@ -194,14 +194,14 @@ export default async function OrderStatusPage({
       <div className="min-h-screen px-4 py-8 sm:py-12 flex justify-center">
         <div className="w-full max-w-lg space-y-4">
           <Card className="p-5 sm:p-7">
-            <div className="flex items-start justify-between gap-3 pb-4 mb-4 border-b-2 border-[#0f172a]">
+            <div className="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-line">
               <div className="min-w-0">
-                <h1 className="text-lg sm:text-xl font-extrabold text-[#0f172a]">
+                <h1 className="text-lg sm:text-xl font-semibold text-ink">
                   Selesaikan Pembayaran
                 </h1>
-                <p className="mt-0.5 text-xs font-medium text-[#475569]">
+                <p className="mt-0.5 text-xs font-medium text-muted">
                   Pesanan{" "}
-                  <span className="font-mono font-extrabold text-[#0f172a]">{orderNumber}</span>
+                  <span className="font-mono font-semibold text-ink">{orderNumber}</span>
                 </p>
               </div>
               <Badge variant="warning">MENUNGGU</Badge>
@@ -217,18 +217,18 @@ export default async function OrderStatusPage({
 
           <Card className="p-4 text-xs space-y-2">
             <div className="flex justify-between gap-3">
-              <span className="text-[#475569] font-semibold">Pembeli</span>
-              <span className="font-bold text-[#0f172a] text-right">{order.buyer_name}</span>
+              <span className="text-muted font-semibold">Pembeli</span>
+              <span className="font-bold text-ink text-right">{order.buyer_name}</span>
             </div>
             <div className="flex justify-between gap-3">
-              <span className="text-[#475569] font-semibold">Email</span>
-              <span className="font-bold text-[#0f172a] text-right break-all">
+              <span className="text-muted font-semibold">Email</span>
+              <span className="font-bold text-ink text-right break-all">
                 {order.buyer_email}
               </span>
             </div>
             <div className="flex justify-between gap-3">
-              <span className="text-[#475569] font-semibold">Dibuat</span>
-              <span className="font-medium text-[#0f172a]">
+              <span className="text-muted font-semibold">Dibuat</span>
+              <span className="font-medium text-ink">
                 {formatDateTimeID(order.created_at)}
               </span>
             </div>
@@ -237,7 +237,7 @@ export default async function OrderStatusPage({
           <div className="text-center">
             <Link
               href="/"
-              className="inline-block text-xs font-extrabold text-[#0f172a] underline decoration-2 underline-offset-4 hover:text-[#7e22ce]"
+              className="inline-block text-xs font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-iris-700"
             >
               Kembali ke Storefront
             </Link>

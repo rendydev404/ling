@@ -110,8 +110,8 @@ export function OrdersManager({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-[#0f172a]">Pesanan & Pengiriman</h1>
-        <p className="mt-1 text-sm text-[#64748b]">
+        <h1 className="text-2xl font-semibold text-ink">Pesanan & Pengiriman</h1>
+        <p className="mt-1 text-sm text-muted">
           Pantau seluruh transaksi Midtrans serta kelola nomor resi untuk pesanan produk fisik.
         </p>
       </div>
@@ -149,17 +149,17 @@ export function OrdersManager({
 
       <Card className="overflow-hidden">
         {paginated.length === 0 ? (
-          <div className="px-5 py-12 text-center text-xs font-semibold text-[#475569]">
+          <div className="px-5 py-12 text-center text-xs font-semibold text-muted">
             Tidak ada pesanan ditemukan.
           </div>
         ) : (
           <>
             {/* Mobile Order Cards */}
-            <div className="divide-y-2 divide-[#0f172a] md:hidden">
+            <div className="divide-y-2 divide-line md:hidden">
               {paginated.map((o) => (
                 <div key={o.id} className="p-4 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-black text-[#0f172a]">
+                    <span className="font-mono text-xs font-bold text-ink">
                       {o.order_number}
                     </span>
                     <Badge
@@ -177,18 +177,18 @@ export function OrdersManager({
 
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-xs font-black text-[#0f172a]">{o.buyer_name}</p>
-                      <p className="text-[11px] font-medium text-[#475569] truncate">
+                      <p className="text-xs font-bold text-ink">{o.buyer_name}</p>
+                      <p className="text-[11px] font-medium text-muted truncate">
                         {o.buyer_email} · {o.buyer_phone}
                       </p>
                     </div>
-                    <p className="text-sm font-black text-[#0f172a] shrink-0">
+                    <p className="text-sm font-bold text-ink shrink-0">
                       {formatIDR(Number(o.total_amount))}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between gap-2 pt-1">
-                    <span className="text-[11px] font-medium text-[#64748b]">
+                    <span className="text-[11px] font-medium text-muted">
                       {formatDateTimeID(o.created_at)}
                     </span>
                     {o.shipping_status !== "not_applicable" ? (
@@ -201,7 +201,7 @@ export function OrdersManager({
                         Resi ({o.shipping_status})
                       </Button>
                     ) : (
-                      <span className="text-[11px] font-bold text-[#64748b]">Digital</span>
+                      <span className="text-[11px] font-bold text-muted">Digital</span>
                     )}
                   </div>
                 </div>
@@ -211,7 +211,7 @@ export function OrdersManager({
             {/* Desktop Table */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b-2 border-[#0f172a] bg-[#ecfeff] text-xs font-extrabold uppercase tracking-wider text-[#0f172a]">
+                <thead className="border-b border-line bg-brand-50 text-xs font-semibold uppercase tracking-wider text-ink">
                   <tr>
                     <th className="px-5 py-3">Order ID</th>
                     <th className="px-5 py-3">Pembeli</th>
@@ -222,19 +222,19 @@ export function OrdersManager({
                     <th className="px-5 py-3 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-[#0f172a]/15">
+                <tbody className="divide-y-2 divide-line">
                   {paginated.map((o) => (
-                    <tr key={o.id} className="hover:bg-[#f3e8ff]/40">
-                      <td className="px-5 py-3.5 font-mono text-xs font-extrabold text-[#0f172a]">
+                    <tr key={o.id} className="hover:bg-iris-50/40">
+                      <td className="px-5 py-3.5 font-mono text-xs font-semibold text-ink">
                         {o.order_number}
                       </td>
                       <td className="px-5 py-3.5">
-                        <p className="text-xs font-bold text-[#0f172a]">{o.buyer_name}</p>
-                        <p className="text-[11px] font-medium text-[#475569]">
+                        <p className="text-xs font-bold text-ink">{o.buyer_name}</p>
+                        <p className="text-[11px] font-medium text-muted">
                           {o.buyer_email} · {o.buyer_phone}
                         </p>
                       </td>
-                      <td className="px-5 py-3.5 text-xs font-extrabold text-[#0f172a]">
+                      <td className="px-5 py-3.5 text-xs font-semibold text-ink">
                         {formatIDR(Number(o.total_amount))}
                       </td>
                       <td className="px-5 py-3.5">
@@ -250,9 +250,9 @@ export function OrdersManager({
                           {o.payment_status.toUpperCase()}
                         </Badge>
                       </td>
-                      <td className="px-5 py-3.5 text-xs font-medium text-[#334155]">
+                      <td className="px-5 py-3.5 text-xs font-medium text-ink-2">
                         {o.shipping_status === "not_applicable" ? (
-                          <span className="text-[#64748b]">Digital / Non-fisik</span>
+                          <span className="text-muted">Digital / Non-fisik</span>
                         ) : (
                           <div>
                             <Badge variant="info">{o.shipping_status}</Badge>
@@ -264,7 +264,7 @@ export function OrdersManager({
                           </div>
                         )}
                       </td>
-                      <td className="px-5 py-3.5 text-xs font-medium text-[#475569]">
+                      <td className="px-5 py-3.5 text-xs font-medium text-muted">
                         {formatDateTimeID(o.created_at)}
                       </td>
                       <td className="px-5 py-3.5 text-right">

@@ -77,14 +77,14 @@ export function AccountClient({
     <div className="grid gap-6 lg:grid-cols-2">
       <Card className="p-5 sm:p-6">
         <form onSubmit={saveProfile} className="space-y-4">
-          <h2 className="inline-flex items-center gap-2 text-base font-extrabold text-[#0f172a]">
+          <h2 className="inline-flex items-center gap-2 text-base font-semibold text-ink">
             <UserRound className="h-4 w-4" /> Profil
           </h2>
-          <div className="flex items-center gap-2 rounded-xl border-2 border-[#0f172a] bg-[#f8fafc] px-3 py-2.5 text-sm">
-            <Mail className="h-4 w-4 shrink-0 text-[#7e22ce]" />
-            <span className="truncate font-bold text-[#0f172a]">{email}</span>
+          <div className="flex items-center gap-2 rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-sm">
+            <Mail className="h-4 w-4 shrink-0 text-iris-700" />
+            <span className="truncate font-bold text-ink">{email}</span>
           </div>
-          <p className="-mt-2 text-[11px] font-medium text-[#475569]">
+          <p className="-mt-2 text-[11px] font-medium text-muted">
             Pembelian dengan email ini otomatis masuk ke akun Anda. Member sejak {memberSince}.
           </p>
           <Input label="Nama lengkap" value={name} onChange={(e) => setName(e.target.value)} required minLength={2} />
@@ -97,7 +97,7 @@ export function AccountClient({
 
       <Card className="p-5 sm:p-6">
         <form onSubmit={changePassword} className="space-y-4">
-          <h2 className="inline-flex items-center gap-2 text-base font-extrabold text-[#0f172a]">
+          <h2 className="inline-flex items-center gap-2 text-base font-semibold text-ink">
             <KeyRound className="h-4 w-4" /> Ganti Kata Sandi
           </h2>
           <Input label="Kata sandi baru" type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />
