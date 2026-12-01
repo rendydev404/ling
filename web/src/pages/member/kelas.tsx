@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { CoverImage } from "@/components/ui/cover-image";
 import { GraduationCap, PlayCircle } from "lucide-react";
 import { Badge, Card, EmptyState } from "@/components/ui/controls";
 import { useApi } from "@/lib/api";
@@ -35,7 +36,7 @@ export function Component() {
               <Card key={c.product_id} className="flex flex-col overflow-hidden">
                 <div className="relative aspect-video border-b border-line bg-iris-50">
                   {c.thumbnail_url ? (
-                    <img src={c.thumbnail_url} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    <CoverImage src={c.thumbnail_url} alt="" sizes="96px" minWidth={128} maxWidth={256} className="h-full w-full object-cover" />
                   ) : (
                     <div className="flex h-full items-center justify-center">
                       <GraduationCap className="h-10 w-10 text-iris-700" />

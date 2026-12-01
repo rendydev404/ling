@@ -31,6 +31,7 @@ import { PRODUCT_TYPE_META, ProductTypeIcon } from "@/components/storefront/prod
 import { PaymentMethodPicker } from "@/components/checkout/payment-method-picker";
 import type { PaymentMethodCode } from "@/lib/payment-methods";
 import { apiFetch } from "@/lib/api";
+import { CoverImage } from "@/components/ui/cover-image";
 
 export function CheckoutClient({
   product,
@@ -506,11 +507,7 @@ export function CheckoutClient({
                   className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line shadow-card ${meta.accentBg} ${meta.accentText}`}
                 >
                   {product.thumbnail_url ? (
-                    <img
-                      src={product.thumbnail_url}
-                      alt={product.title}
-                      className="h-full w-full object-cover"
-                    />
+                    <CoverImage src={product.thumbnail_url} alt={product.title} sizes="48px" minWidth={64} maxWidth={128} priority className="h-full w-full object-cover" />
                   ) : (
                     <ProductTypeIcon type={product.type} className="h-5 w-5" />
                   )}
