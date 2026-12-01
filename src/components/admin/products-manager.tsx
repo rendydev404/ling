@@ -110,6 +110,7 @@ export function ProductsManager({
 
   const [modalOpen, setModalOpen] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
+  const [deleting, setDeleting] = React.useState(false);
   const [form, setForm] = React.useState<ProductFormState>(EMPTY_FORM);
   const [deleteTarget, setDeleteTarget] = React.useState<Product | null>(null);
 
@@ -362,16 +363,33 @@ export function ProductsManager({
       toast({ type: "success", title: "Produk dihapus dari pratinjau" });
       return;
     }
-    const res = await fetch(`/api/admin/products?id=${encodeURIComponent(deleteTarget.id)}`, {
-      method: "DELETE",
-    });
-    if (!res.ok) {
-      toast({ type: "error", title: "Gagal menghapus produk" });
-      return;
+    if (deleting) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/admin/products?id=${encodeURIComponent(deleteTarget.id)}`, {
+        method: "DELETE",
+      });
+      const json = (await res.json().catch(() => ({}))) as { error?: string; mode?: string };
+      if (!res.ok) {
+        toast({ type: "error", title: "Gagal menghapus produk", description: json.error });
+        return;
+      }
+      setProducts((prev) => prev.filter((p) => p.id !== deleteTarget.id));
+      setDeleteTarget(null);
+      toast(
+        json.mode === "archived"
+          ? {
+              type: "success",
+              title: "Produk berhasil dihapus",
+              description: "Riwayat transaksinya tetap tersimpan di menu Pesanan.",
+            }
+          : { type: "success", title: "Produk berhasil dihapus" }
+      );
+    } catch {
+      toast({ type: "error", title: "Gagal menghapus produk", description: "Periksa koneksi lalu coba lagi." });
+    } finally {
+      setDeleting(false);
     }
-    setProducts((prev) => prev.filter((p) => p.id !== deleteTarget.id));
-    setDeleteTarget(null);
-    toast({ type: "success", title: "Produk berhasil dihapus" });
   }
 
   return (
@@ -1054,8 +1072,11 @@ export function ProductsManager({
 
       <CustomConfirmDialog
         open={Boolean(deleteTarget)}
-        onClose={() => setDeleteTarget(null)}
+        onClose={() => {
+          if (!deleting) setDeleteTarget(null);
+        }}
         onConfirm={handleDelete}
+        isLoading={deleting}
         title="Hapus Produk?"
         description={`Produk "${deleteTarget?.title ?? ""}" akan dihapus dari katalog. Tindakan ini tidak dapat dibatalkan.`}
         confirmLabel="Ya, Hapus Produk"

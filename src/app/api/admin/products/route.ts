@@ -4,6 +4,7 @@ import { z } from "zod";
 import { isSupabaseServerConfigured } from "@/lib/supabase/server";
 import { assertAdminApi } from "@/lib/supabase/auth";
 import { slugify } from "@/lib/utils";
+import { deleteProduct } from "@/lib/product-delete";
 
 function purgeProductCache(slug?: string) {
   revalidateTag("storefront", "max");
@@ -162,11 +163,15 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: "Missing product id" }, { status: 400 });
   }
 
-  const { error } = await auth.supabase.from("products").delete().eq("id", id);
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  if (!z.string().uuid().safeParse(id).success) {
+    return NextResponse.json({ error: "ID produk tidak valid" }, { status: 400 });
   }
 
-  purgeProductCache();
-  return NextResponse.json({ ok: true });
+  const result = await deleteProduct(auth.supabase, id);
+  if (!result.ok) {
+    return NextResponse.json({ error: result.error }, { status: result.status });
+  }
+
+  purgeProductCache(result.slug);
+  return NextResponse.json({ ok: true, mode: result.mode });
 }

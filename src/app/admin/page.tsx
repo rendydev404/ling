@@ -40,7 +40,10 @@ export default async function AdminOverviewPage() {
         .select("total_amount")
         .eq("payment_status", "paid")
         .limit(500),
-      supabase.from("products").select("id", { count: "exact", head: true }),
+      supabase
+        .from("products")
+        .select("id", { count: "exact", head: true })
+        .is("metadata->deleted_at", null),
       supabase
         .from("analytics_events")
         .select("id", { count: "exact", head: true })
