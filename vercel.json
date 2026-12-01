@@ -4,35 +4,87 @@
   "installCommand": "npm --prefix web ci",
   "buildCommand": "npm --prefix web run build",
   "outputDirectory": "web/dist",
-  "regions": ["syd1"],
+  "regions": [
+    "syd1"
+  ],
   "functions": {
-    "api/index.rs": { "maxDuration": 60 }
+    "api/index.rs": {
+      "maxDuration": 60
+    }
   },
+  "redirects": [
+    {
+      "source": "/api/auth/callback",
+      "destination": "/auth/callback",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/((?!assets/|pdfjs/|payment-logos/|api/).*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/((?!assets/|pdfjs/|payment-logos/|api/).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/(pdfjs|payment-logos)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/index.html",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     }
   ],
   "images": {
-    "sizes": [64, 128, 256, 384, 640, 828, 1080],
-    "formats": ["image/avif", "image/webp"],
+    "sizes": [
+      64,
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080
+    ],
+    "formats": [
+      "image/avif",
+      "image/webp"
+    ],
     "minimumCacheTTL": 31536000,
     "remotePatterns": [
-      { "protocol": "https", "hostname": "*.supabase.co", "pathname": "/storage/v1/object/public/**" }
+      {
+        "protocol": "https",
+        "hostname": "*.supabase.co",
+        "pathname": "/storage/v1/object/public/**"
+      }
     ]
   },
-  "crons": [{ "path": "/api/cron/keepalive", "schedule": "0 3 * * *" }]
+  "crons": [
+    {
+      "path": "/api/cron/keepalive",
+      "schedule": "0 3 * * *"
+    }
+  ]
 }
