@@ -1,0 +1,50 @@
+[package]
+name = "ling-api"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "ling"
+path = "server/lib.rs"
+
+# One Vercel function serves every /api/* route (see vercel.json rewrites).
+[[bin]]
+name = "index"
+path = "api/index.rs"
+
+[dependencies]
+vercel_runtime = { version = "2.4", features = ["axum"] }
+axum = { version = "0.8", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+hyper = { version = "1", features = ["full"] }
+http-body-util = "0.1"
+bytes = "1"
+futures-util = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream", "multipart"] }
+hmac = "0.12"
+sha2 = "0.10"
+subtle = "2.6"
+base64 = "0.22"
+hex = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+rand = "0.8"
+uuid = { version = "1", features = ["v4"] }
+regex = "1"
+url = "2"
+urlencoding = "2"
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls-tls", "hostname"] }
+thiserror = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"

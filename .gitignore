@@ -27,3 +27,4 @@ next-env.d.ts
 
 # pdf.js static assets (copied by scripts/copy-pdfjs-assets.mjs)
 /public/pdfjs/
+target/

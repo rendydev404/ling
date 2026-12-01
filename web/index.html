@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a41c4" />
+    <title>Ling — Storefront & Creator Monetization</title>
+    <meta
+      name="description"
+      content="Platform Link-in-Bio, Produk Digital, Kelas Online, Konsultasi 1-on-1, Event, Membership, dan Affiliate terintegrasi Midtrans."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180" />
+    <script>
+      // Start the page's API request before the JS bundle has even downloaded; useApi() picks
+      // the promise up from window.__prefetch so data and code load in parallel.
+      (function () {
+        try {
+          var p = location.pathname, m, u;
+          if (p === "/" || p === "/products" || p === "/products/") u = "/api/storefront";
+          else if ((m = p.match(/^\/p\/([^/]+)\/?$/))) u = "/api/products/" + m[1];
+          else if ((m = p.match(/^\/checkout\/([^/]+)\/?$/))) u = "/api/checkout-config/" + m[1];
+          if (u) {
+            window.__prefetch = {};
+            window.__prefetch[u] = fetch(u, { credentials: "same-origin" });
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-canvas text-ink antialiased">
+    <div id="root">
+      <!-- Static app shell: painted as soon as HTML + CSS arrive (before any JS runs), so slow
+           phones see the page frame immediately. React replaces it on first render. -->
+      <div id="boot-shell" hidden aria-hidden="true">
+        <header class="sticky top-0 z-30 border-b border-line/70 bg-white">
+          <div class="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:h-16 sm:px-6">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" class="shrink-0"> <defs> <linearGradient id="bootg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#3366ff" /> <stop offset="1" stop-color="#1a41c4" /> </linearGradient> </defs> <rect width="64" height="64" rx="18" fill="url(#bootg)" /> <circle cx="52" cy="10" r="16" fill="#ffffff" opacity="0.1" /> <g transform="rotate(-8 32 32)"> <path d="M24 15 h14 l8 9 v22 a4 4 0 0 1 -4 4 h-22 a4 4 0 0 1 -4 -4 v-22 z" fill="#ffffff" /> <circle cx="31" cy="21" r="2.6" fill="#2152eb" /> <path d="M24 28 h5 v11 h9 v5 h-14 z" fill="#2152eb" /> <circle cx="38" cy="30" r="3.2" fill="#14b8a6" /> </g> </svg>
+            <span class="flex-1 space-y-1.5">
+              <span class="block h-3.5 w-28 rounded bg-line"></span>
+              <span class="block h-2.5 w-20 rounded bg-line/70"></span>
+            </span>
+            <span class="h-10 w-10 shrink-0 rounded-xl border border-line bg-white"></span>
+          </div>
+        </header>
+        <main class="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
+          <section class="h-[420px] rounded-[28px] bg-hero-brand shadow-float sm:h-[480px]"></section>
+          <div class="mt-4 grid grid-cols-4 gap-2 sm:gap-3">
+            <span class="h-[86px] rounded-2xl border border-line bg-white"></span>
+            <span class="h-[86px] rounded-2xl border border-line bg-white"></span>
+            <span class="h-[86px] rounded-2xl border border-line bg-white"></span>
+            <span class="h-[86px] rounded-2xl border border-line bg-white"></span>
+          </div>
+        </main>
+      </div>
+      <script>
+        // Only storefront pages get the shell; other routes keep a plain background.
+        (function () {
+          var p = location.pathname;
+          if (p === "/" || /^\/(products|p)(\/|$)/.test(p)) document.getElementById("boot-shell").hidden = false;
+        })();
+      </script>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
