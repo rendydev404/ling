@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { FloatingPortal, useDismiss, useFloatingPanel } from "./floating";
 
 const MONTH_NAMES = [
   "Januari",
@@ -48,16 +49,10 @@ export function CustomDatePicker({
   const [open, setOpen] = React.useState(inline);
   const ref = React.useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
-    if (inline) return;
-    function onClickOutside(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
-  }, [inline]);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const close = React.useCallback(() => setOpen(false), []);
+  const floating = useFloatingPanel(open && !inline, triggerRef);
+  useDismiss(open && !inline, close, [ref, floating.panelRef]);
 
   const firstDayOfMonth = new Date(viewYear, viewMonth, 1).getDay();
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -174,7 +169,10 @@ export function CustomDatePicker({
         </span>
       )}
       <button
+        ref={triggerRef}
         type="button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         className="flex h-10 w-full items-center justify-between rounded-xl border border-line bg-white px-3.5 text-sm font-semibold text-ink shadow-card hover:bg-brand-50 cursor-pointer"
       >
@@ -183,7 +181,19 @@ export function CustomDatePicker({
         </span>
         <CalendarIcon className="h-4 w-4 text-ink" />
       </button>
-      {open && <div className="absolute left-0 z-50 mt-2 w-72">{calendarCard}</div>}
+      {open && (
+        <FloatingPortal>
+          <div
+            ref={floating.panelRef}
+            role="dialog"
+            aria-label="Pilih tanggal"
+            style={floating.style}
+            className="w-72 overflow-y-auto overscroll-contain rounded-xl"
+          >
+            {calendarCard}
+          </div>
+        </FloatingPortal>
+      )}
     </div>
   );
 }

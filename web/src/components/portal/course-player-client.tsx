@@ -184,7 +184,7 @@ export function CoursePlayerClient({
                           ) : (
                             <Circle className="h-4 w-4 shrink-0 text-muted" />
                           )}
-                          <span className="flex-1 truncate">{lesson.title}</span>
+                          <span className="min-w-0 flex-1 break-words">{lesson.title}</span>
                           <span className="text-[11px] font-bold">
                             {lesson.duration_minutes}m
                           </span>

@@ -79,7 +79,7 @@ function ItemBody({ item, token }: { item: AccessItem; token: string }) {
                 target={a.kind === "external_url" ? "_blank" : undefined}
                 className={`${BTN} w-full justify-between bg-white text-ink hover:bg-brand-50`}
               >
-                <span className="truncate">{a.title}</span>
+                <span className="break-words">{a.title}</span>
                 {a.kind === "external_url" ? (
                   <ExternalLink className="h-4 w-4 shrink-0" />
                 ) : (

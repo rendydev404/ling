@@ -247,7 +247,7 @@ function ProductDetail({ bundle }: { bundle: ProductBundle }) {
                             ) : (
                               <FileText className="h-4 w-4 shrink-0 text-iris-700" />
                             )}
-                            <span className="font-bold text-ink truncate">
+                            <span className="font-bold text-ink break-words">
                               {lesson.title}
                             </span>
                           </div>

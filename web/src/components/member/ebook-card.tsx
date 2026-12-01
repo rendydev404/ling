@@ -80,8 +80,8 @@ export function MemberEbookCard({ ebook }: { ebook: MemberEbook }) {
         </div>
       </Link>
       <div className="mt-3 flex flex-1 flex-col">
-        <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-ink">{ebook.title}</h3>
-        {ebook.author && <p className="mt-0.5 truncate text-xs font-medium text-muted">{ebook.author}</p>}
+        <h3 className="break-words text-sm font-semibold leading-snug text-ink">{ebook.title}</h3>
+        {ebook.author && <p className="mt-0.5 break-words text-xs font-medium text-muted">{ebook.author}</p>}
         <div className="mb-3 mt-2 space-y-1">
           <div className="h-2 w-full overflow-hidden rounded-sm border border-line bg-surface-2">
             <div className="h-full bg-brand-600" style={{ width: `${pct}%` }} />

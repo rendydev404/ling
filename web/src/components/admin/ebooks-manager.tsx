@@ -205,7 +205,7 @@ function ProductPicker({
                 )}
               >
                 <CustomCheckIndicator checked={checked} />
-                <span className="flex-1 truncate text-ink">{p.title}</span>
+                <span className="min-w-0 flex-1 break-words text-ink">{p.title}</span>
                 <span className="text-[10px] font-semibold uppercase text-iris-700">
                   {p.type === "membership" ? "Membership" : "Digital"}
                 </span>
@@ -560,7 +560,7 @@ function AddEbookModal({
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-brand-100 px-3.5 py-2.5 text-xs">
               <div className="flex min-w-0 items-center gap-2">
                 <FileCheck2 className="h-4 w-4 shrink-0 text-brand-700" />
-                <span className="truncate font-semibold text-ink">
+                <span className="break-words font-semibold text-ink">
                   {inspected.fileName ?? `Drive ID: ${inspected.fileId}`}
                 </span>
                 {inspected.fileSizeBytes ? (
@@ -752,7 +752,7 @@ function EditEbookModal({
 
           {inspected && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-brand-100 px-3.5 py-2.5 text-xs">
-              <span className="truncate font-semibold text-ink">
+              <span className="break-words font-semibold text-ink">
                 {inspected.fileName ?? inspected.fileId} · {formatBytes(inspected.fileSizeBytes)}
               </span>
               <Badge variant="success">PDF Valid</Badge>
@@ -958,7 +958,7 @@ function GrantModal({
                     >
                       <CustomCheckIndicator checked={checked} />
                       <EbookCover ebook={e} className="w-8 shrink-0 rounded-md border" />
-                      <span className="flex-1 truncate text-xs font-bold text-ink">{e.title}</span>
+                      <span className="min-w-0 flex-1 break-words text-xs font-bold text-ink">{e.title}</span>
                       {e.status === "draft" && <Badge>Draft</Badge>}
                     </button>
                   );
@@ -1147,7 +1147,7 @@ export function EbooksManager({
                 </span>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">{s.label}</p>
               </div>
-              <p className="mt-2.5 truncate text-xl font-bold text-ink">{s.value}</p>
+              <p className="mt-2.5 break-words text-xl font-bold text-ink">{s.value}</p>
               {"sub" in s && s.sub && <p className="text-[11px] font-bold text-muted">{s.sub}</p>}
             </Card>
           );
@@ -1197,12 +1197,12 @@ export function EbooksManager({
                 <EbookCover ebook={e} className="w-24 shrink-0 self-start" />
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="line-clamp-2 text-sm font-semibold text-ink">{e.title}</h3>
+                    <h3 className="break-words text-sm font-semibold text-ink">{e.title}</h3>
                     <Badge variant={e.status === "published" ? "success" : "neutral"}>
                       {e.status === "published" ? "Tampil" : "Draft"}
                     </Badge>
                   </div>
-                  {e.author && <p className="mt-0.5 truncate text-xs font-medium text-muted">{e.author}</p>}
+                  {e.author && <p className="mt-0.5 break-words text-xs font-medium text-muted">{e.author}</p>}
                   <p className="mt-1 text-[11px] font-bold text-muted">
                     {e.page_count ? `${e.page_count} hlm` : "Hlm otomatis"} · {formatBytes(e.file_size_bytes)}
                   </p>
@@ -1267,7 +1267,7 @@ export function EbooksManager({
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="truncate text-sm font-semibold text-ink">{g.email}</p>
+                      <p className="break-all text-sm font-semibold text-ink">{g.email}</p>
                       {g.linked ? (
                         <Badge variant="success">
                           <UserCheck className="h-3 w-3" /> Punya akun
@@ -1294,7 +1294,7 @@ export function EbooksManager({
                               isExpired(item) ? "bg-surface-2 text-muted line-through" : "bg-iris-50 text-ink"
                             )}
                           >
-                            <span className="truncate">{ebookTitle.get(item.ebook_id ?? "") ?? "Ebook"}</span>
+                            <span className="break-words">{ebookTitle.get(item.ebook_id ?? "") ?? "Ebook"}</span>
                             {item.expires_at && (
                               <span className="font-medium text-muted">s/d {formatDateID(item.expires_at)}</span>
                             )}

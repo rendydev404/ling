@@ -195,13 +195,13 @@ export function IntegrationsClient({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div className="rounded-xl border border-line bg-canvas p-3 shadow-card">
             <span className="font-bold uppercase tracking-wider text-muted">Client Key</span>
-            <p className="mt-1 font-mono font-semibold text-ink truncate">
+            <p className="mt-1 font-mono font-semibold text-ink break-all">
               {midtransConfig.clientKeyMasked ?? "Belum diatur"}
             </p>
           </div>
           <div className="rounded-xl border border-line bg-canvas p-3 shadow-card">
             <span className="font-bold uppercase tracking-wider text-muted">Server Key</span>
-            <p className="mt-1 font-mono font-semibold text-ink truncate">
+            <p className="mt-1 font-mono font-semibold text-ink break-all">
               {midtransConfig.serverKeyMasked ?? "Belum diatur"}
             </p>
           </div>
@@ -209,7 +209,7 @@ export function IntegrationsClient({
             <span className="font-bold uppercase tracking-wider text-muted">
               Signature Secret Key
             </span>
-            <p className="mt-1 font-mono font-semibold text-ink truncate">
+            <p className="mt-1 font-mono font-semibold text-ink break-all">
               {midtransConfig.signatureKeyMasked ?? "Mengikuti Server Key"}
             </p>
           </div>
@@ -221,7 +221,7 @@ export function IntegrationsClient({
               <ShieldCheck className="h-4 w-4 shrink-0" />
               <span>Payment Notification URL (Midtrans Dashboard &rarr; Settings &rarr; Configuration)</span>
             </div>
-            <p className="mt-1 font-mono font-semibold text-ink truncate">
+            <p className="mt-1 font-mono font-semibold text-ink break-all">
               {midtransConfig.webhookUrl}
             </p>
           </div>
@@ -266,7 +266,7 @@ export function IntegrationsClient({
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <PaymentMethodChip code={code} size="sm" />
-                    <span className="truncate text-xs font-semibold text-ink">
+                    <span className="min-w-0 break-words text-xs font-semibold leading-snug text-ink">
                       {PAYMENT_METHODS[code].label}
                     </span>
                   </div>
@@ -370,7 +370,7 @@ export function IntegrationsClient({
                     <p className="text-sm font-semibold text-ink">{wh.name}</p>
                     <Badge variant="success">Aktif</Badge>
                   </div>
-                  <p className="mt-1 font-mono text-xs font-medium text-muted truncate">
+                  <p className="mt-1 font-mono text-xs font-medium text-muted break-all">
                     {wh.target_url}
                   </p>
                 </div>

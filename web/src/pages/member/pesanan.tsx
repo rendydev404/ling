@@ -47,7 +47,7 @@ export function Component() {
                     <span className="font-mono text-xs font-semibold text-ink">{o.order_number}</span>
                     <Badge variant={st.variant}>{st.label}</Badge>
                   </div>
-                  <p className="line-clamp-2 text-sm font-bold text-ink">{o.items.join(", ") || "-"}</p>
+                  <p className="break-words text-sm font-bold text-ink">{o.items.join(", ") || "-"}</p>
                   <p className="text-[11px] font-semibold text-muted">{formatDateTimeID(o.created_at)}</p>
                   {o.shipping_status !== "not_applicable" && (
                     <p className="inline-flex items-center gap-1 text-[11px] font-bold text-ink-2">

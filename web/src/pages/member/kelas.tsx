@@ -49,7 +49,7 @@ export function Component() {
                   )}
                 </div>
                 <div className="flex flex-1 flex-col gap-4 p-5">
-                  <h3 className="line-clamp-2 text-base font-semibold text-ink">{c.title}</h3>
+                  <h3 className="break-words text-base font-semibold text-ink">{c.title}</h3>
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-bold">
                       <span className="text-muted">Progres</span>

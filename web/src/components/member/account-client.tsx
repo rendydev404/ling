@@ -81,7 +81,7 @@ export function AccountClient({
           </h2>
           <div className="flex items-center gap-2 rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-sm">
             <Mail className="h-4 w-4 shrink-0 text-iris-700" />
-            <span className="truncate font-bold text-ink">{email}</span>
+            <span className="break-all font-bold text-ink">{email}</span>
           </div>
           <p className="-mt-2 text-[11px] font-medium text-muted">
             Pembelian dengan email ini otomatis masuk ke akun Anda. Member sejak {memberSince}.

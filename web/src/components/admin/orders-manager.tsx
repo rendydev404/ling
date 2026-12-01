@@ -177,7 +177,7 @@ export function OrdersManager({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-ink">{o.buyer_name}</p>
-                      <p className="text-[11px] font-medium text-muted truncate">
+                      <p className="text-[11px] font-medium text-muted break-all">
                         {o.buyer_email} · {o.buyer_phone}
                       </p>
                     </div>

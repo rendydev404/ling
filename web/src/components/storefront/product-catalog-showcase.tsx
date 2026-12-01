@@ -18,6 +18,7 @@ import { cx } from "@/lib/cx";
 import { PRODUCT_TYPE_META, ProductTypeIcon } from "./product-type-meta";
 import { CustomSearchInput } from "@/components/ui/search-input";
 import { CoverImage } from "@/components/ui/cover-image";
+import { FloatingPortal, useDismiss, useFloatingPanel } from "@/components/ui/floating";
 import { warmProduct } from "@/routes/preload";
 import {
   CalendarIllustration,
@@ -199,7 +200,7 @@ const ProductGridCard = React.memo(function ProductGridCard({ product, priority 
           <Link
             to={`/p/${product.slug}`}
             onClick={() => onProductClick?.(product.id)}
-            className="line-clamp-2 text-[13px] font-bold leading-snug text-ink after:absolute after:inset-0 sm:text-[15px]"
+            className="break-words text-[13px] font-bold leading-snug text-ink after:absolute after:inset-0 sm:text-[15px]"
           >
             {product.title}
           </Link>
@@ -219,7 +220,7 @@ const ProductGridCard = React.memo(function ProductGridCard({ product, priority 
                 {formatIDR(product.compare_at_price)}
               </p>
             )}
-            <p className="truncate text-sm font-bold text-brand-700 sm:text-base">
+            <p className="break-words text-sm font-bold leading-tight text-brand-700 sm:text-base">
               {formatProductPrice(product)}
             </p>
           </div>
@@ -355,23 +356,10 @@ export function ProductCatalogShowcase({
   const [viewMode, setViewMode] = React.useState<ViewMode>("grid");
   const sortRef = React.useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
-    if (!sortOpen) return;
-    function onDocClick(e: MouseEvent) {
-      if (sortRef.current && !sortRef.current.contains(e.target as Node)) {
-        setSortOpen(false);
-      }
-    }
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setSortOpen(false);
-    }
-    document.addEventListener("mousedown", onDocClick);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDocClick);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [sortOpen]);
+  const sortButtonRef = React.useRef<HTMLButtonElement>(null);
+  const closeSort = React.useCallback(() => setSortOpen(false), []);
+  const sortPanel = useFloatingPanel(sortOpen, sortButtonRef, { align: "start" });
+  useDismiss(sortOpen, closeSort, [sortRef, sortPanel.panelRef]);
 
   const accent = theme.accentColor || "#2152eb";
   const accentText = theme.accentTextColor || "#ffffff";
@@ -549,6 +537,7 @@ export function ProductCatalogShowcase({
             {/* Custom Accessible Sort Popover */}
             <div ref={sortRef} className="relative">
               <button
+                ref={sortButtonRef}
                 type="button"
                 aria-haspopup="listbox"
                 aria-expanded={sortOpen}
@@ -566,10 +555,13 @@ export function ProductCatalogShowcase({
               </button>
 
               {sortOpen && (
+                <FloatingPortal>
                 <div
+                  ref={sortPanel.panelRef}
                   role="listbox"
                   aria-label="Urutkan produk"
-                  className="absolute right-0 z-30 mt-1.5 w-44 overflow-hidden rounded-xl border border-line bg-white p-1 shadow-raised"
+                  style={sortPanel.style}
+                  className="w-44 overflow-y-auto rounded-xl border border-line bg-white p-1 shadow-raised"
                 >
                   {SORT_OPTIONS.map((opt) => {
                     const active = opt.value === sortMode;
@@ -596,6 +588,7 @@ export function ProductCatalogShowcase({
                     );
                   })}
                 </div>
+                </FloatingPortal>
               )}
             </div>
 

@@ -102,7 +102,7 @@ export function Component() {
                   <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </div>
               </div>
-              <p className="mt-2.5 sm:mt-3 text-base sm:text-2xl font-bold text-ink truncate">
+              <p className="mt-2.5 sm:mt-3 text-base sm:text-2xl font-bold text-ink break-words">
                 {s.value}
               </p>
             </Card>
@@ -209,10 +209,10 @@ export function Component() {
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-ink truncate">
+                      <p className="text-xs font-bold text-ink break-words">
                         {order.buyer_name}
                       </p>
-                      <p className="text-[11px] font-medium text-muted truncate">
+                      <p className="text-[11px] font-medium text-muted break-all">
                         {order.buyer_email}
                       </p>
                     </div>

@@ -89,7 +89,7 @@ export function PaymentMethodPicker({
                       <span className="block text-sm font-semibold leading-tight text-ink">
                         {meta.label}
                       </span>
-                      <span className="block truncate text-[11px] font-medium text-muted">
+                      <span className="block text-[11px] font-medium leading-snug text-muted">
                         {meta.description}
                       </span>
                     </span>

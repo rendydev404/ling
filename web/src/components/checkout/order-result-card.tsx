@@ -124,7 +124,7 @@ export function OrderResultCard(props: OrderResultCardProps) {
             {props.productTitle && (
               <div className="flex justify-between gap-3">
                 <span className="text-muted font-semibold">Produk</span>
-                <span className="font-bold text-ink text-right max-w-[230px] truncate">
+                <span className="font-bold text-ink text-right max-w-[230px] break-words">
                   {props.productTitle}
                 </span>
               </div>

@@ -449,7 +449,7 @@ export function BioStorefront({
                         >
                           {block.badge_text || meta.shortLabel}
                         </span>
-                        <h3 className="truncate text-sm font-bold">{product.title}</h3>
+                        <h3 className="break-words text-sm font-bold">{product.title}</h3>
                         <p className="mt-0.5 text-sm font-bold" style={{ color: theme.accentColor }}>
                           {product.type === "donation" || product.is_pay_what_you_want
                             ? `Mulai ${formatIDR(product.min_price || product.price)}`
@@ -477,7 +477,7 @@ export function BioStorefront({
                   <>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="truncate text-sm font-bold">{block.title}</span>
+                        <span className="break-words text-sm font-bold">{block.title}</span>
                         {block.badge_text && (
                           <span className="rounded-md bg-accent-50 px-1.5 py-0.5 text-[10px] font-bold text-accent-700">
                             {block.badge_text}
@@ -485,7 +485,7 @@ export function BioStorefront({
                         )}
                       </div>
                       {block.subtitle && (
-                        <p className="mt-0.5 truncate text-xs" style={{ color: theme.mutedTextColor }}>
+                        <p className="mt-0.5 break-words text-xs" style={{ color: theme.mutedTextColor }}>
                           {block.subtitle}
                         </p>
                       )}

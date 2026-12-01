@@ -68,7 +68,7 @@ export function CustomTabs({
     <div
       role="tablist"
       className={cn(
-        "inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl bg-line/70 p-1 scrollbar-none",
+        "inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl bg-line/70 p-1",
         className
       )}
     >

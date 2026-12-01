@@ -503,7 +503,7 @@ export function ProductsManager({
                           <p className="text-sm font-bold text-ink leading-snug">
                             {p.title}
                           </p>
-                          <p className="text-[11px] font-semibold text-muted truncate">
+                          <p className="text-[11px] font-semibold text-muted break-all">
                             /p/{p.slug}
                           </p>
                         </div>
@@ -588,8 +588,8 @@ export function ProductsManager({
                               )}
                             </div>
                             <div className="min-w-0">
-                              <p className="text-sm font-bold text-ink truncate">{p.title}</p>
-                              <p className="text-xs font-semibold text-muted truncate">/p/{p.slug}</p>
+                              <p className="text-sm font-bold text-ink break-all">{p.title}</p>
+                              <p className="text-xs font-semibold text-muted break-all">/p/{p.slug}</p>
                             </div>
                           </div>
                         </td>

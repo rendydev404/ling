@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { FloatingPortal, useDismiss, useFloatingPanel } from "./floating";
 
 export interface SelectOption {
   value: string;
@@ -47,29 +48,10 @@ export function CustomSelect({
     );
   }, [options, query, searchable]);
 
-  React.useEffect(() => {
-    function handleOutsideClick(event: MouseEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        setOpen(false);
-      }
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", handleOutsideClick);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const close = React.useCallback(() => setOpen(false), []);
+  const { panelRef, style } = useFloatingPanel(open, triggerRef, { matchWidth: true });
+  useDismiss(open, close, [containerRef, panelRef]);
 
   return (
     <div ref={containerRef} className={cn("relative w-full space-y-1.5", className)}>
@@ -79,6 +61,7 @@ export function CustomSelect({
         </span>
       )}
       <button
+        ref={triggerRef}
         type="button"
         disabled={disabled}
         aria-haspopup="listbox"
@@ -102,12 +85,15 @@ export function CustomSelect({
       </button>
 
       {open && (
+        <FloatingPortal>
         <div
+          ref={panelRef}
           role="listbox"
-          className="absolute z-50 mt-2 w-full rounded-xl border border-line bg-white p-1.5 shadow-float"
+          style={style}
+          className="flex flex-col rounded-xl border border-line bg-white p-1.5 shadow-float"
         >
           {searchable && (
-            <div className="relative mb-1.5 px-1 pt-1">
+            <div className="relative mb-1.5 shrink-0 px-1 pt-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-ink" />
               <input
                 type="text"
@@ -119,7 +105,7 @@ export function CustomSelect({
             </div>
           )}
 
-          <div className="max-h-60 overflow-y-auto space-y-1">
+          <div className="min-h-0 max-h-60 overflow-y-auto overscroll-contain space-y-1">
             {filteredOptions.length === 0 ? (
               <div className="px-3 py-2 text-xs font-semibold text-muted text-center">
                 Tidak ada opsi ditemukan
@@ -146,20 +132,21 @@ export function CustomSelect({
                     )}
                   >
                     <div className="min-w-0 pr-2">
-                      <div className="truncate">{option.label}</div>
+                      <div className="break-words">{option.label}</div>
                       {option.description && (
-                        <div className="truncate text-xs font-medium text-ink-2">
+                        <div className="break-words text-xs font-medium opacity-80">
                           {option.description}
                         </div>
                       )}
                     </div>
-                    {isSelected && <Check className="h-4 w-4 shrink-0 text-ink" />}
+                    {isSelected && <Check className="h-4 w-4 shrink-0" />}
                   </button>
                 );
               })
             )}
           </div>
         </div>
+        </FloatingPortal>
       )}
 
       {error && <p className="text-xs font-bold text-danger-600">{error}</p>}

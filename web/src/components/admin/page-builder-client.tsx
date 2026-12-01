@@ -253,25 +253,25 @@ export function PageBuilderClient({
                   return (
                     <div
                       key={block.id}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3 shadow-card"
+                      className="flex flex-col gap-3 rounded-xl border border-line bg-white px-4 py-3 shadow-card sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <span className="rounded-md bg-iris-50 border border-line px-2 py-0.5 text-[10px] font-bold uppercase text-ink">
+                        <div className="flex items-start gap-2">
+                          <span className="shrink-0 rounded-md bg-iris-50 border border-line px-2 py-0.5 text-[10px] font-bold uppercase text-ink">
                             {block.type}
                           </span>
-                          <p className="text-sm font-bold text-ink truncate">
+                          <p className="min-w-0 break-words text-sm font-bold text-ink">
                             {block.type === "product"
                               ? linkedProduct?.title || "Produk tidak ditemukan"
                               : block.title || (block.type === "divider" ? "Garis Pemisah" : "Tanpa Judul")}
                           </p>
                         </div>
                         {block.url && (
-                          <p className="mt-0.5 text-xs font-semibold text-muted truncate">{block.url}</p>
+                          <p className="mt-0.5 break-all text-xs font-semibold text-muted">{block.url}</p>
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => moveBlock(idx, -1)}

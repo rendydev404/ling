@@ -104,7 +104,7 @@ export function MemberDashboardView({ displayName, library, orders, courses, mem
                 <div className="min-w-0 flex-1 space-y-3">
                   <Badge variant="info">Lanjutkan membaca</Badge>
                   <div>
-                    <h2 className="line-clamp-2 text-lg font-semibold text-ink">{current.title}</h2>
+                    <h2 className="break-words text-lg font-semibold text-ink">{current.title}</h2>
                     {current.author && <p className="text-xs font-semibold text-muted">{current.author}</p>}
                   </div>
                   <div className="space-y-1.5">
@@ -203,7 +203,7 @@ export function MemberDashboardView({ displayName, library, orders, courses, mem
               <ul className="space-y-2.5">
                 {upcoming.map((u) => (
                   <li key={u.id} className="rounded-xl border border-line bg-surface-2 p-3">
-                    <p className="truncate text-xs font-semibold text-ink">{u.title}</p>
+                    <p className="break-words text-xs font-semibold text-ink">{u.title}</p>
                     <p className="mt-0.5 text-[11px] font-semibold text-muted">{u.when}</p>
                     <p className="mt-1 font-mono text-[10px] font-semibold text-iris-700">{u.kind}</p>
                   </li>
@@ -228,7 +228,7 @@ export function MemberDashboardView({ displayName, library, orders, courses, mem
                 {orders.slice(0, 4).map((o) => (
                   <li key={o.id} className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-ink">{o.items[0] ?? o.order_number}</p>
+                      <p className="break-words text-xs font-semibold text-ink">{o.items[0] ?? o.order_number}</p>
                       <p className="text-[11px] font-semibold text-muted">{formatDateID(o.created_at)}</p>
                     </div>
                     <div className="shrink-0 text-right">
