@@ -1,9 +1,10 @@
 import * as React from "react";
 import { Link } from "react-router";
-import { BookOpen, BookOpenCheck, Gift, Lock, ShoppingCart } from "lucide-react";
+import { BookOpen, BookOpenCheck, Download, Gift, Loader2, Lock, ShoppingCart } from "lucide-react";
+import { withAccessToken } from "@/lib/api";
 import { formatIDR } from "@/lib/utils";
 import { cn } from "@/lib/cn";
-import { ACCESS_LABEL, coverUrl, ebookProgressPct, type MemberEbook } from "@/lib/ebooks";
+import { ACCESS_LABEL, coverUrl, ebookDownloadPath, ebookProgressPct, type MemberEbook } from "@/lib/ebooks";
 
 export function MemberEbookCover({
   ebook,
@@ -55,11 +56,30 @@ export function MemberEbookCover({
 }
 
 export function MemberEbookCard({ ebook }: { ebook: MemberEbook }) {
+  const [downloading, setDownloading] = React.useState(false);
+
   if (!ebook.is_owned) return <LockedEbookCard ebook={ebook} />;
 
   const pct = ebookProgressPct(ebook);
   const started = Boolean(ebook.last_read_at);
   const finished = pct >= 100;
+
+  async function handleDownload() {
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      const url = await withAccessToken(ebookDownloadPath(ebook.id));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } finally {
+      setTimeout(() => setDownloading(false), 1200);
+    }
+  }
 
   return (
     <div className="group flex flex-col">
@@ -90,13 +110,25 @@ export function MemberEbookCard({ ebook }: { ebook: MemberEbook }) {
             {finished ? "Selesai dibaca" : started ? `Hlm ${ebook.last_page} · ${pct}%` : "Belum dibaca"}
           </p>
         </div>
-        <Link
-          to={`/member/baca/${ebook.id}`}
-          className="mt-auto inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-brand-600 px-3 text-xs font-semibold text-white shadow-card transition-all hover:bg-brand-700"
-        >
-          {finished ? <BookOpenCheck className="h-3.5 w-3.5" /> : <BookOpen className="h-3.5 w-3.5" />}
-          {finished ? "Baca lagi" : started ? "Lanjut baca" : "Mulai baca"}
-        </Link>
+        <div className="mt-auto flex items-center gap-1.5">
+          <Link
+            to={`/member/baca/${ebook.id}`}
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-brand-600 px-3 text-xs font-semibold text-white shadow-card transition-all hover:bg-brand-700"
+          >
+            {finished ? <BookOpenCheck className="h-3.5 w-3.5" /> : <BookOpen className="h-3.5 w-3.5" />}
+            {finished ? "Baca lagi" : started ? "Lanjut baca" : "Mulai baca"}
+          </Link>
+          <button
+            type="button"
+            onClick={handleDownload}
+            disabled={downloading}
+            title="Unduh PDF"
+            aria-label={`Unduh PDF ${ebook.title}`}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-card transition-colors hover:bg-brand-50 disabled:opacity-50 cursor-pointer"
+          >
+            {downloading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
+          </button>
+        </div>
       </div>
     </div>
   );

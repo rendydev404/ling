@@ -1,18 +1,22 @@
+import * as React from "react";
 import { Link } from "react-router";
 import {
   ArrowRight,
   BookOpen,
   CalendarClock,
   Crown,
+  Download,
   GraduationCap,
+  Loader2,
   Lock,
   ShoppingBag,
   Sparkles,
 } from "lucide-react";
+import { withAccessToken } from "@/lib/api";
 import { Badge, Card, EmptyState } from "@/components/ui/controls";
 import type { MemberBooking, MemberCourse, MemberMembership, MemberOrder, MemberTicket } from "@/lib/member-types";
 import type { MemberEbook } from "@/lib/ebooks";
-import { ebookProgressPct } from "@/lib/ebooks";
+import { ebookDownloadPath, ebookProgressPct } from "@/lib/ebooks";
 import { formatDateID, formatIDR } from "@/lib/utils";
 import { cn } from "@/lib/cn";
 import { MemberEbookCard, MemberEbookCover } from "./ebook-card";
@@ -36,6 +40,24 @@ export interface MemberDashboardData {
 }
 
 export function MemberDashboardView({ displayName, library, orders, courses, memberships, schedule }: MemberDashboardData) {
+  const [downloadingId, setDownloadingId] = React.useState<string | null>(null);
+
+  async function handleDownloadEbook(ebookId: string) {
+    if (downloadingId) return;
+    setDownloadingId(ebookId);
+    try {
+      const url = await withAccessToken(ebookDownloadPath(ebookId));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } finally {
+      setTimeout(() => setDownloadingId(null), 1200);
+    }
+  }
   const owned = library.filter((e) => e.is_owned);
   const locked = library.filter((e) => !e.is_owned);
   const recent = owned.filter((e) => e.last_read_at).slice(0, 5);
@@ -119,13 +141,24 @@ export function MemberDashboardView({ displayName, library, orders, courses, mem
                       <div className="h-full bg-brand-600" style={{ width: `${ebookProgressPct(current)}%` }} />
                     </div>
                   </div>
-                  <Link
-                    to={`/member/baca/${current.id}`}
-                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-transparent bg-iris-600 px-4 text-sm font-semibold text-white shadow-card hover:bg-iris-700"
-                  >
-                    <BookOpen className="h-4 w-4" />
-                    Lanjut baca
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      to={`/member/baca/${current.id}`}
+                      className="inline-flex h-10 items-center gap-2 rounded-xl border border-transparent bg-iris-600 px-4 text-sm font-semibold text-white shadow-card hover:bg-iris-700"
+                    >
+                      <BookOpen className="h-4 w-4" />
+                      Lanjut baca
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadEbook(current.id)}
+                      disabled={downloadingId === current.id}
+                      className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-semibold text-ink shadow-card hover:bg-brand-50 disabled:opacity-50 cursor-pointer"
+                    >
+                      {downloadingId === current.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+                      Unduh PDF
+                    </button>
+                  </div>
                 </div>
               </div>
             </Card>

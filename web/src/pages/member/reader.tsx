@@ -37,6 +37,7 @@ function ReaderScreen({ id }: { id: string }) {
       initialPage={progress?.page ?? progress?.last_page ?? 1}
       initialBookmarks={progress?.bookmarks ?? []}
       fileUrl={`/api/reader/${id}`}
+      downloadUrl={`/api/member/ebooks/${id}/download`}
       sessionUrl={`/api/member/ebooks/${id}/session`}
       progressUrl={`/api/member/ebooks/${id}/progress`}
     />

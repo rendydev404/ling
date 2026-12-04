@@ -42,6 +42,10 @@ export function coverUrl(ebookId: string, version?: string | null): string {
   return `/api/ebooks/${ebookId}/cover${version ? `?v=${encodeURIComponent(version)}` : ""}`;
 }
 
+export function ebookDownloadPath(ebookId: string): string {
+  return `/api/member/ebooks/${ebookId}/download`;
+}
+
 export const GRANT_COLS = "id, email, user_id, ebook_id, note, expires_at, created_at";
 export const ADMIN_EBOOK_COLS =
   "id, title, author, description, drive_file_id, cover_drive_file_id, mime_type, file_size_bytes, page_count, status, created_at, updated_at, product_ebooks(product_id)";

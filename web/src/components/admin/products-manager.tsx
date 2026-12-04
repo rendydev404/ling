@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Link } from "react-router";
 import { ExternalLink, ImagePlus, Pencil, Plus, Trash2, UploadCloud, X } from "lucide-react";
-import { apiFetch } from "@/lib/api";
+import { ApiError, apiFetch, readJson } from "@/lib/api";
 import type { Product, ProductStatus, ProductType } from "@/types/database";
 import { PRODUCT_TYPE_META, ProductTypeIcon } from "@/components/storefront/product-type-meta";
 import { Button } from "@/components/ui/button";
@@ -51,7 +51,7 @@ interface ProductFormState {
   benefits_text: string;
 }
 
-const MAX_COVER_SIZE = 5 * 1024 * 1024;
+const MAX_COVER_SIZE = 4 * 1024 * 1024;
 const ALLOWED_COVER_MIMES = new Set([
   "image/jpeg",
   "image/png",
@@ -146,7 +146,7 @@ export function ProductsManager({
       toast({
         type: "error",
         title: "Ukuran cover terlalu besar",
-        description: "Maksimal ukuran gambar cover adalah 5 MB.",
+        description: "Maksimal ukuran gambar cover adalah 4 MB.",
       });
       return;
     }
@@ -224,12 +224,74 @@ export function ProductsManager({
   }
 
   async function handleSave() {
-    if (!form.title.trim()) {
-      toast({ type: "error", title: "Judul produk wajib diisi" });
+    const trimmedTitle = form.title.trim();
+    if (trimmedTitle.length < 2) {
+      toast({
+        type: "error",
+        title: "Judul produk minimal 2 karakter",
+      });
       return;
     }
 
-    const computedSlug = form.slug.trim() ? slugify(form.slug) : slugify(form.title);
+    const priceNum = Number(form.price || 0);
+    if (!Number.isFinite(priceNum) || priceNum < 0) {
+      toast({ type: "error", title: "Harga produk tidak valid" });
+      return;
+    }
+
+    const compareNum = form.compare_at_price.trim() ? Number(form.compare_at_price) : null;
+    if (compareNum !== null && (!Number.isFinite(compareNum) || compareNum < 0)) {
+      toast({ type: "error", title: "Harga coret tidak valid" });
+      return;
+    }
+
+    const stockNum = form.stock_quantity.trim() ? Number(form.stock_quantity) : null;
+    if (stockNum !== null && (!Number.isInteger(stockNum) || stockNum < 0)) {
+      toast({ type: "error", title: "Stok / kuota harus berupa angka bulat minimal 0" });
+      return;
+    }
+
+    const commissionNum = Number(form.affiliate_commission_pct || 0);
+    if (!Number.isFinite(commissionNum) || commissionNum < 0 || commissionNum > 90) {
+      toast({
+        type: "error",
+        title: "Komisi affiliate harus antara 0% sampai 90%",
+      });
+      return;
+    }
+
+    let normalizedDigitalUrl: string | undefined;
+    if (form.type === "digital" && form.digital_external_url.trim()) {
+      const rawUrl = form.digital_external_url.trim();
+      const candidate = /^[a-z]+:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+      try {
+        const parsed = new URL(candidate);
+        if (!/^https?:$/i.test(parsed.protocol)) throw new Error("invalid");
+        normalizedDigitalUrl = candidate;
+      } catch {
+        toast({
+          type: "error",
+          title: "Link akses eksternal tidak valid",
+          description: "Gunakan URL yang valid, misalnya https://drive.google.com/...",
+        });
+        return;
+      }
+    }
+
+    const rawThumb = form.thumbnail_url.trim();
+    if (!coverFile && rawThumb && !/^https?:\/\//i.test(rawThumb) && !rawThumb.startsWith("/")) {
+      toast({
+        type: "error",
+        title: "URL cover produk tidak valid",
+        description: "URL cover harus diawali dengan https:// atau /.",
+      });
+      return;
+    }
+
+    let computedSlug = form.slug.trim() ? slugify(form.slug) : slugify(trimmedTitle);
+    if (computedSlug.length < 2) {
+      computedSlug = `produk-${Date.now().toString(36)}`;
+    }
     const metadata: Product["metadata"] = {};
 
     if (form.type === "digital") {
@@ -245,7 +307,7 @@ export function ProductsManager({
       metadata.event_mode = "online";
       metadata.event_location = form.event_location || "Zoom Webinar";
       metadata.event_meeting_url = form.event_meeting_url || undefined;
-      metadata.max_capacity = form.stock_quantity ? Number(form.stock_quantity) : 100;
+      metadata.max_capacity = stockNum ?? 100;
     } else if (form.type === "physical") {
       metadata.weight_grams = Number(form.weight_grams) || 300;
       metadata.requires_shipping = true;
@@ -265,28 +327,28 @@ export function ProductsManager({
     const basePayload = {
       id: form.id,
       type: form.type,
-      title: form.title.trim(),
+      title: trimmedTitle,
       slug: computedSlug,
       short_description: form.short_description.trim() || null,
       description: form.description.trim() || null,
-      price: Number(form.price) || 0,
-      compare_at_price: form.compare_at_price ? Number(form.compare_at_price) : null,
+      price: priceNum,
+      compare_at_price: compareNum,
       is_pay_what_you_want: form.type === "donation" ? true : form.is_pay_what_you_want,
-      min_price: Number(form.min_price) || 0,
+      min_price: Math.max(0, Number(form.min_price) || 0),
       status: form.status,
       is_featured: form.is_featured,
-      stock_quantity: form.stock_quantity ? Number(form.stock_quantity) : null,
+      stock_quantity: stockNum,
       order_bump_product_id: form.order_bump_product_id || null,
-      order_bump_price: form.order_bump_price ? Number(form.order_bump_price) : null,
+      order_bump_price: form.order_bump_price.trim() ? Math.max(0, Number(form.order_bump_price) || 0) : null,
       order_bump_headline: form.order_bump_headline.trim() || null,
       affiliate_enabled: form.affiliate_enabled,
-      affiliate_commission_pct: Number(form.affiliate_commission_pct) || 0,
+      affiliate_commission_pct: form.affiliate_enabled ? commissionNum : 0,
       metadata,
-      digital_external_url: form.digital_external_url.trim() || undefined,
+      digital_external_url: normalizedDigitalUrl,
     };
 
     if (isDemoMode) {
-      const demoThumb = coverPreview ?? (form.thumbnail_url.trim() || null);
+      const demoThumb = coverPreview ?? (rawThumb || null);
       const localItem: Product = {
         ...basePayload,
         id: form.id ?? `prod-${Date.now()}`,
@@ -306,7 +368,7 @@ export function ProductsManager({
 
     setSaving(true);
     try {
-      let resolvedThumbnailUrl: string | null = form.thumbnail_url.trim() || null;
+      let resolvedThumbnailUrl: string | null = rawThumb || null;
 
       if (coverFile) {
         const fd = new FormData();
@@ -315,8 +377,16 @@ export function ProductsManager({
           method: "POST",
           body: fd,
         });
-        const uploadJson = await uploadRes.json();
-        if (!uploadRes.ok || !uploadJson.url) {
+        if (uploadRes.status === 413) {
+          toast({
+            type: "error",
+            title: "Ukuran cover terlalu besar",
+            description: "Gunakan gambar dengan ukuran di bawah 4 MB.",
+          });
+          return;
+        }
+        const uploadJson = await readJson<{ url?: string; error?: string }>(uploadRes);
+        if (!uploadJson.url) {
           toast({
             type: "error",
             title: "Gagal mengunggah cover produk",
@@ -324,7 +394,7 @@ export function ProductsManager({
           });
           return;
         }
-        resolvedThumbnailUrl = uploadJson.url as string;
+        resolvedThumbnailUrl = uploadJson.url;
       }
 
       const payload = {
@@ -337,18 +407,20 @@ export function ProductsManager({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const json = await res.json();
-      if (!res.ok) {
-        toast({ type: "error", title: "Gagal menyimpan produk", description: json.error });
-        return;
-      }
-      const saved = json.product as Product;
+      const json = await readJson<{ product: Product }>(res);
+      const saved = json.product;
       setProducts((prev) =>
         form.id ? prev.map((p) => (p.id === saved.id ? saved : p)) : [saved, ...prev]
       );
       resetCoverSelection();
       setModalOpen(false);
       toast({ type: "success", title: form.id ? "Produk diperbarui" : "Produk dibuat" });
+    } catch (err) {
+      const description =
+        err instanceof ApiError
+          ? err.message
+          : "Terjadi kendala koneksi ke server. Silakan coba lagi.";
+      toast({ type: "error", title: "Gagal menyimpan produk", description });
     } finally {
       setSaving(false);
     }
@@ -745,7 +817,7 @@ export function ProductsManager({
                       : "Klik atau tarik gambar cover ke sini"}
                   </span>
                   <span className="text-[11px] font-medium text-muted">
-                    JPG, PNG, WebP, atau AVIF · Maksimal 5 MB · Rasio ideal 16:10 atau 4:3
+                    JPG, PNG, WebP, atau AVIF · Maksimal 4 MB · Rasio ideal 16:10 atau 4:3
                   </span>
                 </div>
 
@@ -840,7 +912,15 @@ export function ProductsManager({
             <Input
               label="URL Slug"
               value={form.slug}
-              onChange={(e) => setForm({ ...form, slug: slugify(e.target.value) })}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  slug: e.target.value
+                    .toLowerCase()
+                    .replace(/\s+/g, "-")
+                    .replace(/[^a-z0-9-]/g, ""),
+                })
+              }
               placeholder="nama-produk-anda"
             />
           </div>

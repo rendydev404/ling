@@ -298,6 +298,7 @@ pub(crate) mod validate {
     }
 
     /// zod's `.url()`: anything `new URL()` accepts.
+    #[allow(dead_code)]
     pub fn is_url(s: &str) -> bool {
         url::Url::parse(s).is_ok()
     }
@@ -833,12 +834,24 @@ fn parse_product(o: &Obj) -> VResult<ProductInput> {
         "type".into(),
         req(one_of(o, "type", PRODUCT_TYPES)?, "type")?.into(),
     );
-    f.insert(
-        "title".into(),
-        req(string(o, "title", 2, 180, false)?, "title")?.into(),
-    );
-    let slug = req(string(o, "slug", 2, 180, false)?, "slug")?;
-    f.insert("slug".into(), utils::slugify(&slug).into());
+    let title = req(
+        string(o, "title", 2, 180, true).map_err(|_| "Judul produk minimal 2 karakter.".to_string())?,
+        "title",
+    )
+    .map_err(|_| "Judul produk minimal 2 karakter.".to_string())?;
+    f.insert("title".into(), title.clone().into());
+    let raw_slug = string(o, "slug", 0, 180, true)?
+        .into_option()
+        .unwrap_or_default();
+    let mut slug = utils::slugify(&raw_slug);
+    if slug.len() < 2 {
+        slug = utils::slugify(&title);
+    }
+    if slug.len() < 2 {
+        let rand6: String = uuid::Uuid::new_v4().to_string().chars().take(6).collect();
+        slug = format!("produk-{rand6}");
+    }
+    f.insert("slug".into(), slug.into());
     string(o, "short_description", 0, 400, false)?.put(&mut f, "short_description");
     string(o, "description", 0, 8000, false)?.put(&mut f, "description");
     let thumb = string(o, "thumbnail_url", 0, 2048, true)?;
@@ -851,7 +864,10 @@ fn parse_product(o: &Obj) -> VResult<ProductInput> {
     thumb.put(&mut f, "thumbnail_url");
     f.insert(
         "price".into(),
-        f64_json(req(number(o, "price", false, non_negative)?, "price")?),
+        f64_json(
+            req(number(o, "price", false, non_negative)?, "price")
+                .map_err(|_| "Harga produk tidak valid (minimal 0).".to_string())?,
+        ),
     );
     number(o, "compare_at_price", false, non_negative)?.put_num(&mut f, "compare_at_price");
     let pwyw =
@@ -874,7 +890,9 @@ fn parse_product(o: &Obj) -> VResult<ProductInput> {
             .unwrap_or(false)
             .into(),
     );
-    number(o, "stock_quantity", true, non_negative)?.put_num(&mut f, "stock_quantity");
+    number(o, "stock_quantity", true, non_negative)
+        .map_err(|_| "Stok / kuota harus berupa angka bulat minimal 0.".to_string())?
+        .put_num(&mut f, "stock_quantity");
     let bump = string(o, "order_bump_product_id", 0, usize::MAX, false)?;
     if let Opt::Val(b) = &bump
         && !is_uuid(b)
@@ -889,7 +907,8 @@ fn parse_product(o: &Obj) -> VResult<ProductInput> {
     let pct = not_null(
         number(o, "affiliate_commission_pct", false, |n| {
             (0.0..=90.0).contains(&n)
-        })?,
+        })
+        .map_err(|_| "Persentase komisi affiliate harus antara 0% sampai 90%.".to_string())?,
         "affiliate_commission_pct",
     )?;
     f.insert(
@@ -900,13 +919,27 @@ fn parse_product(o: &Obj) -> VResult<ProductInput> {
         "metadata".into(),
         Value::Object(not_null(record(o, "metadata")?, "metadata")?.unwrap_or_default()),
     );
-    let digital = not_null(
-        string(o, "digital_external_url", 0, usize::MAX, false)?,
+    let digital_raw = not_null(
+        string(o, "digital_external_url", 0, 2048, true)?,
         "digital_external_url",
-    )?;
-    if digital.as_deref().is_some_and(|u| !is_url(u)) {
-        return Err(bad("digital_external_url"));
-    }
+    )?
+    .filter(|u| !u.is_empty());
+    let digital = match digital_raw {
+        Some(u) => {
+            let normalized = if u.contains("://") {
+                u
+            } else {
+                format!("https://{u}")
+            };
+            if !is_http_url(&normalized) {
+                return Err(
+                    "Link akses eksternal tidak valid. Gunakan URL seperti https://...".into(),
+                );
+            }
+            Some(normalized)
+        }
+        None => None,
+    };
     Ok(ProductInput {
         id,
         fields: f,
@@ -948,12 +981,40 @@ async fn create_product(
     if let Some(id) = input.id {
         fields.insert("id".into(), id.into());
     }
-    let product = first_row(
-        svc(db, "products")
-            .select(PRODUCT_COLS)
-            .insert(Value::Object(fields))
-            .await?,
-    );
+    let inserted = match svc(db, "products")
+        .select(PRODUCT_COLS)
+        .insert(Value::Object(fields.clone()))
+        .await
+    {
+        Ok(v) => v,
+        Err(e) if e.is("23505") => {
+            // Slug collision (including with soft-deleted products): retry once with a short suffix.
+            let base_slug = fields
+                .get("slug")
+                .and_then(Value::as_str)
+                .unwrap_or("produk")
+                .to_string();
+            let suffix: String = uuid::Uuid::new_v4().to_string().chars().take(4).collect();
+            fields.insert("slug".into(), format!("{base_slug}-{suffix}").into());
+            svc(db, "products")
+                .select(PRODUCT_COLS)
+                .insert(Value::Object(fields))
+                .await
+                .map_err(|e2| {
+                    eprintln!("[admin-products] create retry: {}", e2.message);
+                    if e2.is("23505") {
+                        ApiError::conflict("URL Slug sudah dipakai produk lain. Silakan ubah URL Slug.")
+                    } else {
+                        ApiError::from(e2)
+                    }
+                })?
+        }
+        Err(e) => {
+            eprintln!("[admin-products] create: {}", e.message);
+            return Err(ApiError::from(e));
+        }
+    };
+    let product = first_row(inserted);
     if product.is_null() {
         return Err(ApiError::internal("Insert failed"));
     }
@@ -994,7 +1055,7 @@ async fn update_product(
     let db = state.db()?;
     let invalid = || ApiError::bad_request("Payload produk tidak valid");
     let o = body_object(&body, "Payload produk tidak valid")?;
-    let input = parse_product(&o).map_err(|_| invalid())?;
+    let input = parse_product(&o).map_err(bad_req)?;
     let id = input.id.ok_or_else(invalid)?;
     let mut fields = input.fields;
     fields.insert("updated_at".into(), now_iso().into());
@@ -1002,7 +1063,15 @@ async fn update_product(
         .select(PRODUCT_COLS)
         .eq("id", &id)
         .update(Value::Object(fields))
-        .await?;
+        .await
+        .map_err(|e| {
+            eprintln!("[admin-products] update: {}", e.message);
+            if e.is("23505") {
+                ApiError::conflict("URL Slug sudah dipakai produk lain. Silakan ubah URL Slug.")
+            } else {
+                ApiError::from(e)
+            }
+        })?;
     let product = rows
         .into_iter()
         .next()
@@ -1077,7 +1146,7 @@ pub(crate) fn detect_image_type(buf: &[u8]) -> Option<(&'static str, &'static st
     if &buf[0..4] == b"RIFF" && &buf[8..12] == b"WEBP" {
         return Some(("webp", "image/webp"));
     }
-    if &buf[4..8] == b"ftyp" && matches!(&buf[8..12], b"avif" | b"avis") {
+    if &buf[4..8] == b"ftyp" && matches!(&buf[8..12], b"avif" | b"avis" | b"mif1") {
         return Some(("avif", "image/avif"));
     }
     None

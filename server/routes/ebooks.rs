@@ -35,6 +35,7 @@ pub fn routes() -> Router<SharedState> {
         .route("/member/ebooks/{id}/session", post(session))
         .route("/member/ebooks/{id}/progress", post(progress))
         .route("/member/ebooks/{id}/reader", get(reader_meta))
+        .route("/member/ebooks/{id}/download", get(download))
         .route("/reader/{id}", get(reader_stream))
         .route("/ebooks/{id}/cover", get(cover))
 }
@@ -235,6 +236,125 @@ async fn reader_meta(
     Ok(private_json(
         &json!({ "ebook": ebook, "progress": progress, "watermark": user.email }),
     ))
+}
+
+fn build_download_filename(title: &str) -> (String, String) {
+    let cleaned: String = title
+        .trim()
+        .chars()
+        .map(|c| match c {
+            '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|' | '\r' | '\n' => ' ',
+            _ => c,
+        })
+        .collect::<String>()
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
+    let base = if cleaned.is_empty() {
+        "ebook".to_string()
+    } else {
+        cleaned.chars().take(120).collect()
+    };
+    let utf8_name = if base.to_ascii_lowercase().ends_with(".pdf") {
+        base
+    } else {
+        format!("{base}.pdf")
+    };
+    let ascii_name: String = utf8_name
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || matches!(c, ' ' | '-' | '_' | '.') { c } else { '_' })
+        .collect();
+    let ascii_fallback = if ascii_name.trim_matches(['_', ' ', '.']).is_empty() {
+        "ebook.pdf".to_string()
+    } else {
+        ascii_name
+    };
+    (ascii_fallback, utf8_name)
+}
+
+/// Streams the ebook PDF as a file download for members who own it (or admins).
+/// Accepts `Authorization: Bearer` or `?access_token=` so browser downloads work directly.
+async fn download(
+    State(state): State<SharedState>,
+    Path(id): Path<String>,
+    Query(q): Query<HashMap<String, String>>,
+    headers: HeaderMap,
+) -> Response {
+    if !is_uuid(&id) {
+        return deny("Ebook tidak ditemukan.", StatusCode::NOT_FOUND);
+    }
+    let Some(db) = state.supa.as_ref() else {
+        return deny("Layanan penyimpanan belum dikonfigurasi.", StatusCode::SERVICE_UNAVAILABLE);
+    };
+    let Some(token) = token_from(&headers, &q) else {
+        return deny("Silakan login untuk mengunduh ebook.", StatusCode::UNAUTHORIZED);
+    };
+    let Some(user) = resolve_user(&state, &token).await else {
+        return deny("Sesi berakhir. Silakan login kembali.", StatusCode::UNAUTHORIZED);
+    };
+    let allowed = can_read(db, user.key(), &id).await.unwrap_or(false);
+    if !allowed {
+        return deny("Anda belum memiliki ebook ini.", StatusCode::FORBIDDEN);
+    }
+    let Ok(Some(files)) = get_ebook_files(&state, &id).await else {
+        return deny("Ebook tidak ditemukan.", StatusCode::NOT_FOUND);
+    };
+
+    let upstream = match drive::fetch_drive_media(&files.drive_file_id, None).await {
+        Ok(u) => u,
+        Err(e) => {
+            eprintln!("[ebook-download] {}", e.message);
+            return deny("File ebook sedang tidak bisa diunduh.", StatusCode::BAD_GATEWAY);
+        }
+    };
+
+    let mime = if files.mime_type.is_empty() {
+        "application/pdf".to_string()
+    } else {
+        files.mime_type.clone()
+    };
+    let length = upstream.headers().get(header::CONTENT_LENGTH).cloned();
+    let (ascii_name, utf8_name) = build_download_filename(&files.title);
+    let disposition = format!(
+        "attachment; filename=\"{}\"; filename*=UTF-8''{}",
+        ascii_name,
+        urlencoding::encode(&utf8_name)
+    );
+
+    let mut res = Response::new(drive::body_of(upstream));
+    let h = res.headers_mut();
+    h.insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_str(&mime).unwrap_or(HeaderValue::from_static("application/pdf")),
+    );
+    if let Ok(cd) = HeaderValue::from_str(&disposition) {
+        h.insert(header::CONTENT_DISPOSITION, cd);
+    } else {
+        h.insert(
+            header::CONTENT_DISPOSITION,
+            HeaderValue::from_static("attachment; filename=\"ebook.pdf\""),
+        );
+    }
+    h.insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("private, no-store, no-transform"),
+    );
+    h.insert(
+        header::X_CONTENT_TYPE_OPTIONS,
+        HeaderValue::from_static("nosniff"),
+    );
+    h.insert(
+        HeaderName::from_static("x-robots-tag"),
+        HeaderValue::from_static("noindex, nofollow"),
+    );
+    h.insert(
+        header::REFERRER_POLICY,
+        HeaderValue::from_static("no-referrer"),
+    );
+    if let Some(len) = length {
+        h.insert(header::CONTENT_LENGTH, len);
+    }
+    res
 }
 
 fn deny(message: &str, status: StatusCode) -> Response {

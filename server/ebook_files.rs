@@ -14,6 +14,7 @@ const FILES_TTL: Duration = Duration::from_secs(5 * 60);
 
 #[derive(Debug, Clone)]
 pub struct EbookFiles {
+    pub title: String,
     pub drive_file_id: String,
     pub cover_drive_file_id: Option<String>,
     pub mime_type: String,
@@ -27,6 +28,7 @@ fn cache_key(ebook_id: &str) -> String {
 fn from_row(row: &Value) -> Option<EbookFiles> {
     let s = |k: &str| row.get(k).and_then(Value::as_str).map(str::to_string);
     Some(EbookFiles {
+        title: s("title").unwrap_or_else(|| "ebook".to_string()),
         drive_file_id: s("drive_file_id")?,
         cover_drive_file_id: s("cover_drive_file_id"),
         mime_type: s("mime_type").unwrap_or_default(),
@@ -45,7 +47,7 @@ pub async fn get_ebook_files(state: &SharedState, ebook_id: &str) -> ApiResult<O
     };
     let row = db
         .from("ebooks", Key::Service)
-        .select("drive_file_id, cover_drive_file_id, mime_type, status")
+        .select("title, drive_file_id, cover_drive_file_id, mime_type, status")
         .eq("id", ebook_id)
         .maybe_single()
         .fetch()

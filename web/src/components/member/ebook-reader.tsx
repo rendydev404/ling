@@ -7,6 +7,7 @@ import {
   BookmarkCheck,
   ChevronLeft,
   ChevronRight,
+  Download,
   ListTree,
   Loader2,
   Maximize,
@@ -22,7 +23,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { loadPdfjs, pdfAssetOptions } from "@/lib/pdf-client";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, withAccessToken } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth-token";
 
 type Theme = "light" | "sepia" | "dark";
@@ -78,6 +79,7 @@ export function EbookReader({
   initialPage,
   initialBookmarks,
   fileUrl,
+  downloadUrl,
   sessionUrl,
   progressUrl,
   backHref = "/member/ebooks",
@@ -89,6 +91,7 @@ export function EbookReader({
   initialPage: number;
   initialBookmarks: number[];
   fileUrl: string;
+  downloadUrl?: string | null;
   sessionUrl: string | null;
   progressUrl: string | null;
   backHref?: string;
@@ -122,6 +125,24 @@ export function EbookReader({
   const [searching, setSearching] = React.useState(false);
   const [fullscreen, setFullscreen] = React.useState(false);
   const [chromeHidden, setChromeHidden] = React.useState(false);
+  const [downloading, setDownloading] = React.useState(false);
+
+  const handleDownload = React.useCallback(async () => {
+    if (!downloadUrl || downloading) return;
+    setDownloading(true);
+    try {
+      const url = await withAccessToken(downloadUrl);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "";
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } finally {
+      setTimeout(() => setDownloading(false), 1200);
+    }
+  }, [downloadUrl, downloading]);
 
   const fitScale = Math.min((containerWidth - 24) / baseSize.w, 1.6);
   const scale = Math.max(0.2, fitScale * zoom);
@@ -601,6 +622,18 @@ export function EbookReader({
         >
           {isBookmarked ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
         </button>
+        {downloadUrl && (
+          <button
+            type="button"
+            className={iconBtn}
+            onClick={handleDownload}
+            disabled={downloading}
+            aria-label="Unduh PDF"
+            title="Unduh PDF"
+          >
+            {downloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+          </button>
+        )}
         <button
           type="button"
           className={cn(iconBtn, "hidden sm:flex")}
